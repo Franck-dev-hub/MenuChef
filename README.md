@@ -9,9 +9,7 @@ The project is being rebuilt from scratch.
 The target is a Symfony API with API Platform and a Vue 3 front, in the same repository.
 
 ## Technologies used
-![PHP](https://img.shields.io/badge/php-%23777BB4.svg?&logo=php&logoColor=white)
-![Symfony](https://img.shields.io/badge/symfony-%23000000.svg?&logo=symfony&logoColor=white)
-![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?&logo=docker&logoColor=white)
+![PHP](https://img.shields.io/badge/php-%23777BB4.svg?&logo=php&logoColor=white) ![Symfony](https://img.shields.io/badge/symfony-%23000000.svg?&logo=symfony&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?&logo=docker&logoColor=white) ![API Platform](https://img.shields.io/badge/api%20platform-%2338A9B4.svg) ![PostgreSQL](https://img.shields.io/badge/postgresql-%234169E1.svg?&logo=postgresql&logoColor=white)
 
 ## Documentation
 The documentation starts at [docs/index.md](docs/index.md).
