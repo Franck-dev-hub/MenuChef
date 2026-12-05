@@ -21,6 +21,8 @@ export default defineConfig(({ mode }) => {
       host: true,
       port: 5173,
       strictPort: true,
+      // A test browser on the Compose network calls the dev server by its service name.
+      allowedHosts: ['frontend'],
       proxy: {
         '/api': {
           target: env.API_PROXY_TARGET || 'http://localhost:8000',

@@ -1,0 +1,56 @@
+services:
+  api:
+    build: apps/api
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./apps/api:/app
+    command: sh -c "composer install --no-interaction && exec frankenphp run --config /etc/frankenphp/Caddyfile"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    image: node:24-alpine
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    volumes:
+      - ./apps/frontend:/app
+    environment:
+      API_PROXY_TARGET: http://api:8080
+      npm_config_cache: /tmp/npm
+    command: sh -c "npm ci && exec npm run dev"
+    ports:
+      - "127.0.0.1:${FRONT_PORT:-5173}:5173"
+    depends_on:
+      - api
+
+  # Development credentials only, the same as DATABASE_URL in apps/api/.env.
+  database:
+    image: postgres:19.0-alpine
+    environment:
+      POSTGRES_USER: menuchef
+      POSTGRES_PASSWORD: menuchef
+      POSTGRES_DB: menuchef
+    volumes:
+      - database_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "menuchef", "-d", "menuchef"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  mailpit:
+    image: axllent/mailpit:v1.29.7
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.29.0
+    environment:
+      MEILI_ENV: development
+      MEILI_MASTER_KEY: menuchef-development-master-key
+    ports:
+      - "127.0.0.1:${MEILISEARCH_PORT:-7700}:7700"
+
+volumes:
+  database_data:
