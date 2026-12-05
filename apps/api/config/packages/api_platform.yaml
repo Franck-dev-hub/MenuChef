@@ -1,0 +1,12 @@
+api_platform:
+    title: MenuChef API
+    version: 1.0.0
+    defaults:
+        stateless: true
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Origin']
+
+when@prod:
+    api_platform:
+        # A private API publishes no contract: this also turns off Swagger UI, ReDoc and Scalar.
+        enable_docs: false
