@@ -4,20 +4,14 @@ The goal of the project is to create a web app that allows users to create recip
 The user can select several recipes to view their ingredients and modify them according to what the user already has.
 It is also possible to record the ingredients in your refrigerator to automatically detect missing products.
 
-## Table of contents
-- [Description](#description)
-- [Table of contents](#table-of-contents)
-- [Technologies used](#technologies-used)
-- [Authors](#author)
-- [License](#license)
+## Status
+The project is being rebuilt from scratch.
+The target is a Symfony API with API Platform and a Vue 3 front, in the same repository.
 
 ## Technologies used
-![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white)
-![Symfony](https://img.shields.io/badge/symfony-%23000000.svg?style=for-the-badge&logo=symfony&logoColor=white)
-![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
-
-## Author
-- **[Franck S.](https://github.com/Franck-dev-hub)**
+![PHP](https://img.shields.io/badge/php-%23777BB4.svg?&logo=php&logoColor=white)
+![Symfony](https://img.shields.io/badge/symfony-%23000000.svg?&logo=symfony&logoColor=white)
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?&logo=docker&logoColor=white)
 
 ## License
-This project is licensed under GNU AGPL v3.0 - see the LICENSE.txt file for details.
+This project is licensed under GNU AGPL v3.0 - see the [LICENSE](LICENSE) file for details.
