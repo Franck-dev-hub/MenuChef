@@ -13,5 +13,9 @@ The target is a Symfony API with API Platform and a Vue 3 front, in the same rep
 ![Symfony](https://img.shields.io/badge/symfony-%23000000.svg?&logo=symfony&logoColor=white)
 ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?&logo=docker&logoColor=white)
 
+## Documentation
+The documentation starts at [docs/index.md](docs/index.md).
+Read it from the top down: that index, then a folder's index, then one note.
+
 ## License
 This project is licensed under GNU AGPL v3.0 - see the [LICENSE](LICENSE) file for details.

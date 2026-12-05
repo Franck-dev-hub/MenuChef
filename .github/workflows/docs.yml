@@ -1,0 +1,16 @@
+name: docs
+
+on:
+    push:
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    docs:
+        runs-on: ubuntu-latest
+        container: php:8.4-cli
+        steps:
+            - uses: actions/checkout@v5
+            - run: php tools/check-docs.php
