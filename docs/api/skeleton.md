@@ -1,6 +1,8 @@
 ---
 name: skeleton
 description: Versions, routes, documentation and database of the API.
+related:
+  - ../docker/stack.md
 ---
 
 `apps/api` is a Symfony 7.4 application with API Platform 5 and Doctrine ORM.
@@ -13,5 +15,5 @@ It requires PHP 8.5 and targets PostgreSQL 19.
   Production gets its own value from an environment variable, never from a committed file.
 - `APP_SECRET` is generated per environment and set outside Git in production.
 - API Platform runs stateless for now: session login will change it.
-- No Docker file, no migration and no entity yet.
-  Run PHP and Composer in a container, as PHP never runs on the host.
+- No migration and no entity yet.
+- The `api` service of the [Docker stack](../docker/stack.md) serves it: run PHP and Composer in that container, as PHP never runs on the host.
