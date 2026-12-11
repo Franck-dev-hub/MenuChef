@@ -15,5 +15,21 @@ The target is a Symfony API with API Platform and a Vue 3 front, in the same rep
 The documentation starts at [docs/index.md](docs/index.md).
 Read it from the top down: that index, then a folder's index, then one note.
 
+## Tasks
+The common commands are [Castor](https://castor.jolicode.com) tasks, so Castor must be installed.
+Run them from the repository root, `castor install` then `castor start` on a fresh clone.
+
+| Task                        | What it runs                                                      |
+|-----------------------------|-------------------------------------------------------------------|
+| `castor start [service]`    | Starts the stack, or one service and what it depends on           |
+| `castor stop [service]`     | Stops the stack or one service, keeping containers and data       |
+| `castor restart [service]`  | Restarts the stack or one service                                 |
+| `castor terminal [service]` | Opens a shell in a service container, `api` without argument      |
+| `castor install`            | Builds the images, installs the PHP and npm dependencies          |
+| `castor test`               | Runs PHPUnit, then Vitest                                         |
+| `castor lint`               | Runs PHP-CS-Fixer, PHPStan, ESLint, Prettier, vue-tsc, docs check |
+
+`service` is a service of `compose.yaml`: `api`, `frontend`, `database`, `mailpit` or `meilisearch`.
+
 ## License
 This project is licensed under GNU AGPL v3.0 - see the [LICENSE](LICENSE) file for details.
