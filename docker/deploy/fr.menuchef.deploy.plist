@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Production agent: docs/deployment/server.md gives the preproduction values. -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>fr.menuchef.deploy.prod</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>-c</string>
+		<!-- launchd expands no ~ nor $HOME: bash does. -->
+		<string>exec bash "$HOME/Server/menuchef/docker/deploy/pull-deploy.sh" &gt;&gt; "$HOME/Library/Logs/menuchef-$MENUCHEF_ENV-deploy.log" 2&gt;&amp;1</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>MENUCHEF_ENV</key>
+		<string>prod</string>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>StartInterval</key>
+	<integer>300</integer>
+	<key>RunAtLoad</key>
+	<true/>
+</dict>
+</plist>
