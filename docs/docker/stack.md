@@ -12,17 +12,19 @@ Start it from the root with one command:
 docker compose up -d
 ```
 
-| Service       | Image                                      | Role                                                     |
-|---------------|--------------------------------------------|----------------------------------------------------------|
-| `api`         | `apps/api/Dockerfile`, FrankenPHP, PHP 8.5 | Serves `apps/api` in plain HTTP on port 8080 inside      |
-| `frontend`    | `node:24-alpine`                           | Runs the Vite dev server of `apps/frontend`              |
-| `database`    | `postgres:19.0-alpine`                     | PostgreSQL, data kept in the `database_data` volume      |
-| `mailpit`     | `axllent/mailpit:v1.29.7`                  | Catches the mail sent in development                     |
-| `meilisearch` | `getmeili/meilisearch:v1.29.0`             | Search engine, in `development` mode with its web panel  |
+| Service       | Image                                        | Role                                                    |
+|---------------|----------------------------------------------|---------------------------------------------------------|
+| `api`         | `apps/api/Dockerfile`, FrankenPHP, PHP 8.5   | Serves `apps/api` in plain HTTP on port 8080 inside     |
+| `frontend`    | `apps/frontend/Dockerfile`, `node:24-alpine` | Runs the Vite dev server of `apps/frontend`             |
+| `database`    | `postgres:19.0-alpine`                       | PostgreSQL, data kept in the `database_data` volume     |
+| `mailpit`     | `axllent/mailpit:v1.29.7`                    | Catches the mail sent in development                    |
+| `meilisearch` | `getmeili/meilisearch:v1.29.0`               | Search engine, in `development` mode with its web panel |
 
 - Each start runs `composer install` in `api` and `npm ci` in `frontend`, so a changed lock file is always installed.
 - `api` and `frontend` run as `${UID:-1000}:${GID:-1000}`, so `vendor/`, `var/` and `node_modules/` belong to the machine's user.
-  With another UID, run `export UID GID=$(id -g)` first, as bash does not pass them to Compose.
+  Both images create a user `app` at that uid and gid at build, so `whoami` and `$HOME` work.
+  With another UID, run `env UID=<uid> GID=<gid> docker compose up -d --build`, as bash and zsh refuse to change `UID`.
+  A stack built before this change, or with another UID, needs `docker compose up -d --build` once.
 - `api` waits until `database` is healthy.
 
 ## Ports

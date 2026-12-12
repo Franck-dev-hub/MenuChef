@@ -10,4 +10,10 @@ ENV SERVER_NAME=:8080 \
     XDG_DATA_HOME=/tmp/caddy/data \
     COMPOSER_HOME=/tmp/composer
 
+# A user at the developer's uid and gid, so tools find a name and a home folder.
+ARG UID=1000
+ARG GID=1000
+RUN getent group "$GID" || groupadd -g "$GID" app; \
+    getent passwd "$UID" || useradd -m -u "$UID" -g "$GID" app
+
 WORKDIR /app

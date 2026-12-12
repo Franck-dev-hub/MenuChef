@@ -1,6 +1,10 @@
 services:
   api:
-    build: apps/api
+    build:
+      context: apps/api
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
     user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - ./apps/api:/app
@@ -10,7 +14,11 @@ services:
         condition: service_healthy
 
   frontend:
-    image: node:24-alpine
+    build:
+      context: apps/frontend
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
     user: "${UID:-1000}:${GID:-1000}"
     working_dir: /app
     volumes:
