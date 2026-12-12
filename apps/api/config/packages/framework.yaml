@@ -1,6 +1,11 @@
 framework:
     secret: '%env(APP_SECRET)%'
     session: true
+    default_locale: fr
+    # fr stays first: an unsupported Accept-Language gets the first locale listed.
+    enabled_locales: [fr, en]
+    set_locale_from_accept_language: true
+    set_content_language_from_locale: true
 
 when@prod:
     framework:

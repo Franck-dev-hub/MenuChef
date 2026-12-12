@@ -10,3 +10,12 @@ when@prod:
     api_platform:
         # A private API publishes no contract: this also turns off Swagger UI, ReDoc and Scalar.
         enable_docs: false
+
+when@test:
+    api_platform:
+        mapping:
+            # Listing one path drops the default ones: src/ApiResource and src/Entity stay listed.
+            paths:
+                - '%kernel.project_dir%/src/ApiResource'
+                - '%kernel.project_dir%/src/Entity'
+                - '%kernel.project_dir%/tests/Fixtures/ApiResource'
