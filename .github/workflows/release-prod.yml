@@ -1,0 +1,90 @@
+name: release-prod
+
+on:
+    push:
+        tags: ['v[0-9]+.[0-9]+.[0-9]+']
+    # Rollback: points prod at an earlier final tag.
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: 'Final tag to put in production, as v1.2.3'
+                required: true
+                type: string
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release-prod
+    cancel-in-progress: false
+
+env:
+    IMAGE_REPO: ghcr.io/franck-dev-hub/menuchef
+
+jobs:
+    promote:
+        # A tag ruleset covers neither a manual run nor a re-run.
+        if: github.triggering_actor == github.repository_owner
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            packages: write
+        steps:
+            - uses: actions/checkout@v5
+              with:
+                  fetch-depth: 0
+
+            - name: Find the rc of the tag's commit
+              id: rc
+              env:
+                  TAG: ${{ inputs.tag || github.ref_name }}
+              run: |
+                  if [[ ! "${TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                      echo "::error::${TAG}: not a final tag vX.Y.Z"
+                      exit 1
+                  fi
+                  if ! commit="$(git rev-parse -q --verify "refs/tags/${TAG}^{commit}")"; then
+                      echo "::error::${TAG}: no such tag"
+                      exit 1
+                  fi
+                  rc="$(git tag --points-at "${commit}" --list "${TAG}-rc.*" | sort -V | tail -n 1)"
+                  if [[ -z "${rc}" ]]; then
+                      echo "::error::${TAG}: no ${TAG}-rc.N tag on its commit"
+                      exit 1
+                  fi
+                  echo "${TAG} takes the images of ${rc}"
+                  {
+                      echo "tag=${TAG}"
+                      echo "rc=${rc}"
+                  } >> "${GITHUB_OUTPUT}"
+
+            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+
+            # Every image is checked before any is retagged: a missing one leaves prod untouched.
+            - name: Check the rc images
+              env:
+                  RC: ${{ steps.rc.outputs.rc }}
+              run: |
+                  for service in frontend api; do
+                      docker buildx imagetools inspect "${IMAGE_REPO}/${service}:${RC}" --format '{{.Manifest.Digest}}' \
+                          || { echo "::error::${IMAGE_REPO}/${service}:${RC} is missing"; exit 1; }
+                  done
+
+            # No build: the tags point at the rc's manifests, so the digests stay those of preprod.
+            - name: Point prod at the rc images
+              env:
+                  TAG: ${{ steps.rc.outputs.tag }}
+                  RC: ${{ steps.rc.outputs.rc }}
+              run: |
+                  # frontend first, as the server deploys when api:prod changes.
+                  for service in frontend api; do
+                      docker buildx imagetools create --prefer-index=false \
+                          -t "${IMAGE_REPO}/${service}:${TAG}" \
+                          -t "${IMAGE_REPO}/${service}:prod" \
+                          "${IMAGE_REPO}/${service}:${RC}"
+                      docker buildx imagetools inspect "${IMAGE_REPO}/${service}:prod" --format '{{.Manifest.Digest}}'
+                  done

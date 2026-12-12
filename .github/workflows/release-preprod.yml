@@ -1,0 +1,85 @@
+name: release-preprod
+
+on:
+    push:
+        tags: ['v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+']
+
+permissions:
+    contents: read
+
+# Queued, never cancelled: the preprod tag ends on the latest rc.
+concurrency:
+    group: release-preprod
+    cancel-in-progress: false
+
+env:
+    IMAGE_REPO: ghcr.io/franck-dev-hub/menuchef
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            packages: write
+        steps:
+            - uses: actions/checkout@v5
+              with:
+                  fetch-depth: 0
+
+            - name: Refuse an rc outside its release branch
+              run: |
+                  version="${GITHUB_REF_NAME%-rc.*}"
+                  branch="release/${version#v}"
+                  commit="$(git rev-parse "${GITHUB_REF}^{commit}")"
+                  if ! git rev-parse -q --verify "refs/remotes/origin/${branch}" > /dev/null; then
+                      echo "::error::${GITHUB_REF_NAME}: the branch ${branch} does not exist"
+                      exit 1
+                  fi
+                  if ! git merge-base --is-ancestor "${commit}" "origin/${branch}"; then
+                      echo "::error::${GITHUB_REF_NAME}: its commit is not on ${branch}"
+                      exit 1
+                  fi
+
+            # The Mac mini server is arm64.
+            - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+
+            # No provenance: a plain image manifest keeps its digest when release-prod retags it.
+            - name: Build and push frontend
+              uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+              with:
+                  context: .
+                  file: apps/frontend/Dockerfile
+                  target: release
+                  platforms: linux/arm64
+                  provenance: false
+                  sbom: false
+                  push: true
+                  tags: |
+                      ${{ env.IMAGE_REPO }}/frontend:${{ github.ref_name }}
+                      ${{ env.IMAGE_REPO }}/frontend:preprod
+                  labels: |
+                      org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+                      org.opencontainers.image.version=${{ github.ref_name }}
+
+            # Last: the server deploys when api:preprod changes, and frontend:preprod must be ready.
+            - name: Build and push api
+              uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+              with:
+                  context: apps/api
+                  target: release
+                  platforms: linux/arm64
+                  provenance: false
+                  sbom: false
+                  push: true
+                  tags: |
+                      ${{ env.IMAGE_REPO }}/api:${{ github.ref_name }}
+                      ${{ env.IMAGE_REPO }}/api:preprod
+                  labels: |
+                      org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+                      org.opencontainers.image.version=${{ github.ref_name }}

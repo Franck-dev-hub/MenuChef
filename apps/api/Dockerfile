@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:1.14.1-php8.5.13
+FROM dunglas/frankenphp:1.14.1-php8.5.13 AS base
 
 RUN install-php-extensions pdo_pgsql intl zip
 
@@ -17,3 +17,17 @@ RUN getent group "$GID" || groupadd -g "$GID" app; \
     getent passwd "$UID" || useradd -m -u "$UID" -g "$GID" app
 
 WORKDIR /app
+
+FROM base AS release
+
+ENV APP_ENV=prod \
+    APP_DEBUG=0
+
+COPY . .
+RUN composer install --no-dev --optimize-autoloader --no-interaction --no-progress \
+    && chown -R www-data:www-data var
+
+USER www-data
+
+# Last, so the development stack, which builds no target, keeps the bare image.
+FROM base AS dev

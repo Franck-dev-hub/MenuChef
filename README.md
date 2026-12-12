@@ -15,6 +15,10 @@ The target is a Symfony API with API Platform and a Vue 3 front, in the same rep
 The documentation starts at [docs/index.md](docs/index.md).
 Read it from the top down: that index, then a folder's index, then one note.
 
+## Deployment
+A tag puts MenuChef online: `vX.Y.Z-rc.N` on `release/X.Y.Z` goes to preproduction, `vX.Y.Z` on the commit of the last `rc` goes to production.
+The procedure is in [docs/deployment/](docs/deployment/index.md).
+
 ## Tasks
 The common commands are [Castor](https://castor.jolicode.com) tasks, so Castor must be installed.
 Run them from the repository root, `castor install` then `castor start` on a fresh clone.

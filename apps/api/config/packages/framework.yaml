@@ -1,12 +1,13 @@
-# see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
     secret: '%env(APP_SECRET)%'
-
-    # Note that the session will be started ONLY if you read or write from it.
     session: true
 
-    #esi: true
-    #fragments: true
+when@prod:
+    framework:
+        # Caddy and the Cloudflare tunnel sit in front, on the stack's private network.
+        trusted_proxies: 'private_ranges'
+        # No x-forwarded-host: Caddy keeps the original Host, and a visitor could forge it.
+        trusted_headers: ['x-forwarded-for', 'x-forwarded-proto']
 
 when@test:
     framework:
