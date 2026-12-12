@@ -1,0 +1,60 @@
+# Preproduction stack of docker/deploy/pull-deploy.sh, run with --env-file .env.preprod.local.
+name: menuchef-preprod
+
+x-api: &api
+  image: ghcr.io/franck-dev-hub/menuchef/api:${PROJECT_IMAGE_TAG:-preprod}
+  environment:
+    APP_SECRET: ${APP_SECRET:?}
+    DATABASE_URL: postgresql://menuchef:${POSTGRES_PASSWORD:?}@database:5432/menuchef?serverVersion=19&charset=utf8
+
+services:
+  frontend:
+    image: ghcr.io/franck-dev-hub/menuchef/frontend:${PROJECT_IMAGE_TAG:-preprod}
+    restart: unless-stopped
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile.preprod", "--adapter", "caddyfile"]
+    environment:
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:?}
+      BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:?}
+    depends_on:
+      - api
+
+  api:
+    <<: *api
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  migrate:
+    <<: *api
+    command: ["bin/console", "doctrine:migrations:migrate", "--no-interaction", "--all-or-nothing", "--allow-no-migration"]
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:19.0-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: menuchef
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: menuchef
+    volumes:
+      - database_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "menuchef", "-d", "menuchef"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.0
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?}
+    depends_on:
+      - frontend
+
+volumes:
+  database_data:
