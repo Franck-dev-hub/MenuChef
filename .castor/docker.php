@@ -12,12 +12,12 @@ use function Castor\capture;
 use function Castor\context;
 use function Castor\run;
 
-#[AsTask(description: 'Starts the Docker stack, or one service and what it depends on', aliases: ['start'])]
+#[AsTask(description: 'Starts the Docker stack, or one service and what it depends on, and waits until it is healthy', aliases: ['start'])]
 function start(
     #[AsArgument(description: 'The service to start, the whole stack without it', autocomplete: 'stack_services')]
     ?string $service = null,
 ): void {
-    run(['docker', 'compose', 'up', '-d', ...service_arguments($service)]);
+    run(['docker', 'compose', 'up', '-d', '--wait', ...service_arguments($service)]);
 }
 
 #[AsTask(description: 'Stops the Docker stack, or one service, keeping containers and data', aliases: ['stop'])]

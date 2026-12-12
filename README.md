@@ -21,7 +21,7 @@ Run them from the repository root, `castor install` then `castor start` on a fre
 
 | Task                        | What it runs                                                      |
 |-----------------------------|-------------------------------------------------------------------|
-| `castor start [service]`    | Starts the stack, or one service and what it depends on           |
+| `castor start [service]`    | Starts and waits for the stack, or a service and its dependencies |
 | `castor stop [service]`     | Stops the stack or one service, keeping containers and data       |
 | `castor restart [service]`  | Restarts the stack or one service                                 |
 | `castor terminal [service]` | Opens a shell in a service container, `api` without argument      |

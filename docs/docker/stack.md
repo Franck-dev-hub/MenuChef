@@ -26,6 +26,9 @@ docker compose up -d
   With another UID, run `env UID=<uid> GID=<gid> docker compose up -d --build`, as bash and zsh refuse to change `UID`.
   A stack built before this change, or with another UID, needs `docker compose up -d --build` once.
 - `api` waits until `database` is healthy.
+- `api` and `frontend` healthchecks probe every 2 seconds while starting, then every 30 seconds.
+  `castor start` waits for them, `docker compose up -d` alone does not.
+  It fails, naming a container not ready after `start_period` (5 minutes) and 3 more probes.
 
 ## Ports
 
