@@ -7,7 +7,7 @@ related:
 
 The API answers in the language of the request's `Accept-Language` header: French or English.
 
-- French is the default, also for an unsupported language.
+- English is the default, also for an unsupported language.
 - A regional variant follows its language: `en-US` gets English.
 - `Content-Language` gives the chosen language.
 - The API stores no language: the client sends the header with each request.

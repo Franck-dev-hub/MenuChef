@@ -23,6 +23,18 @@ Each start runs `npm ci`, then the dev server, which answers on http://localhost
 `lint`, `format:check` and `test:unit` only report and fail on an error: the `lint:fix` and `format` commands make the fixes.
 For the tests in watch mode, run `docker compose exec frontend npx vitest`.
 
+## Translations
+
+Every shown text is a key of both `src/locales/fr.json` and `src/locales/en.json`, read with `t()`.
+The app takes the first browser language it handles, English otherwise, also the fallback language.
+
+- Name a key in British English `snake_case`, under its screen or `common`: `home.title`.
+- Build a key at run time only from a closed list of values, as the lint cannot check it.
+- Write a text holding a link or a tag with `<i18n-t>`, never `v-html`.
+- `lint` refuses raw text in a template, `placeholder`, `alt`, `title` or `aria-label`, a key missing from the locale files, a translation in `v-html` and HTML in a message.
+- `test:unit` fails when a key is in one locale file only.
+  Component tests render in English.
+
 ## API
 
 The front calls the API only through relative `/api/...` addresses, on its own domain.
