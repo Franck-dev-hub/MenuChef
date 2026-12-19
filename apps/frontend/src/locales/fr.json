@@ -1,4 +1,10 @@
 {
+  "common": {
+    "app_name": "MenuChef",
+    "language": {
+      "label": "Langue"
+    }
+  },
   "home": {
     "title": "MenuChef",
     "tagline": "Recettes, frigo et listes de courses."

@@ -1,6 +1,6 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { applyLocale, i18n, pickLocale } from '@/i18n'
+import { applyLocale, chooseLocale, i18n, localeStorageKey, pickLocale, startLocale } from '@/i18n'
 import en from '@/locales/en.json'
 import fr from '@/locales/fr.json'
 
@@ -35,6 +35,62 @@ describe('applyLocale', () => {
 
     expect(i18n.global.locale.value).toBe('fr')
     expect(document.documentElement.lang).toBe('fr')
+  })
+})
+
+describe('startLocale', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+    localStorage.clear()
+    applyLocale([])
+  })
+
+  it.each([
+    ['en', ['fr-FR'], 'en'],
+    ['de', ['fr-FR'], 'fr'],
+    ['', ['fr-FR'], 'fr'],
+    [null, ['fr-FR'], 'fr'],
+    [null, ['en-US'], 'en'],
+  ])('with %j stored and a %j browser, starts in %s', (stored, languages, expected) => {
+    if (stored !== null) {
+      localStorage.setItem(localeStorageKey, stored)
+    }
+
+    expect(startLocale(languages)).toBe(expected)
+    expect(i18n.global.locale.value).toBe(expected)
+  })
+
+  it('follows the browser when the storage throws', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('Blocked', 'SecurityError')
+    })
+
+    expect(startLocale(['fr-FR'])).toBe('fr')
+  })
+})
+
+describe('chooseLocale', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+    localStorage.clear()
+    applyLocale([])
+  })
+
+  it('applies and stores the locale', () => {
+    chooseLocale('fr')
+
+    expect(i18n.global.locale.value).toBe('fr')
+    expect(localStorage.getItem(localeStorageKey)).toBe('fr')
+  })
+
+  it('still applies the locale when the storage throws', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Blocked', 'SecurityError')
+    })
+
+    chooseLocale('fr')
+
+    expect(i18n.global.locale.value).toBe('fr')
   })
 })
 
