@@ -55,13 +55,14 @@ Otherwise, in this order:
 A failed deployment is not retried until a new image comes.
 To retry it once the cause is fixed, delete `~/.local/state/menuchef-<env>/failed-digest` on the server, or publish a new `rc`.
 `DRY_RUN=1` prints the steps that change something instead of running them.
+`DEMO=1` sends a sample of each Telegram message and deploys nothing.
 
 ## Environments
 
 | Environment | Compose file           | Image tag | Access                                 |
 |-------------|------------------------|-----------|----------------------------------------|
-| Preprod     | `compose.preprod.yaml` | `preprod` | Basic authentication on the whole site |
-| Prod        | `compose.prod.yaml`    | `prod`    | Public                                 |
+| Preprod     | `compose.preprod.yaml` | `preprod` | Home network and VPN, basic auth       |
+| Prod        | `compose.prod.yaml`    | `prod`    | Home network and VPN                   |
 
 - `frontend` is a Caddy that serves the Vite build on `/` and relays `/api` to the API.
   Both environments use the same image: preproduction starts Caddy with `Caddyfile.preprod`, which adds `basic_auth`.

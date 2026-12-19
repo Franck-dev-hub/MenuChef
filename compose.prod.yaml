@@ -11,6 +11,9 @@ services:
   frontend:
     image: ghcr.io/franck-dev-hub/menuchef/frontend:${PROJECT_IMAGE_TAG:-prod}
     restart: unless-stopped
+    # Loopback only: the server's Traefik serves it over HTTPS, see docs/deployment/server.md.
+    ports:
+      - "127.0.0.1:8093:80"
     depends_on:
       - api
 
@@ -42,16 +45,6 @@ services:
       interval: 2s
       timeout: 5s
       retries: 30
-
-  # The tunnel's public hostname points at http://frontend:80, set in Cloudflare.
-  cloudflared:
-    image: cloudflare/cloudflared:2026.12.0
-    restart: unless-stopped
-    command: ["tunnel", "--no-autoupdate", "run"]
-    environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?}
-    depends_on:
-      - frontend
 
 volumes:
   database_data:
