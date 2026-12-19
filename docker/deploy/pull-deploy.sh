@@ -58,11 +58,11 @@ access_line() {
 }
 
 live_message() {
-  printf '✅ MenuChef %s : %s en ligne\n%s' "${ENV}" "$1" "$(access_line)"
+  printf '🍳 ✅ MenuChef %s : %s en ligne\n%s' "${ENV}" "$1" "$(access_line)"
 }
 
 failed_message() {
-  printf '❌ MenuChef %s : échec du déploiement, %s\nJournal : ~/Library/Logs/menuchef-%s-deploy.log' "${ENV}" "$1" "${ENV}"
+  printf '🍳 ❌ MenuChef %s : échec du déploiement, %s\nJournal : ~/Library/Logs/menuchef-%s-deploy.log' "${ENV}" "$1" "${ENV}"
 }
 
 # Records the digest as failed, so the next runs leave it alone until a new image comes.
