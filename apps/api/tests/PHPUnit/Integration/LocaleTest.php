@@ -18,10 +18,12 @@ final class LocaleTest extends WebTestCase
         $english = ['This value should not be blank.', 'The number of servings must be greater than zero.'];
 
         // Request::create() sends an English Accept-Language by default: '' stands for no header.
-        yield 'no header' => ['', 'fr', $french];
+        yield 'no header' => ['', 'en', $english];
         yield 'en' => ['en', 'en', $english];
         yield 'en-US' => ['en-US', 'en', $english];
-        yield 'unsupported de' => ['de', 'fr', $french];
+        yield 'unsupported de' => ['de', 'en', $english];
+        yield 'fr-FR' => ['fr-FR', 'fr', $french];
+        yield 'first supported fr' => ['de, fr;q=0.8', 'fr', $french];
     }
 
     /**
