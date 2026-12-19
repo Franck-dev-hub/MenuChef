@@ -6,11 +6,7 @@ related:
 ---
 
 `compose.yaml`, at the repository root, runs the whole application for development.
-Start it from the root with one command:
-
-```bash
-docker compose up -d
-```
+The [Castor tasks](../../README.md#tasks) start and stop it: `castor start` starts the stack and waits for it, `castor stop` stops it.
 
 | Service       | Image                                        | Role                                                    |
 |---------------|----------------------------------------------|---------------------------------------------------------|
@@ -57,8 +53,6 @@ Production gets its own values, outside Git.
 
 | Task                      | Command                                          |
 |---------------------------|--------------------------------------------------|
-| Start the stack           | `docker compose up -d`                           |
 | See the services          | `docker compose ps`                              |
 | Run a console command     | `docker compose exec api bin/console <command>`  |
 | Run a front script        | `docker compose exec frontend npm run <script>`  |
-| Stop and keep the data    | `docker compose stop`                            |

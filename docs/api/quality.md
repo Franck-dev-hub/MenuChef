@@ -8,6 +8,7 @@ related:
 
 Three tools check `apps/api`.
 They run in the `api` service of the [Docker stack](../docker/stack.md), from the repository root.
+`castor test` and `castor lint` run them with the other checks of the repository, see the [Castor tasks](../../README.md#tasks).
 
 | Check           | Command                                                 | Configuration            |
 |-----------------|---------------------------------------------------------|--------------------------|
