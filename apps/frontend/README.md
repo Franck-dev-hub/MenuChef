@@ -26,7 +26,9 @@ For the tests in watch mode, run `docker compose exec frontend npx vitest`.
 ## Translations
 
 Every shown text is a key of both `src/locales/fr.json` and `src/locales/en.json`, read with `t()`.
-The app takes the first browser language it handles, English otherwise, also the fallback language.
+At start, the app takes the language kept by the selector, else the first browser language it handles, English otherwise, also the fallback language.
+The selector in the header, on every page, applies a language at once and keeps it in `localStorage` under `menuchef.locale`.
+An unknown stored value is ignored, and without storage the choice lasts for the visit only.
 
 - Name a key in British English `snake_case`, under its screen or `common`: `home.title`.
 - Build a key at run time only from a closed list of values, as the lint cannot check it.
