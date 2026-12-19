@@ -19,7 +19,7 @@ Run each command from the repository root.
 | Format the code      | `docker compose exec frontend npm run format`       |
 
 The [Docker stack](../../docs/docker/stack.md) runs the dev server, on port 5173, and lists what it installs at start.
-`castor start`, `castor test` and `castor lint` start the stack and run these checks together, see the [Castor tasks](../../README.md#tasks).
+`castor start` starts the stack, and `castor test` and `castor lint` run these checks with the others, see the [Castor tasks](../../README.md#tasks).
 `lint`, `format:check` and `test:unit` only report and fail on an error: the `lint:fix` and `format` commands make the fixes.
 For the tests in watch mode, run `docker compose exec frontend npx vitest`.
 
@@ -42,4 +42,4 @@ An unknown stored value is ignored, and without storage the choice lasts for the
 The front calls the API only through relative `/api/...` addresses, on its own domain.
 In development, the Vite server relays every `/api` path to the address in `API_PROXY_TARGET`, `http://localhost:8000` without it.
 The stack sets it to the `api` service, `http://api:8080`.
-The relay keeps the front's `Host` header, so the API session cookie belongs to the front's domain as the [API skeleton](../../docs/api/skeleton.md) explains.
+The relay keeps the front's `Host` header, so the API session cookie belongs to the front's domain, the single domain the [API skeleton](../../docs/api/skeleton.md) describes.
