@@ -12,6 +12,9 @@ services:
     image: ghcr.io/franck-dev-hub/menuchef/frontend:${PROJECT_IMAGE_TAG:-preprod}
     restart: unless-stopped
     command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile.preprod", "--adapter", "caddyfile"]
+    # Loopback only: the server's Traefik serves it over HTTPS, see docs/deployment/server.md.
+    ports:
+      - "127.0.0.1:8094:80"
     environment:
       BASIC_AUTH_USER: ${BASIC_AUTH_USER:?}
       BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:?}
@@ -46,15 +49,6 @@ services:
       interval: 2s
       timeout: 5s
       retries: 30
-
-  cloudflared:
-    image: cloudflare/cloudflared:2026.12.0
-    restart: unless-stopped
-    command: ["tunnel", "--no-autoupdate", "run"]
-    environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?}
-    depends_on:
-      - frontend
 
 volumes:
   database_data:

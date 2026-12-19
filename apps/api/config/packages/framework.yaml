@@ -9,7 +9,7 @@ framework:
 
 when@prod:
     framework:
-        # Caddy and the Cloudflare tunnel sit in front, on the stack's private network.
+        # Caddy sits in front on the stack's private network, and Traefik reaches it through the Docker gateway.
         trusted_proxies: 'private_ranges'
         # No x-forwarded-host: Caddy keeps the original Host, and a visitor could forge it.
         trusted_headers: ['x-forwarded-for', 'x-forwarded-proto']

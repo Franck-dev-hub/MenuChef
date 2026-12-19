@@ -6,14 +6,16 @@ related:
 ---
 
 Preproduction and production each run as a Compose stack on the same machine, next to other projects.
-Their project names, `menuchef-preprod` and `menuchef-prod`, and the absence of any published port keep them apart.
+Their project names, `menuchef-preprod` and `menuchef-prod`, keep them apart.
+Each publishes only its `frontend` on the loopback: `127.0.0.1:8093` for production, `127.0.0.1:8094` for preproduction.
+The server's Traefik serves them over HTTPS, on the home network and the VPN only.
 
 ## Done once by hand
 
 - Create a ruleset on the tags `v*`, so only the owner can push them.
 - After the first `rc`, set the `frontend` and `api` packages on GHCR to public: the server reads the registry without an account.
-- In Cloudflare, create one tunnel per environment and its domain, with the public hostname pointing at `http://frontend:80`.
-  Keep each tunnel token.
+- In the server's Traefik, add one router and one service per environment: `menuchef.home.card-vault.fr` to `http://host.docker.internal:8093`, `menuchef-preprod.home.card-vault.fr` to `http://host.docker.internal:8094`.
+  Its wildcard DNS and certificate already cover both names.
 - Generate the preproduction password hash with `caddy hash-password`.
 
 ## Installing a server
@@ -22,7 +24,7 @@ Their project names, `menuchef-preprod` and `menuchef-prod`, and the absence of 
 2. Copy `.env.prod.example` or `.env.preprod.example` to `.env.prod.local` or `.env.preprod.local` in that clone, and replace every `change-me`.
    - `APP_SECRET` is a long random string.
    - `POSTGRES_PASSWORD` uses letters and digits only, as it goes into `DATABASE_URL`.
-   - `TUNNEL_TOKEN` is the token of the environment's tunnel.
+   - `PROJECT_URL` and `PROJECT_ACCESS` are shown in the deploy message, their example values match the Traefik routes.
    - `BASIC_AUTH_USER` and `BASIC_AUTH_HASH`, preproduction only: the hash goes in single quotes.
    - `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are optional.
 

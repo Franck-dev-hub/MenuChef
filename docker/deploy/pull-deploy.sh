@@ -5,7 +5,9 @@
 #   MENUCHEF_ENV (read, prod or preprod)
 #   MENUCHEF_DIR (read, the clone, ~/Server/menuchef or ~/Server/menuchef-preprod by default)
 #   DRY_RUN (read, 1 prints the commands that change something instead of running them)
+#   DEMO (read, 1 sends a sample of each Telegram message and deploys nothing)
 #   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (read from the env file, optional)
+#   PROJECT_URL, PROJECT_ACCESS (read from the env file, shown in the deploy message)
 # Arguments:
 #   None
 # Outputs:
@@ -46,13 +48,30 @@ notify() {
       --data-urlencode "text=$1" || log "Telegram message not sent"
 }
 
+# Who can reach the stack, and where, for the deploy message.
+access_line() {
+  case "${PROJECT_ACCESS:-}" in
+    public) printf '🌍 Public : %s' "${PROJECT_URL:-}" ;;
+    private) printf '🔒 Privé : %s' "${PROJECT_URL:-}" ;;
+    *) printf '%s' "${PROJECT_URL:-}" ;;
+  esac
+}
+
+live_message() {
+  printf '✅ MenuChef %s : %s en ligne\n%s' "${ENV}" "$1" "$(access_line)"
+}
+
+failed_message() {
+  printf '❌ MenuChef %s : échec du déploiement, %s\nJournal : ~/Library/Logs/menuchef-%s-deploy.log' "${ENV}" "$1" "${ENV}"
+}
+
 # Records the digest as failed, so the next runs leave it alone until a new image comes.
 fail() {
   log "ERROR: $*" >&2
   if [[ -n "${DIGEST}" && "${DRY_RUN:-}" != 1 ]]; then
     printf '%s\n' "${DIGEST}" > "${STATE_DIR}/failed-digest"
   fi
-  notify "MenuChef ${ENV}: deployment failed, $*"
+  notify "$(failed_message "$*")"
   exit 1
 }
 
@@ -69,7 +88,7 @@ compose() {
 }
 
 check_secrets() {
-  local required='APP_SECRET POSTGRES_PASSWORD TUNNEL_TOKEN'
+  local required='APP_SECRET POSTGRES_PASSWORD'
   local key value missing=''
   if [[ "${ENV}" == preprod ]]; then
     required="${required} BASIC_AUTH_USER BASIC_AUTH_HASH"
@@ -145,6 +164,12 @@ main() {
   . "./${ENV_FILE}"
   set +a
 
+  if [[ "${DEMO:-}" == 1 ]]; then
+    notify "$(live_message "DÉMO $(git describe --tags 2>/dev/null || echo vX.Y.Z)")"
+    notify "$(failed_message "DÉMO docker compose pull failed")"
+    exit 0
+  fi
+
   # No fail() here: a registry outage would send a message every 5 minutes.
   if ! DIGEST="$(docker buildx imagetools inspect "${IMAGE_REPO}/api:${ENV}" --format '{{.Manifest.Digest}}')"; then
     log "ERROR: cannot read ${IMAGE_REPO}/api:${ENV} on GHCR" >&2
@@ -183,7 +208,7 @@ main() {
     rm -f "${STATE_DIR}/failed-digest"
   fi
   log "Deployed ${version}"
-  notify "MenuChef ${ENV}: ${version} deployed"
+  notify "$(live_message "${version}")"
 }
 
 # Called last: bash has read the whole script before git checkout rewrites it.
