@@ -45,24 +45,32 @@ notify() {
   printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "${TELEGRAM_BOT_TOKEN}" \
     | curl -fsS -m 10 -o /dev/null -K - \
       --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-      --data-urlencode "text=$1" || log "Telegram message not sent"
+      --data-urlencode "text=$1" \
+      --data-urlencode parse_mode=HTML \
+      --data-urlencode 'link_preview_options={"is_disabled":true}' || log "Telegram message not sent"
 }
 
 # Who can reach the stack, and where, for the deploy message.
-access_line() {
+access_word() {
   case "${PROJECT_ACCESS:-}" in
-    public) printf '🌍 Public : %s' "${PROJECT_URL:-}" ;;
-    private) printf '🔒 Privé : %s' "${PROJECT_URL:-}" ;;
-    *) printf '%s' "${PROJECT_URL:-}" ;;
+    public) printf public ;;
+    private) printf privé ;;
   esac
 }
 
+# The message is HTML: a failure reason may hold <, > or &.
+html() {
+  sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' <<< "$1"
+}
+
 live_message() {
-  printf '🍳 ✅ MenuChef %s : %s en ligne\n%s' "${ENV}" "$1" "$(access_line)"
+  printf '🟢 <b>%s - DEPLOY</b> %s\nmenuchef\n<code>%s en ligne</code>\n%s' \
+    "$(tr '[:lower:]' '[:upper:]' <<< "${ENV}")" "$(access_word)" "$1" "${PROJECT_URL:-}"
 }
 
 failed_message() {
-  printf '🍳 ❌ MenuChef %s : échec du déploiement, %s\nJournal : ~/Library/Logs/menuchef-%s-deploy.log' "${ENV}" "$1" "${ENV}"
+  printf '🔴 <b>%s - DEPLOY</b> %s\nmenuchef\n<code>en échec : %s</code>\n~/Library/Logs/menuchef-%s-deploy.log' \
+    "$(tr '[:lower:]' '[:upper:]' <<< "${ENV}")" "$(access_word)" "$(html "$1")" "${ENV}"
 }
 
 # Records the digest as failed, so the next runs leave it alone until a new image comes.
