@@ -14,7 +14,7 @@ The server's Traefik serves them over HTTPS, on the home network and the VPN onl
 
 - Create a ruleset on the tags `v*`, so only the owner can push them.
 - After the first `rc`, set the `frontend` and `api` packages on GHCR to public: the server reads the registry without an account.
-- In the server's Traefik, add one router and one service per environment: `menuchef.home.card-vault.fr` to `http://host.docker.internal:8093`, `menuchef-preprod.home.card-vault.fr` to `http://host.docker.internal:8094`.
+- In the server's Traefik, add one router and one service per environment: `menuchef.home.tabularium.fr` to `http://host.docker.internal:8093`, `menuchef-preprod.home.tabularium.fr` to `http://host.docker.internal:8094`.
   Its wildcard DNS and certificate already cover both names.
 - Generate the preproduction password hash with `caddy hash-password`.
 
