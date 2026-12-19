@@ -1,8 +1,11 @@
 # Preproduction stack of docker/deploy/pull-deploy.sh, run with --env-file .env.preprod.local.
 name: menuchef-preprod
 
+# Diun skips the images of this repository: the deploy script already follows their tags.
 x-api: &api
   image: ghcr.io/franck-dev-hub/menuchef/api:${PROJECT_IMAGE_TAG:-preprod}
+  labels:
+    diun.enable: "false"
   environment:
     APP_SECRET: ${APP_SECRET:?}
     DATABASE_URL: postgresql://menuchef:${POSTGRES_PASSWORD:?}@database:5432/menuchef?serverVersion=19&charset=utf8
@@ -10,6 +13,8 @@ x-api: &api
 services:
   frontend:
     image: ghcr.io/franck-dev-hub/menuchef/frontend:${PROJECT_IMAGE_TAG:-preprod}
+    labels:
+      diun.enable: "false"
     restart: unless-stopped
     command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile.preprod", "--adapter", "caddyfile"]
     # Loopback only: the server's Traefik serves it over HTTPS, see docs/deployment/server.md.
