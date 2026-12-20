@@ -1,5 +1,5 @@
 {
-    "version": "3ebdc71",
+    "version": "dc1ecac",
     "answers": {
         "name": "MenuChef",
         "slug": "menuchef",
@@ -51,6 +51,7 @@
         ".github/workflows/ci-images.yml",
         ".github/workflows/ci.yaml",
         ".github/workflows/deploy.yaml",
+        ".github/workflows/renovate-notify.yml",
         ".github/workflows/versions.yml",
         ".gitignore",
         "apps/api/.gitignore",

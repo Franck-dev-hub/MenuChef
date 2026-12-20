@@ -1,0 +1,63 @@
+name: Renovate notify
+
+# Sends each Renovate pull request to Telegram, with the versions it moves.
+on:
+  pull_request:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  notify:
+    name: Telegram
+    if: github.event.pull_request.user.login == 'renovate[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # Passed through env, never inlined: the title and body are text written by the bot.
+          REPO: ${{ github.event.repository.name }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+          URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          if [[ -z "$TELEGRAM_BOT_TOKEN" || -z "$TELEGRAM_CHAT_ID" ]]; then
+            echo "::notice::No Telegram secrets, nothing sent."
+            exit 0
+          fi
+          esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
+
+          # A row of Renovate's table is "| [package](link) | … | `old` -> `new` | …".
+          changes=$(grep -E '^\| \[' <<< "$BODY" | while IFS= read -r row; do
+            package=$(sed -E 's/^\| \[([^]]+)\].*/\1/' <<< "$row")
+            # shellcheck disable=SC2016 # The backticks are literal: Renovate quotes each version.
+            change=$(grep -oE '`[^`]+` -> `[^`]+`' <<< "$row" | head -1 | tr -d '`' | sed 's/ -> / → /')
+            printf '%s %s\n' "$package" "$change"
+          done)
+          count=$(grep -c . <<< "$changes" || true)
+          if (( count > 15 )); then
+            changes="$(head -15 <<< "$changes")
+          … et $((count - 15)) autres"
+          fi
+
+          if grep -q '\*\*Automerge\*\*: Enabled' <<< "$BODY"; then
+            merge="Fusion automatique si la CI passe."
+          else
+            merge="À valider à la main."
+          fi
+
+          text="🔧 <b>Renovate</b> $(esc <<< "$REPO")
+          <a href=\"${URL}\">#${NUMBER} $(esc <<< "$TITLE")</a>
+          ${changes:+<code>$(esc <<< "$changes")</code>
+          }${merge}"
+
+          # The token goes through curl's config on stdin, so it never shows in the logs.
+          printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$TELEGRAM_BOT_TOKEN" \
+            | curl -fsS -m 20 -o /dev/null -K - \
+                --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+                --data-urlencode "parse_mode=HTML" \
+                --data-urlencode 'link_preview_options={"is_disabled":true}' \
+                --data-urlencode "text=${text}"

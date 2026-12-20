@@ -1,7 +1,21 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "timezone": "Europe/Paris",
+  "schedule": ["before 9am on monday"],
+  "minimumReleaseAge": "3 days",
+  "commitMessagePrefix": "[Chore]",
   "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "description": "A security fix opens at once, without waiting for Monday or for the release age.",
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null
+  },
+  "lockFileMaintenance": {
+    "description": "Indirect dependencies, on the first Monday of the month.",
+    "enabled": true,
+    "schedule": ["* 0-8 1-7 * 1"]
+  },
   "ignoreDeps": ["ghcr.io/franck-dev-hub/menuchef/ci/php"],
   "customManagers": [
     {
@@ -15,6 +29,27 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "One pull request per ecosystem for the non-major updates.",
+      "matchManagers": ["composer"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "PHP non-major"
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "JS non-major"
+    },
+    {
+      "matchManagers": ["custom.regex", "dockerfile", "docker-compose", "github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "Docker and CI non-major"
+    },
+    {
+      "description": "The CI proves a non-major update: GitHub merges it once the required checks pass.",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest", "lockFileMaintenance"],
+      "automerge": true
+    },
     {
       "description": "The Playwright package must match the runner image, so both move in one PR.",
       "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
