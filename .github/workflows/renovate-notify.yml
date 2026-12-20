@@ -30,11 +30,11 @@ jobs:
           fi
           esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
 
-          # A row of Renovate's table is "| [package](link) | … | `old` -> `new` | …".
+          # A row of Renovate's table is "| [package](link) | … | `old` → `new` | …", or -> before.
           changes=$(grep -E '^\| \[' <<< "$BODY" | while IFS= read -r row; do
             package=$(sed -E 's/^\| \[([^]]+)\].*/\1/' <<< "$row")
             # shellcheck disable=SC2016 # The backticks are literal: Renovate quotes each version.
-            change=$(grep -oE '`[^`]+` -> `[^`]+`' <<< "$row" | head -1 | tr -d '`' | sed 's/ -> / → /')
+            change=$(grep -oE '`[^`]+` (->|→) `[^`]+`' <<< "$row" | head -1 | tr -d '`' | sed 's/ -> / → /')
             printf '%s %s\n' "$package" "$change"
           done)
           count=$(grep -c . <<< "$changes" || true)
