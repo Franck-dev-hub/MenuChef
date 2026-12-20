@@ -1,0 +1,133 @@
+{
+  "legal-notice": {
+    "title": "Mentions légales",
+    "updated": "Mis à jour le [À compléter : date].",
+    "sections": [
+      {
+        "heading": "Éditeur",
+        "paragraphs": [
+          "MenuChef est édité par [À compléter : nom ou raison sociale, forme juridique, adresse, SIRET].",
+          "Directeur de la publication : [À compléter : nom].",
+          "Contact : contact@menuchef.home.tabularium.fr"
+        ]
+      },
+      {
+        "heading": "Hébergeur",
+        "paragraphs": ["[À compléter : nom de l'hébergeur, adresse, téléphone]."]
+      },
+      {
+        "heading": "Propriété intellectuelle",
+        "paragraphs": [
+          "Les textes, images et logos de MenuChef appartiennent à leur éditeur, sauf mention contraire. Toute reproduction sans accord écrit est interdite."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Conditions d'utilisation",
+    "updated": "Mis à jour le [À compléter : date].",
+    "sections": [
+      {
+        "heading": "Objet",
+        "paragraphs": [
+          "Ces conditions encadrent l'utilisation de MenuChef. Créer un compte vaut acceptation de ces conditions."
+        ]
+      },
+      {
+        "heading": "Compte",
+        "paragraphs": [
+          "Vous gardez votre mot de passe secret et restez responsable de ce qui est fait avec votre compte. Vous pouvez supprimer votre compte à tout moment en écrivant à contact@menuchef.home.tabularium.fr."
+        ]
+      },
+      {
+        "heading": "Service",
+        "paragraphs": [
+          "Le service est fourni tel quel. L'éditeur peut le modifier ou l'interrompre, en prévenant les utilisateurs quand c'est possible."
+        ]
+      },
+      {
+        "heading": "Droit applicable",
+        "paragraphs": [
+          "Ces conditions relèvent du droit français. [À compléter : ajouter des conditions de vente si l'app vend quelque chose.]"
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "updated": "Mis à jour le [À compléter : date].",
+    "sections": [
+      {
+        "heading": "Données collectées",
+        "paragraphs": [
+          "Pour un compte : l'adresse e-mail, le pseudo et une empreinte du mot de passe, jamais le mot de passe lui-même. [À compléter : les autres données de l'app.]"
+        ]
+      },
+      {
+        "heading": "Utilisation",
+        "paragraphs": [
+          "Ces données servent seulement à faire fonctionner votre compte. Elles ne sont ni vendues ni cédées."
+        ]
+      },
+      {
+        "heading": "Durée de conservation",
+        "paragraphs": [
+          "Les données sont gardées tant que le compte existe, puis supprimées. [À compléter : durées des sauvegardes.]"
+        ]
+      },
+      {
+        "heading": "Vos droits",
+        "paragraphs": [
+          "Vous pouvez accéder à vos données, les corriger, les supprimer ou les recevoir en écrivant à contact@menuchef.home.tabularium.fr. Vous pouvez aussi saisir la CNIL."
+        ]
+      }
+    ]
+  },
+  "cookies": {
+    "title": "Cookies",
+    "updated": "Mis à jour le [À compléter : date].",
+    "sections": [
+      {
+        "heading": "Cookies nécessaires",
+        "paragraphs": [
+          "Un cookie de session garde votre connexion ouverte. Un second cookie, posé seulement si vous cochez « Rester connecté », la garde 30 jours. Ils sont nécessaires au service et ne demandent pas de consentement."
+        ]
+      },
+      {
+        "heading": "Mesure d'audience",
+        "paragraphs": [
+          "[À compléter : outil de mesure d'audience et réglage, ou supprimer cette section.]"
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "sections": [
+      {
+        "heading": "J'ai oublié mon mot de passe",
+        "paragraphs": [
+          "Sur la page de connexion, choisissez « Mot de passe oublié ? ». Un lien valable une heure arrive par e-mail."
+        ]
+      },
+      {
+        "heading": "Comment supprimer mon compte ?",
+        "paragraphs": [
+          "Écrivez à contact@menuchef.home.tabularium.fr depuis l'adresse de votre compte."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "sections": [
+      {
+        "heading": "Nous écrire",
+        "paragraphs": [
+          "Une question, un problème, une idée : contact@menuchef.home.tabularium.fr",
+          "[À compléter : délai de réponse habituel.]"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+services:
+  caddy:
+    command: ["caddy", "run", "--config", "/etc/caddy/proxy.dev.Caddyfile", "--adapter", "caddyfile"]
+    environment:
+      # Read by docker-gen-hosts, which maps this name to the container's IP in /etc/hosts.
+      DOMAIN_NAME: ${PROJECT_DOMAIN:?error}
+    ports:
+      - "127.0.0.1:${HTTP_PORT:?error}:80"
+
+  api:
+    build:
+      target: frankenphp_dev
+    hostname: api
+    user: "${PROJECT_USER_ID:?error}:${PROJECT_GROUP_ID:?error}"
+    environment:
+      APP_ENV: dev
+      APP_DEBUG: 1
+      XDEBUG_MODE: ${XDEBUG_MODE:-off}
+      XDEBUG_CONFIG: >-
+        client_host=host.docker.internal
+        client_port=9003
+      PHP_IDE_CONFIG: serverName=${PROJECT_NAME:?error}
+    # !override drops the api_var volume: root-owned, it would hide the bind-mounted var/.
+    volumes: !override
+      - ../apps:/home/${PROJECT_NAME:?error}/sources
+      - ./caddy/api.Caddyfile:/etc/frankenphp/Caddyfile:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    image: node:${NODEJS_VERSION:?error}-alpine
+    build: !reset
+    working_dir: /app
+    user: "${PROJECT_USER_ID:?error}:${PROJECT_GROUP_ID:?error}"
+    command: ["sh", "-c", "npm install -g --prefix /tmp/pnpm pnpm@${PNPM_VERSION:?error} && pnpm install && pnpm exec ng serve --host 0.0.0.0"]
+    environment:
+      # The container user cannot write /usr/local, so pnpm lives in /tmp.
+      PATH: /tmp/pnpm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      CHOKIDAR_USEPOLLING: "true"
+      CI: "true"
+      pnpm_config_frozen_lockfile: "false"
+    volumes:
+      - ../apps/frontend:/app
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1:4200 >/dev/null 2>&1 || exit 1"]
+      start_period: 300s
+      interval: 5s
+      timeout: 5s
+      retries: 5

@@ -1,0 +1,21 @@
+.buttons {
+  border-collapse: collapse;
+}
+
+.buttons__head,
+.buttons__name,
+.buttons__cell {
+  padding: var(--space-2) var(--space-4) var(--space-2) 0;
+  text-align: start;
+}
+
+.buttons__head {
+  font-size: var(--text-caption);
+  color: var(--ink-soft);
+}
+
+.buttons__name {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: 400;
+}

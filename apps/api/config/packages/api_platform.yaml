@@ -1,21 +1,8 @@
+# Replaces the core file: resources must read the session, so they cannot be stateless.
 api_platform:
     title: MenuChef API
     version: 1.0.0
     defaults:
-        stateless: true
+        stateless: false
         cache_headers:
-            vary: ['Content-Type', 'Authorization', 'Origin']
-
-when@prod:
-    api_platform:
-        # A private API publishes no contract: this also turns off Swagger UI, ReDoc and Scalar.
-        enable_docs: false
-
-when@test:
-    api_platform:
-        mapping:
-            # Listing one path drops the default ones: src/ApiResource and src/Entity stay listed.
-            paths:
-                - '%kernel.project_dir%/src/ApiResource'
-                - '%kernel.project_dir%/src/Entity'
-                - '%kernel.project_dir%/tests/Fixtures/ApiResource'
+            vary: ['Content-Type', 'Cookie', 'Origin']

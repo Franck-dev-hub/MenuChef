@@ -1,0 +1,16 @@
+# Preprod entry point, HTTP only, behind a basic auth: the credentials live in .env.preprod.local.
+{
+	admin off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	basic_auth {
+		{$PREPROD_AUTH_USER} {$PREPROD_AUTH_HASH}
+	}
+
+	import proxy.routes.caddy
+	reverse_proxy frontend:80
+}

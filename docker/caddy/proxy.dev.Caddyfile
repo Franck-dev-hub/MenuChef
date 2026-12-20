@@ -1,0 +1,10 @@
+# Dev entry point: the same routes, the Angular dev server for the rest, and the dev tools.
+{
+	admin off
+}
+
+:80 {
+	import proxy.routes.caddy
+	import dev.d/*.caddy
+	reverse_proxy frontend:4200
+}

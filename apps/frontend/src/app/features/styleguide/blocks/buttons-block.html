@@ -1,0 +1,31 @@
+<app-styleguide-section [heading]="'styleguide.buttons.title' | transloco">
+  <!-- t(styleguide.buttons.primary, styleguide.buttons.secondary, styleguide.buttons.ghost, styleguide.buttons.danger) -->
+  <table class="buttons">
+    <thead>
+      <tr>
+        <th class="buttons__head" scope="col">{{ 'styleguide.buttons.variant' | transloco }}</th>
+        <th class="buttons__head" scope="col">{{ 'styleguide.buttons.enabled' | transloco }}</th>
+        <th class="buttons__head" scope="col">{{ 'styleguide.buttons.disabled' | transloco }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (variant of variants; track variant) {
+        <tr>
+          <th class="buttons__name" scope="row">
+            <code>{{ variant }}</code>
+          </th>
+          <td class="buttons__cell">
+            <app-button [variant]="variant">
+              {{ 'styleguide.buttons.' + variant | transloco }}
+            </app-button>
+          </td>
+          <td class="buttons__cell">
+            <app-button [variant]="variant" [disabled]="true">
+              {{ 'styleguide.buttons.' + variant | transloco }}
+            </app-button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</app-styleguide-section>

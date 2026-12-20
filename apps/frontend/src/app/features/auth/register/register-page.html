@@ -1,0 +1,77 @@
+<app-auth-card [heading]="'auth.register.title' | transloco">
+  <!-- t(auth.errors.username.invalid, auth.errors.username.taken, auth.errors.email.invalid, auth.errors.email.taken, auth.errors.confirmation.mismatch) -->
+  <!-- t(auth.errors.password.too_short, auth.errors.password.too_long, auth.errors.password.contains_identity, auth.errors.password.compromised) -->
+  <form class="auth-card__form" novalidate (ngSubmit)="submit()">
+    @let usernameKey = usernameError();
+    <app-field
+      autocomplete="username"
+      required
+      [icon]="icons.user"
+      [placeholder]="'auth.register.usernameExample' | transloco"
+      [label]="'auth.register.username' | transloco"
+      [error]="usernameKey ? (usernameKey | transloco) : undefined"
+      [(value)]="username"
+      (blurred)="leave('username')"
+    />
+    @let emailKey = emailError();
+    <app-field
+      type="email"
+      autocomplete="email"
+      inputmode="email"
+      required
+      [icon]="icons.mail"
+      [placeholder]="'auth.emailExample' | transloco"
+      [label]="'auth.email' | transloco"
+      [error]="emailKey ? (emailKey | transloco) : undefined"
+      [(value)]="email"
+      (blurred)="leave('email')"
+    />
+    @if (emailTaken()) {
+      <a class="auth-card__link" [routerLink]="['/', language(), 'forgot-password']">{{
+        'auth.forgot.link' | transloco
+      }}</a>
+    }
+    @let error = passwordError();
+    <app-field
+      type="password"
+      autocomplete="new-password"
+      required
+      [icon]="icons.lock"
+      [placeholder]="'auth.password.example' | transloco"
+      [label]="'auth.password.label' | transloco"
+      [error]="error ? (error.key | transloco: error.params) : undefined"
+      [(value)]="password"
+      (blurred)="leave('password')"
+    />
+    @let confirmationKey = confirmationError();
+    <app-field
+      type="password"
+      autocomplete="new-password"
+      required
+      [icon]="icons.lock"
+      [placeholder]="'auth.password.example' | transloco"
+      [label]="'auth.password.confirmation' | transloco"
+      [error]="confirmationKey ? (confirmationKey | transloco) : undefined"
+      [(value)]="confirmation"
+      (blurred)="leave('confirmation')"
+    />
+    <app-password-checklist
+      [password]="password()"
+      [confirmation]="confirmation()"
+      [identity]="identity()"
+    />
+    @if (failure(); as failure) {
+      <!-- t(auth.failure.too_many_attempts, auth.failure.unknown) -->
+      <p class="auth-card__error" role="alert">{{ 'auth.failure.' + failure | transloco }}</p>
+    }
+    <app-button type="submit" block [disabled]="pending()">
+      {{ 'auth.register.submit' | transloco }}
+    </app-button>
+  </form>
+  <p class="auth-card__foot">
+    {{ 'auth.register.hasAccount' | transloco }}
+    <a class="auth-card__link" [routerLink]="['/', language(), 'login']">{{
+      'auth.submit' | transloco
+    }}</a>
+  </p>
+</app-auth-card>

@@ -1,0 +1,10 @@
+# Mailpit catches every mail sent in dev: its web UI is at /_dev/mail/.
+services:
+  api:
+    environment:
+      MAILER_DSN: smtp://mailpit:1025
+
+  mailpit:
+    image: axllent/mailpit:${MAILPIT_VERSION:?error}
+    environment:
+      MP_WEBROOT: /_dev/mail/

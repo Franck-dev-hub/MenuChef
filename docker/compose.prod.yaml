@@ -1,0 +1,43 @@
+# Prod images come from the registry by a required tag, and migrations run before the api starts.
+services:
+  caddy:
+    # Loopback only: the front proxy of the server terminates TLS and forwards here.
+    ports:
+      - "127.0.0.1:${HTTP_PORT:?error}:80"
+
+  api:
+    image: ${DOCKER_REGISTRY:?error}/api:${PROJECT_IMAGE_TAG:?error}
+    # Diun skips these images: the deploy script already follows their tags.
+    labels:
+      diun.enable: "false"
+    build: !reset
+    depends_on:
+      database:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  frontend:
+    image: ${DOCKER_REGISTRY:?error}/frontend:${PROJECT_IMAGE_TAG:?error}
+    labels:
+      diun.enable: "false"
+    build: !reset
+    environment:
+      APP_VERSION: ${APP_VERSION:-dev}
+
+  migrate:
+    image: ${DOCKER_REGISTRY:?error}/api:${PROJECT_IMAGE_TAG:?error}
+    labels:
+      diun.enable: "false"
+    command: ["php", "bin/console", "doctrine:migrations:migrate", "--no-interaction", "--all-or-nothing", "--allow-no-migration"]
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: 0
+      APP_SECRET: ${APP_SECRET:?error}
+      DEFAULT_URI: ${DEFAULT_URI:?error}
+      DATABASE_URL: postgresql://${POSTGRES_USER:?error}:${POSTGRES_PASSWORD:?error}@database:5432/${POSTGRES_DB:?error}?serverVersion=${POSTGRES_VERSION:?error}&charset=utf8
+      CONTAINER_USER: ${PROJECT_NAME:?error}
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: "no"

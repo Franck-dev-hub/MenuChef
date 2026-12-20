@@ -1,0 +1,25 @@
+<section class="settings" aria-labelledby="settings-title">
+  <h1 class="settings__title" id="settings-title">{{ 'ui.settings.title' | transloco }}</h1>
+  <div class="settings__group">
+    <h2 class="settings__label">{{ 'ui.settings.theme.label' | transloco }}</h2>
+    <app-segments
+      [label]="'ui.settings.theme.label' | transloco"
+      [options]="[
+        { value: 'system', label: 'ui.settings.theme.system' | transloco },
+        { value: 'light', label: 'ui.settings.theme.light' | transloco },
+        { value: 'dark', label: 'ui.settings.theme.dark' | transloco },
+      ]"
+      [value]="theme.choice()"
+      (valueChange)="switchTheme($event)"
+    />
+  </div>
+  <div class="settings__group">
+    <h2 class="settings__label">{{ 'ui.settings.language' | transloco }}</h2>
+    <app-segments
+      [label]="'ui.settings.language' | transloco"
+      [options]="languages"
+      [value]="language.language()"
+      (valueChange)="switchLanguage($event)"
+    />
+  </div>
+</section>

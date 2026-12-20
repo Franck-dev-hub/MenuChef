@@ -1,0 +1,20 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": [
+            "src"
+        ]
+    },
+    "mutators": {
+        "@default": true,
+        // The code field is cut to 3 characters first: the anchors can never change the match.
+        "PregMatchRemoveCaret": {"ignore": ["App\\Controller\\ErrorReportController::__invoke"]},
+        "PregMatchRemoveDollar": {"ignore": ["App\\Controller\\ErrorReportController::__invoke"]}
+    },
+    "logs": {
+        "text": "var/log/infection.log",
+        "github": true
+    },
+    "tmpDir": "var/cache/infection",
+    "minCoveredMsi": 100
+}

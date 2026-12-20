@@ -1,0 +1,165 @@
+.account-panel-host {
+  display: contents;
+}
+
+.account-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(360px, 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sheet) 0 0 var(--radius-sheet);
+  background: var(--surface);
+  box-shadow: var(--shadow-overlay);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transition: translate 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.account-panel::backdrop {
+  background: var(--scrim);
+  transition: opacity 260ms ease;
+}
+
+@starting-style {
+  .account-panel:modal {
+    translate: 100% 0;
+  }
+
+  .account-panel:modal::backdrop {
+    opacity: 0;
+  }
+}
+
+.account-panel__inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.account-panel__grip {
+  display: none;
+}
+
+.account-panel__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3) var(--space-4) var(--space-4);
+}
+
+.account-panel__identity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account-panel__title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-heading);
+  line-height: 1.5rem;
+  font-weight: 650;
+}
+
+.account-panel__email {
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--text-caption);
+  line-height: 1.125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-panel__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.account-panel__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 0 var(--space-4) var(--space-6);
+}
+
+.account-panel__version {
+  margin: auto 0 0;
+  padding-top: var(--space-6);
+  color: var(--muted);
+  font-size: var(--text-caption);
+  line-height: 1.125rem;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .account-panel__close:hover {
+    background-image: linear-gradient(var(--hover), var(--hover));
+  }
+}
+
+/* Phones: a sheet the finger pulls down. */
+@media (max-width: 55.99rem) {
+  .account-panel {
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 88dvh;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  }
+
+  @starting-style {
+    .account-panel:modal {
+      translate: 0 100%;
+    }
+  }
+
+  .account-panel__inner {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .account-panel__grip {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 2px;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .account-panel__head {
+    padding-top: var(--space-2);
+    touch-action: none;
+  }
+
+  .account-panel__bar {
+    width: 40px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-panel,
+  .account-panel::backdrop {
+    transition: none;
+  }
+}

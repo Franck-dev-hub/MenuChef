@@ -1,0 +1,17 @@
+<dialog #dialog class="dialog" [attr.aria-labelledby]="headingId" (close)="closed()">
+  <div class="dialog__panel">
+    <header class="dialog__header">
+      <h2 class="dialog__heading" [id]="headingId">{{ heading() }}</h2>
+      <button
+        class="dialog__close"
+        type="button"
+        [attr.aria-label]="'ui.close' | transloco"
+        (click)="close()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </header>
+    <div class="dialog__body"><ng-content /></div>
+    <footer class="dialog__actions"><ng-content select="[dialogActions]" /></footer>
+  </div>
+</dialog>

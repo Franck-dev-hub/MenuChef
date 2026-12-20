@@ -1,0 +1,73 @@
+{
+  "title": "Guide de style",
+  "lead": "Chaque jeton et composant de la base, dans le thème actuel.",
+  "theme": {
+    "label": "Thème",
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "colours": {
+    "title": "Couleurs"
+  },
+  "type": {
+    "title": "Échelle typographique",
+    "sample": "Portez ce vieux whisky au juge blond qui fume."
+  },
+  "spacing": {
+    "title": "Espacements",
+    "shapes": "Arrondis, ombre et taille de cible"
+  },
+  "buttons": {
+    "title": "Boutons",
+    "variant": "Variante",
+    "enabled": "Actif",
+    "disabled": "Désactivé",
+    "primary": "Enregistrer",
+    "secondary": "Modifier",
+    "ghost": "Annuler",
+    "danger": "Supprimer"
+  },
+  "fields": {
+    "title": "Champs",
+    "name": "Nom",
+    "nameHint": "Une valeur simple, recopiée dessous.",
+    "email": "E-mail",
+    "emailHint": "Un FormControl : laissez-le vide ou invalide, puis sortez du champ.",
+    "emailError": "Saisissez une adresse e-mail valide.",
+    "password": "Mot de passe",
+    "passwordError": "Il manque 11 caractères.",
+    "disabled": "Désactivé",
+    "disabledValue": "En lecture seule pour l’instant"
+  },
+  "cards": {
+    "title": "Cartes",
+    "flat": "Carte à plat",
+    "raised": "Carte en relief",
+    "body": "Un titre, un corps et un pied pour les actions.",
+    "bare": "Une carte avec un corps seulement.",
+    "action": "Ouvrir"
+  },
+  "dialog": {
+    "title": "Boîte de dialogue",
+    "open": "Ouvrir la boîte de dialogue",
+    "heading": "Supprimer cette recette ?",
+    "body": "Échap, un clic sur le fond ou le bouton de fermeture la ferme.",
+    "cancel": "Annuler",
+    "confirm": "Supprimer",
+    "done": "La recette est supprimée."
+  },
+  "toasts": {
+    "title": "Notifications",
+    "info": "Info",
+    "success": "Succès",
+    "warning": "Avertissement",
+    "danger": "Erreur",
+    "sticky": "Jusqu’à fermeture",
+    "infoMessage": "Une nouvelle version est disponible.",
+    "successMessage": "Vos modifications sont enregistrées.",
+    "warningMessage": "La connexion est lente.",
+    "dangerMessage": "Les modifications n’ont pas pu être enregistrées.",
+    "stickyMessage": "Ce message reste jusqu’à ce que vous le fermiez."
+  }
+}

@@ -1,0 +1,16 @@
+# The embedded server of FrankenPHP: the front proxy reaches it on port 8000.
+{
+	admin 127.0.0.1:2019
+}
+
+:8000 {
+	root * {$CADDY_ROOT_FOLDER}
+	php_server
+
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+	}
+}

@@ -1,0 +1,17 @@
+<app-styleguide-section [heading]="'styleguide.cards.title' | transloco">
+  <div class="cards">
+    <app-card [heading]="'styleguide.cards.flat' | transloco" [level]="3">
+      <p>{{ 'styleguide.cards.body' | transloco }}</p>
+      <app-button cardFooter variant="secondary">{{
+        'styleguide.cards.action' | transloco
+      }}</app-button>
+    </app-card>
+    <app-card [heading]="'styleguide.cards.raised' | transloco" [level]="3" [raised]="true">
+      <p>{{ 'styleguide.cards.body' | transloco }}</p>
+      <app-button cardFooter>{{ 'styleguide.cards.action' | transloco }}</app-button>
+    </app-card>
+    <app-card>
+      <p>{{ 'styleguide.cards.bare' | transloco }}</p>
+    </app-card>
+  </div>
+</app-styleguide-section>

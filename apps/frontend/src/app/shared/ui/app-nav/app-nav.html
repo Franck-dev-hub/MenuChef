@@ -1,0 +1,42 @@
+<nav class="app-nav__inner" [attr.aria-label]="label()">
+  <button
+    class="app-nav__brand"
+    type="button"
+    [attr.aria-expanded]="!collapsed()"
+    [attr.aria-label]="(collapsed() ? 'ui.nav.expand' : 'ui.nav.collapse') | transloco"
+    (click)="toggle()"
+  >
+    <app-logo class="app-nav__logo" />
+    <span class="app-nav__label">{{ name() }}</span>
+  </button>
+  @let at = marker();
+  <span
+    class="app-nav__marker"
+    aria-hidden="true"
+    [class.app-nav__marker--gliding]="gliding()"
+    [class.app-nav__marker--hidden]="!at"
+    [style.--marker-left.px]="at?.left"
+    [style.--marker-x.px]="at?.centreX"
+    [style.--marker-y.px]="at?.centreY"
+  ></span>
+  @for (item of items(); track item.label) {
+    <a
+      #link
+      class="app-nav__item"
+      [routerLink]="item.link"
+      routerLinkActive="app-nav__item--current"
+      (isActiveChange)="onActive($event, link)"
+      ariaCurrentWhenActive="page"
+      [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+      [attr.title]="collapsed() ? item.label : null"
+    >
+      <app-icon class="app-nav__icon" [icon]="item.icon" />
+      <span class="app-nav__label">{{ item.label }}</span>
+    </a>
+  }
+  <app-account-button
+    class="app-nav__account"
+    [folded]="collapsed()"
+    (pressed)="account.emit($event)"
+  />
+</nav>

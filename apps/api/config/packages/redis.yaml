@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../schema.json
+# Defaults for the CI and the tests, which run without the Docker stack.
+parameters:
+    env(REDIS_CACHE_URL): 'redis://redis-cache:6379'
+    env(REDIS_SESSION_URL): 'redis://redis-session:6379'
+
+cache:
+    app: cache.adapter.redis
+    default_redis_provider: '%env(REDIS_CACHE_URL)%'
+
+framework:
+    session:
+        handler_id: '%env(REDIS_SESSION_URL)%'
+
+when@test:
+    cache:
+        app: cache.adapter.array
+    framework:
+        session:
+            handler_id: null

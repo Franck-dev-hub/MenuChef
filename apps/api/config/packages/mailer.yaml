@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.json
+parameters:
+    env(MAILER_DSN): 'null://null'
+    env(MAILER_FROM): 'no-reply@menuchef.home.tabularium.fr'
+    env(ERROR_REPORT_TO): 'errors@menuchef.home.tabularium.fr'
+
+mailer:
+    dsn: '%env(MAILER_DSN)%'
+
+rate_limiter:
+    error_report:
+        policy: sliding_window
+        limit: 5
+        interval: '1 hour'
+
+when@test:
+    rate_limiter:
+        error_report:
+            policy: no_limit

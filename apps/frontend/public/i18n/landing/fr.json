@@ -1,0 +1,67 @@
+{
+  "signIn": "Se connecter",
+  "signUp": "Créer un compte",
+  "open": "Ouvrir l'app",
+  "theme": {
+    "dark": "Passer au thème sombre",
+    "light": "Passer au thème clair"
+  },
+  "hero": {
+    "title": "Cuisinez avec ce que vous avez,",
+    "accent": "sans rien gaspiller.",
+    "lead": "Recettes, menus de la semaine, liste de courses et frigo, au même endroit."
+  },
+  "promises": {
+    "label": "Nos engagements",
+    "free": {
+      "title": "Gratuit",
+      "text": "Sans carte bancaire, sans publicité."
+    },
+    "france": {
+      "title": "Hébergé en France",
+      "text": "Vos données restent sur des serveurs en France."
+    },
+    "privacy": {
+      "title": "Respect du RGPD",
+      "text": "Jamais revendues, exportables et supprimables à tout moment."
+    }
+  },
+  "features": {
+    "title": "Ce que MenuChef fait pour vous",
+    "recipes": {
+      "title": "Recettes",
+      "text": "Vos recettes, privées ou partagées, aux portions qui s'adaptent."
+    },
+    "week": {
+      "title": "Semaine",
+      "text": "Les repas de la semaine, prévus en quelques touches."
+    },
+    "shopping": {
+      "title": "Courses",
+      "text": "Une liste qui se calcule seule, sans ce que vous avez déjà."
+    },
+    "fridge": {
+      "title": "Frigo",
+      "text": "Ce qu'il vous reste, et ce qui périme bientôt."
+    }
+  },
+  "platforms": {
+    "title": "Pour commencer",
+    "soon": "Bientôt disponible",
+    "web": {
+      "title": "Web",
+      "text": "Dans le navigateur, sans rien installer.",
+      "action": "Ouvrir"
+    },
+    "desktop": {
+      "title": "Ordinateur",
+      "text": "Windows, macOS et Linux."
+    },
+    "android": {
+      "title": "Android",
+      "text": "Sur Google Play.",
+      "action": "Google Play"
+    }
+  },
+  "footer": "Informations"
+}

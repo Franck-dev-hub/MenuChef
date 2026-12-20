@@ -1,14 +1,5 @@
-import './assets/main.css'
+import { bootstrapApplication } from '@angular/platform-browser';
+import { App } from './app/app';
+import { appConfig } from './app/app.config';
 
-import { createApp } from 'vue'
-import App from './App.vue'
-import { i18n, startLocale } from './i18n'
-import router from './router'
-
-const app = createApp(App)
-
-app.use(router)
-app.use(i18n)
-startLocale(navigator.languages)
-
-app.mount('#app')
+bootstrapApplication(App, appConfig).catch((error: unknown) => console.error(error));

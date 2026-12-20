@@ -1,24 +1,8 @@
-# Local environment files
+.idea/
+.vscode/
+.DS_Store
 .env.local
 .env.*.local
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS
-Thumbs.db
-.DS_Store
-
-# Logs
-*.log
-
-# Custom
-.cache/
-.tmp/
-
-# Castor
-.castor.stub.php
+node_modules/
+.pnpm-store/
+/.castor.stub.php

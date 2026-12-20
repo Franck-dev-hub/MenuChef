@@ -1,0 +1,17 @@
+<app-styleguide-section [heading]="'styleguide.dialog.title' | transloco">
+  <div>
+    <app-button variant="secondary" (click)="open.set(true)">
+      {{ 'styleguide.dialog.open' | transloco }}
+    </app-button>
+  </div>
+  <app-dialog [heading]="'styleguide.dialog.heading' | transloco" [(open)]="open">
+    <p>{{ 'styleguide.dialog.body' | transloco }}</p>
+    <app-button dialogActions variant="ghost" (click)="open.set(false)">
+      {{ 'styleguide.dialog.cancel' | transloco }}
+    </app-button>
+    @let done = 'styleguide.dialog.done' | transloco;
+    <app-button dialogActions variant="danger" (click)="confirm(done)">
+      {{ 'styleguide.dialog.confirm' | transloco }}
+    </app-button>
+  </app-dialog>
+</app-styleguide-section>

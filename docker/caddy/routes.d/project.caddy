@@ -1,0 +1,1 @@
+# Routes of this project, in every environment, e.g. "handle /uploads/* { reverse_proxy api:8000 }".

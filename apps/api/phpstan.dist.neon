@@ -1,7 +1,8 @@
+includes:
+    - vendor/phpstan/phpstan-doctrine/extension.neon
+    - vendor/phpstan/phpstan-symfony/extension.neon
+
 parameters:
     level: max
     paths:
         - src
-        - tests
-    symfony:
-        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml

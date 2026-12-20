@@ -1,0 +1,20 @@
+<fieldset class="theme-switch">
+  <legend class="theme-switch__legend">{{ 'styleguide.theme.label' | transloco }}</legend>
+  <!-- t(styleguide.theme.system, styleguide.theme.light, styleguide.theme.dark) -->
+  @for (choice of choices; track choice) {
+    <label
+      class="theme-switch__option"
+      [class.theme-switch__option--active]="theme.choice() === choice"
+    >
+      <input
+        class="theme-switch__input"
+        type="radio"
+        name="styleguide-theme"
+        [value]="choice"
+        [checked]="theme.choice() === choice"
+        (change)="theme.choice.set(choice)"
+      />
+      {{ 'styleguide.theme.' + choice | transloco }}
+    </label>
+  }
+</fieldset>

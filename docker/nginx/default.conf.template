@@ -1,0 +1,28 @@
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Cache immutable for hashed assets
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # The nginx image fills in braced variables at start: nginx variables stay as $uri.
+    location = /version.json {
+        default_type application/json;
+        add_header Cache-Control "no-store";
+        return 200 '{"version":"${APP_VERSION}"}';
+    }
+
+    # SPA fallback: everything that is not a file -> index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MenuChef</title>
+<style>
+  :root { color-scheme: light dark; --ground: #eef0f3; --tile: #ffffff; --ink: #161b24; --soft: #4a5263; --accent: #1f6b55; }
+  @media (prefers-color-scheme: dark) { :root { --ground: #161a21; --tile: #232834; --ink: #eef1f6; --soft: #b4bccb; --accent: #eef1f6; } }
+  .page { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  .page__box { display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 28rem; padding: 32px 16px; text-align: center; }
+  .page__tile { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: var(--tile); color: var(--accent); }
+  .page__title { margin: 0; font-size: 22px; line-height: 28px; }
+  .page__text { margin: 0; color: var(--soft); }
+  .page__button { min-height: 44px; margin-top: 12px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--ink); color: var(--ground); font: inherit; font-weight: 650; cursor: pointer; }
+</style>
+</head>
+<body class="page">
+<main class="page__box">
+  <span class="page__tile" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="8" rx="1"/><path d="M17 14v7M7 14v7M17 3v3M7 3v3M10 14 2.3 6.3M14 6l7.7 7.7M8 6l8 8"/></svg></span>
+  <h1 class="page__title" id="title">Under maintenance</h1>
+  <p class="page__text" id="text">MenuChef is back in a few minutes. Your data is safe.</p>
+  <button class="page__button" id="retry" type="button" onclick="location.reload()">Try again</button>
+</main>
+<script>
+  // Served by Caddy while the app is down: no Angular, so the language comes from the URL or the browser.
+  if ((location.pathname.split('/')[1] || navigator.language).toLowerCase().startsWith('fr')) {
+    document.documentElement.lang = 'fr';
+    document.getElementById('title').textContent = 'Maintenance en cours';
+    document.getElementById('text').textContent = 'MenuChef revient dans quelques minutes. Vos données sont en sécurité.';
+    document.getElementById('retry').textContent = 'Réessayer';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "title": "Styleguide",
+  "lead": "Every token and component of the base, in the current theme.",
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "colours": {
+    "title": "Colours"
+  },
+  "type": {
+    "title": "Type scale",
+    "sample": "The quick brown fox jumps over the lazy dog."
+  },
+  "spacing": {
+    "title": "Spacing",
+    "shapes": "Radii, shadow and target size"
+  },
+  "buttons": {
+    "title": "Buttons",
+    "variant": "Variant",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "primary": "Save",
+    "secondary": "Edit",
+    "ghost": "Cancel",
+    "danger": "Delete"
+  },
+  "fields": {
+    "title": "Fields",
+    "name": "Name",
+    "nameHint": "A plain value, echoed below.",
+    "email": "Email",
+    "emailHint": "A FormControl: leave it empty or invalid, then move on.",
+    "emailError": "Enter a valid email address.",
+    "password": "Password",
+    "passwordError": "11 characters missing.",
+    "disabled": "Disabled",
+    "disabledValue": "Read only for now"
+  },
+  "cards": {
+    "title": "Cards",
+    "flat": "Flat card",
+    "raised": "Raised card",
+    "body": "A heading, a body and a footer for actions.",
+    "bare": "A card with a body only.",
+    "action": "Open"
+  },
+  "dialog": {
+    "title": "Dialog",
+    "open": "Open the dialog",
+    "heading": "Delete this recipe?",
+    "body": "Escape, a click on the backdrop or the close button dismisses it.",
+    "cancel": "Cancel",
+    "confirm": "Delete",
+    "done": "The recipe is deleted."
+  },
+  "toasts": {
+    "title": "Toasts",
+    "info": "Info",
+    "success": "Success",
+    "warning": "Warning",
+    "danger": "Danger",
+    "sticky": "Until dismissed",
+    "infoMessage": "A new version is available.",
+    "successMessage": "Your changes are saved.",
+    "warningMessage": "The connection is slow.",
+    "dangerMessage": "The changes could not be saved.",
+    "stickyMessage": "This message stays until you dismiss it."
+  }
+}

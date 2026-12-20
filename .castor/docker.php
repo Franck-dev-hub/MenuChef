@@ -5,54 +5,77 @@ declare(strict_types=1);
 namespace docker;
 
 use Castor\Attribute\AsArgument;
+use Castor\Attribute\AsOption;
 use Castor\Attribute\AsTask;
-use Castor\Exception\ProblemException;
 
-use function Castor\capture;
 use function Castor\context;
-use function Castor\run;
+use function Castor\io;
 
-#[AsTask(description: 'Starts the Docker stack, or one service and what it depends on, and waits until it is healthy', aliases: ['start'])]
-function start(
-    #[AsArgument(description: 'The service to start, the whole stack without it', autocomplete: 'stack_services')]
-    ?string $service = null,
-): void {
-    run(['docker', 'compose', 'up', '-d', '--wait', ...service_arguments($service)]);
+#[AsTask(name: 'up', description: 'Start the dev stack', aliases: ['up'])]
+function up(): void
+{
+    \docker_compose(['up', '-d', '--wait']);
+    display_urls();
 }
 
-#[AsTask(description: 'Stops the Docker stack, or one service, keeping containers and data', aliases: ['stop'])]
-function stop(
-    #[AsArgument(description: 'The service to stop, the whole stack without it', autocomplete: 'stack_services')]
-    ?string $service = null,
-): void {
-    run(['docker', 'compose', 'stop', ...service_arguments($service)]);
+#[AsTask(name: 'stop', description: 'Stop the dev stack', aliases: ['stop'])]
+function stop(): void
+{
+    \docker_compose(['stop']);
 }
 
-#[AsTask(description: 'Restarts the Docker stack, or one service', aliases: ['restart'])]
-function restart(
-    #[AsArgument(description: 'The service to restart, the whole stack without it', autocomplete: 'stack_services')]
-    ?string $service = null,
+#[AsTask(name: 'down', description: 'Remove the dev stack, its volumes with --volumes')]
+function down(
+    #[AsOption(description: 'Also remove the volumes, so the database')]
+    bool $volumes = false,
 ): void {
-    run(['docker', 'compose', 'restart', ...service_arguments($service)]);
+    \docker_compose(['down', '--remove-orphans', ...($volumes ? ['--volumes'] : [])]);
 }
 
-#[AsTask(description: 'Opens a shell in a service container, the API by default', aliases: ['terminal'])]
-function terminal(
-    #[AsArgument(description: 'The service to enter', autocomplete: 'stack_services')]
-    string $service = 'api',
+#[AsTask(name: 'build', description: 'Build and start the dev stack, or rebuild one service')]
+function build(
+    #[AsOption(description: 'Rebuild and restart this service only')]
+    ?string $service = null,
 ): void {
-    if ('' === capture(['docker', 'compose', 'ps', '--status', 'running', '--quiet', ...service_arguments($service)], onFailure: '')) {
-        throw new ProblemException(\sprintf('The "%s" service is not running, run "castor start" first.', $service));
+    if (null !== $service) {
+        \docker_compose(['up', '--build', '--no-deps', '-d', $service]);
+
+        return;
     }
 
-    run(['docker', 'compose', 'exec', $service, 'sh'], context: context()->withTty());
+    \docker_compose(['up', '--build', '-d', '--wait']);
+    display_urls();
 }
 
-#[AsTask(description: 'Builds the images and installs the PHP and npm dependencies', aliases: ['install'])]
-function install(): void
+#[AsTask(name: 'terminal', description: 'Open a shell in a dev container', aliases: ['terminal'])]
+function terminal(
+    #[AsArgument(description: 'Service to enter')]
+    string $service = 'api',
+): void {
+    \docker_compose(
+        ['exec', $service, 'sh', '-c', 'command -v bash >/dev/null && exec bash; exec sh'],
+        context()->withTty()->withAllowFailure(),
+    );
+}
+
+#[AsTask(name: 'logs', description: 'Follow the logs of the dev stack, or of one service')]
+function logs(
+    #[AsArgument(description: 'Service to follow')]
+    ?string $service = null,
+): void {
+    \docker_compose(['logs', '-f', ...(null === $service ? [] : [$service])], context()->withAllowFailure());
+}
+
+function display_urls(): void
 {
-    run(['docker', 'compose', 'build']);
-    // --no-deps: installing must not start the database or the API.
-    run(['docker', 'compose', 'run', '--rm', '--no-deps', 'api', 'composer', 'install', '--no-interaction']);
-    run(['docker', 'compose', 'run', '--rm', '--no-deps', 'frontend', 'npm', 'ci']);
+    $env = \dotenv();
+    $url = 'http://'.$env['PROJECT_DOMAIN'];
+
+    io()->success('The dev stack is running');
+    io()->definitionList(
+        ['Web app' => $url],
+        ['API' => $url.'/api'],
+        ['Styleguide' => $url.'/_styleguide'],
+        ['Without docker-gen-hosts' => 'http://localhost:'.$env['HTTP_PORT']],
+    );
 }

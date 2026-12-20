@@ -1,0 +1,18 @@
+packages:
+  - '.'
+
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+
+minimumReleaseAgeExclude:
+  - glob@15.0.9
+  - minimatch@11.0.19
+
+# transloco-keys-manager, a lint-time tool, pins versions with known advisories: drop once it updates.
+overrides:
+  glob: ^15.0.9
+  css-what: ^8.1.0
+  minimatch: ^11.0.19

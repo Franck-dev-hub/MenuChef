@@ -1,0 +1,28 @@
+.type {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.type__row {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.type__name {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink-soft);
+}
+
+.type__sample {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.type__sample--mono {
+  font-family: var(--font-mono);
+}

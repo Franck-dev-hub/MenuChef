@@ -1,0 +1,45 @@
+<app-auth-card [heading]="'auth.title' | transloco">
+  @if (reset()) {
+    <p class="auth-card__notice" role="status">{{ 'auth.reset.done' | transloco }}</p>
+  }
+  <form class="auth-card__form" (ngSubmit)="submit()">
+    <app-field
+      type="email"
+      autocomplete="username"
+      inputmode="email"
+      required
+      [icon]="icons.mail"
+      [placeholder]="'auth.emailExample' | transloco"
+      [label]="'auth.email' | transloco"
+      [(value)]="email"
+    />
+    <app-field
+      type="password"
+      autocomplete="current-password"
+      required
+      [icon]="icons.lock"
+      [placeholder]="'auth.password.example' | transloco"
+      [label]="'auth.password.label' | transloco"
+      [(value)]="password"
+    />
+    <div class="auth-card__row">
+      <app-checkbox [(checked)]="remember">{{ 'auth.remember' | transloco }}</app-checkbox>
+      <a class="auth-card__link" [routerLink]="['/', language(), 'forgot-password']">{{
+        'auth.forgot.link' | transloco
+      }}</a>
+    </div>
+    @if (failure(); as failure) {
+      <!-- t(auth.failure.invalid_credentials, auth.failure.too_many_attempts, auth.failure.unknown) -->
+      <p class="auth-card__error" role="alert">{{ 'auth.failure.' + failure | transloco }}</p>
+    }
+    <app-button type="submit" block [disabled]="pending()">
+      {{ 'auth.submit' | transloco }}
+    </app-button>
+  </form>
+  <p class="auth-card__foot">
+    {{ 'auth.noAccount' | transloco }}
+    <a class="auth-card__link" [routerLink]="['/', language(), 'register']">{{
+      'auth.register.title' | transloco
+    }}</a>
+  </p>
+</app-auth-card>

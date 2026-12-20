@@ -1,0 +1,16 @@
+# Preprod overrides, layered on compose.prod.yaml: a basic auth in front of the whole stack.
+services:
+  caddy:
+    command: ["caddy", "run", "--config", "/etc/caddy/proxy.preprod.Caddyfile", "--adapter", "caddyfile"]
+    environment:
+      PREPROD_AUTH_USER: ${PREPROD_AUTH_USER:?error}
+      PREPROD_AUTH_HASH: ${PREPROD_AUTH_HASH:?error}
+    networks:
+      - default
+      - edge
+
+networks:
+  # A public proxy of the server joins it to reach this Caddy only: no route out, no database.
+  edge:
+    name: ${PROJECT_NAME:?error}-edge
+    internal: true

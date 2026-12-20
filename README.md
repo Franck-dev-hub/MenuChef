@@ -1,38 +1,51 @@
-# Menu Chef
-## Description
-The goal of the project is to create a web app that allows users to create recipes with their own ingredients.
-The user can select several recipes to view their ingredients and modify them according to what the user already has.
-It is also possible to record the ingredients in your refrigerator to automatically detect missing products.
+# MenuChef
 
-## Status
-The project is being rebuilt from scratch.
-The target is a Symfony API with API Platform and a Vue 3 front, in the same repository.
+MenuChef keeps your recipes, plans the week's meals, and builds the shopping list from what your
+fridge lacks.\
+Recipes stay private or go public, and their servings adapt.
 
-## Technologies used
-![PHP](https://img.shields.io/badge/php-%23777BB4.svg?&logo=php&logoColor=white) ![Symfony](https://img.shields.io/badge/symfony-%23000000.svg?&logo=symfony&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?&logo=docker&logoColor=white) ![API Platform](https://img.shields.io/badge/api%20platform-%2338A9B4.svg) ![PostgreSQL](https://img.shields.io/badge/postgresql-%234169E1.svg?&logo=postgresql&logoColor=white)
+Its tabs and screens are described in the [product note](docs/product/menuchef.md).
+
+---
+
+<div align="center">
+
+[![GitHub License](https://img.shields.io/github/license/Franck-dev-hub/MenuChef?label=License)](https://github.com/Franck-dev-hub/MenuChef/blob/develop/LICENSE)
+[![GitHub Issues](https://img.shields.io/github/issues/Franck-dev-hub/MenuChef?logo=github&label=Issues)](https://github.com/Franck-dev-hub/MenuChef/issues)
+
+![Github CI](https://github.com/Franck-dev-hub/MenuChef/actions/workflows/ci.yaml/badge.svg)
+![Release](https://img.shields.io/github/v/release/Franck-dev-hub/MenuChef?label=Last%20release)
+![Version](https://img.shields.io/github/v/tag/Franck-dev-hub/MenuChef?label=Last%20tag&color=blue)
+
+</div>
+
+---
+
+## Stack
+
+![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
+![Symfony](https://img.shields.io/badge/Symfony-000000?logo=symfony&logoColor=white) \
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-DD0031?logo=angular&logoColor=white) \
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-FF4438?logo=redis&logoColor=white)
+![Meilisearch](https://img.shields.io/badge/Meilisearch-FF5CAA?logo=meilisearch&logoColor=white) \
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![Caddy](https://img.shields.io/badge/Caddy-1F88C0?logo=caddy&logoColor=white)
+
+## Start
+
+```sh
+castor setup
+```
+
+The app answers on http://menuchef.test, or http://localhost:8093 without docker-gen-hosts.\
+The commands are in [dev-commands](docs/base/dev-commands.md).
 
 ## Documentation
-The documentation starts at [docs/index.md](docs/index.md).
 
-## Deployment
-A tag puts MenuChef online: `vX.Y.Z-rc.N` on `release/X.Y.Z` goes to preproduction, `vX.Y.Z` on the commit of the last `rc` goes to production.
-The procedure is in [docs/deployment/](docs/deployment/index.md).
-
-## Tasks
-The common commands are [Castor](https://castor.jolicode.com) tasks, so Castor must be installed.
-Run them from the repository root, `castor install` then `castor start` on a fresh clone.
-
-| Task                        | What it runs                                                      |
-|-----------------------------|-------------------------------------------------------------------|
-| `castor start [service]`    | Starts and waits for the stack, or a service and its dependencies |
-| `castor stop [service]`     | Stops the stack or one service, keeping containers and data       |
-| `castor restart [service]`  | Restarts the stack or one service                                 |
-| `castor terminal [service]` | Opens a shell in a service container, `api` without argument      |
-| `castor install`            | Builds the images, installs the PHP and npm dependencies          |
-| `castor test`               | Runs PHPUnit, then Vitest                                         |
-| `castor lint`               | Runs PHP-CS-Fixer, PHPStan, ESLint, Prettier, vue-tsc, docs check |
-
-`service` is a service of `compose.yaml`: `api`, `frontend`, `database`, `mailpit` or `meilisearch`.
+Everything else lives in [docs/](docs/index.md).
 
 ## License
-This project is licensed under GNU AGPL v3.0 - see the [LICENSE](LICENSE) file for details.
+
+[AGPL-3.0](LICENSE)

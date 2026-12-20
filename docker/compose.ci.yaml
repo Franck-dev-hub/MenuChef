@@ -1,0 +1,23 @@
+name: ${PROJECT_NAME:?error}
+
+services:
+  php:
+    image: ${DOCKER_REGISTRY:?error}/ci/php:${PROJECT_IMAGE_TAG:-latest}
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: php_ci
+      labels:
+        org.opencontainers.image.source: https://github.com/Franck-dev-hub/menuchef
+      args:
+        PHP_VERSION: ${PHP_VERSION:?error}
+        FRANKENPHP_VERSION: ${FRANKENPHP_VERSION:?error}
+        COMPOSER_VERSION: ${COMPOSER_VERSION:?error}
+        NODEJS_VERSION: ${NODEJS_VERSION:?error}
+        PHP_EXTENSION_INSTALLER_VERSION: ${PHP_EXTENSION_INSTALLER_VERSION:?error}
+        CASTOR_VERSION: ${CASTOR_VERSION:?error}
+        PNPM_VERSION: ${PNPM_VERSION:?error}
+        PHP_EXTENSIONS: ${PHP_EXTENSIONS:?error}
+        USER: ${PROJECT_NAME:?error}
+        USER_ID: ${PROJECT_USER_ID:?error}
+        GROUP_ID: ${PROJECT_GROUP_ID:?error}

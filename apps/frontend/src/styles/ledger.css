@@ -1,0 +1,87 @@
+/* Rows of links or actions in one rounded block: the account panel, and any list an app adds to it. */
+.ledger {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-panel);
+  /* Framed, not filled: the block reads as one card on the panel without a second grey. */
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  overflow: hidden;
+}
+
+.ledger__heading {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-soft);
+  font-size: var(--text-caption);
+  line-height: 1.125rem;
+  font-weight: 600;
+}
+
+.ledger__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  /* Airy rows: the panel reads as a few calm choices, not a dense list. */
+  min-height: 84px;
+  padding: 10px var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ledger__row + .ledger__row {
+  border-top: 1px solid var(--line-soft);
+}
+
+.ledger__row--danger {
+  min-height: 64px;
+  color: var(--danger);
+}
+
+.ledger__icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--accent);
+}
+
+.ledger__row--danger .ledger__icon {
+  color: var(--danger);
+}
+
+.ledger__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ledger__title {
+  font-weight: 650;
+}
+
+.ledger__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--text-caption);
+  line-height: 1.125rem;
+}
+
+.ledger__end {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .ledger__row:hover {
+    background-image: linear-gradient(var(--hover), var(--hover));
+  }
+}

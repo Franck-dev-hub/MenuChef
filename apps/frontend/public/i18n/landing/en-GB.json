@@ -1,0 +1,67 @@
+{
+  "signIn": "Sign in",
+  "signUp": "Create an account",
+  "open": "Open the app",
+  "theme": {
+    "dark": "Switch to the dark theme",
+    "light": "Switch to the light theme"
+  },
+  "hero": {
+    "title": "Cook with what you have,",
+    "accent": "and waste nothing.",
+    "lead": "Recipes, the week's menus, the shopping list and the fridge, in one place."
+  },
+  "promises": {
+    "label": "Our commitments",
+    "free": {
+      "title": "Free",
+      "text": "No card, no adverts."
+    },
+    "france": {
+      "title": "Hosted in France",
+      "text": "Your data stays on servers in France."
+    },
+    "privacy": {
+      "title": "GDPR at heart",
+      "text": "Never sold, exportable and erasable at any time."
+    }
+  },
+  "features": {
+    "title": "What MenuChef does for you",
+    "recipes": {
+      "title": "Recipes",
+      "text": "Your recipes, private or shared, with servings that adapt."
+    },
+    "week": {
+      "title": "Week",
+      "text": "The week's meals, planned in a few taps."
+    },
+    "shopping": {
+      "title": "Shopping",
+      "text": "A list that works itself out, minus what you already have."
+    },
+    "fridge": {
+      "title": "Fridge",
+      "text": "What you have left, and what goes off soon."
+    }
+  },
+  "platforms": {
+    "title": "Get started",
+    "soon": "Coming soon",
+    "web": {
+      "title": "Web",
+      "text": "In your browser, nothing to install.",
+      "action": "Open"
+    },
+    "desktop": {
+      "title": "Computer",
+      "text": "Windows, macOS and Linux."
+    },
+    "android": {
+      "title": "Android",
+      "text": "On Google Play.",
+      "action": "Google Play"
+    }
+  },
+  "footer": "Information"
+}

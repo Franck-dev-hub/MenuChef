@@ -1,0 +1,9 @@
+/* This app's edition: its accent in both themes and its own roles. The base never rewrites this file. */
+:root {
+  --accent: #1f6b55;
+}
+
+:root[data-theme='dark'] {
+  /* Lighter than the light accent, so text in it keeps 4.5:1 on the dark ground. */
+  --accent: #4fb892;
+}

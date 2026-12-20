@@ -1,0 +1,33 @@
+<app-styleguide-section [heading]="'styleguide.fields.title' | transloco">
+  <div class="fields">
+    <div class="fields__item">
+      <app-field
+        [label]="'styleguide.fields.name' | transloco"
+        [hint]="'styleguide.fields.nameHint' | transloco"
+        autocomplete="name"
+        [(value)]="name"
+      />
+      <output class="fields__value">{{ name() }}</output>
+    </div>
+    <app-field
+      type="email"
+      autocomplete="email"
+      required
+      [label]="'styleguide.fields.email' | transloco"
+      [hint]="'styleguide.fields.emailHint' | transloco"
+      [error]="emailInvalid() ? ('styleguide.fields.emailError' | transloco) : undefined"
+      [formControl]="email"
+    />
+    <app-field
+      type="password"
+      [label]="'styleguide.fields.password' | transloco"
+      [error]="'styleguide.fields.passwordError' | transloco"
+      value="short"
+    />
+    <app-field
+      [label]="'styleguide.fields.disabled' | transloco"
+      [disabled]="true"
+      [value]="'styleguide.fields.disabledValue' | transloco"
+    />
+  </div>
+</app-styleguide-section>

@@ -1,0 +1,17 @@
+<!-- No menus on a bare page, such as maintenance, nor for a visitor not signed in yet. -->
+@if (menus()) {
+  <app-top-bar [name]="'app.name' | transloco" [home]="home()" (account)="panel.open()" />
+}
+<main class="shell__main" [class.shell__main--bare]="bare()"><router-outlet /></main>
+@if (menus()) {
+  <app-nav
+    [name]="'app.name' | transloco"
+    [label]="'app.nav' | transloco"
+    [items]="pages()"
+    (account)="panel.open()"
+  />
+}
+<!-- The tab labels of app.pages.ts, for the key check. -->
+<!-- t(app.pages.recipes, app.pages.week, app.pages.shopping, app.pages.fridge, app.pages.quisto) -->
+<app-account-panel #panel [name]="'app.name' | transloco" />
+<app-toast-outlet />

@@ -1,0 +1,71 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  ElementRef,
+  effect,
+  inject,
+  input,
+  model,
+  viewChild,
+} from '@angular/core';
+import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
+
+let nextId = 0;
+
+@Component({
+  selector: 'app-dialog',
+  imports: [TranslocoPipe],
+  providers: [provideTranslocoScope('ui')],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './dialog.html',
+  styleUrl: './dialog.css',
+  host: { '(pointerdown)': 'pointerDown($event)', '(click)': 'clicked($event)' },
+})
+export class Dialog {
+  readonly heading = input.required<string>();
+  readonly open = model(false);
+
+  protected readonly headingId = `dialog-${nextId++}-heading`;
+  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private readonly document = inject(DOCUMENT);
+  private returnFocus: Element | null = null;
+  private pressedOnBackdrop = false;
+
+  constructor() {
+    effect(() => {
+      const dialog = this.dialog().nativeElement;
+      if (this.open() && !dialog.open) {
+        this.returnFocus = this.document.activeElement;
+        dialog.showModal();
+      } else if (!this.open() && dialog.open) {
+        dialog.close();
+      }
+    });
+  }
+
+  close(): void {
+    this.open.set(false);
+  }
+
+  // Escape closes a modal <dialog> natively: this keeps the model and the focus in step.
+  protected closed(): void {
+    this.open.set(false);
+    if (this.returnFocus instanceof HTMLElement && this.returnFocus.isConnected) {
+      this.returnFocus.focus();
+    }
+    this.returnFocus = null;
+  }
+
+  // Only the backdrop targets the <dialog> itself, and a drag from the panel out must not close it.
+  protected pointerDown(event: Event): void {
+    this.pressedOnBackdrop = event.target === this.dialog().nativeElement;
+  }
+
+  protected clicked(event: Event): void {
+    if (this.pressedOnBackdrop && event.target === this.dialog().nativeElement) {
+      this.close();
+    }
+    this.pressedOnBackdrop = false;
+  }
+}

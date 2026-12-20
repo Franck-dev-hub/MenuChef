@@ -1,0 +1,24 @@
+<app-styleguide-section [heading]="'styleguide.spacing.title' | transloco">
+  <ul class="spacing">
+    @for (space of spaces; track space) {
+      <li class="spacing__row">
+        <code class="spacing__name">--space-{{ space }}</code>
+        <span class="spacing__bar" [style.inline-size]="'var(--space-' + space + ')'"></span>
+      </li>
+    }
+  </ul>
+  <h3 class="spacing__subheading">{{ 'styleguide.spacing.shapes' | transloco }}</h3>
+  <ul class="spacing__shapes">
+    @for (radius of radii; track radius) {
+      <li class="spacing__shape" [style.border-radius]="'var(--radius-' + radius + ')'">
+        <code class="spacing__name">--radius-{{ radius }}</code>
+      </li>
+    }
+    <li class="spacing__shape spacing__shape--raised">
+      <code class="spacing__name">--shadow-overlay</code>
+    </li>
+    <li class="spacing__shape spacing__shape--target">
+      <code class="spacing__name">--target-min</code>
+    </li>
+  </ul>
+</app-styleguide-section>

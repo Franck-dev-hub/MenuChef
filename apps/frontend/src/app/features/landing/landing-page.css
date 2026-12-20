@@ -1,0 +1,209 @@
+.landing {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  /* The same faint accent glow as the sign-in card, so the way in feels like one place. */
+  background:
+    radial-gradient(
+      60rem 40rem at 50% -10%,
+      color-mix(in srgb, var(--accent) 14%, transparent),
+      transparent 70%
+    ),
+    var(--ground);
+}
+
+.landing__masthead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  /* sRGB: mixed with transparent in oklch, the dark ground turns brown. */
+  background: color-mix(in srgb, var(--ground) 72%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.landing__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 64rem;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.landing__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--display-family);
+  font-size: 1.125rem;
+  font-weight: 760;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.landing__tools {
+  margin-left: auto;
+}
+
+.landing__divider {
+  display: none;
+  width: 1px;
+  height: 24px;
+  margin: 0 var(--space-2);
+  background: var(--line-soft);
+}
+
+.landing__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.landing__action--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.landing__action--ghost {
+  padding: 0 var(--space-3);
+  color: var(--accent);
+}
+
+.landing__action--outline {
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+
+.landing__action--pill {
+  padding: 0 var(--space-4) 0 var(--space-5);
+  border-radius: var(--radius-pill);
+}
+
+.landing__action--outline.landing__action--pill {
+  padding: 0 var(--space-4);
+}
+
+/* Phones keep one way in up there, the sign-in: the hero holds the sign-up. */
+.landing__action--wide {
+  display: none;
+}
+
+.landing__chevron {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+@media (hover: hover) {
+  .landing__action:hover {
+    background-image: linear-gradient(var(--hover), var(--hover));
+  }
+}
+
+.landing__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-4) var(--space-8);
+}
+
+.landing__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.landing__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: var(--space-5);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line-soft),
+    var(--shadow-overlay);
+}
+
+.logo.landing__logo {
+  width: 52px;
+  height: 52px;
+}
+
+.landing__title {
+  margin: 0;
+  font-family: var(--display-family);
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: 1.12;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.landing__accent {
+  display: block;
+  color: var(--accent);
+}
+
+.landing__lead {
+  max-width: 30rem;
+  margin: var(--space-4) 0 0;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+}
+
+.landing__start {
+  margin-top: var(--space-6);
+}
+
+/* What decides a sign-up: tinted, so it is not read as one more feature. */
+.landing__promises {
+  display: grid;
+  gap: var(--space-3);
+  margin: calc(var(--space-6) - var(--space-12)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing__promise {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--accent-soft);
+}
+
+.landing__promise-icon {
+  color: var(--accent);
+}
+
+.landing__promise-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.landing__promise-title {
+  font-weight: 700;
+}
+
+.landing__promise-text {
+  color: var(--ink-soft);
+  font-size: var(--text-caption);
+  line-height: 1.25rem;
+}

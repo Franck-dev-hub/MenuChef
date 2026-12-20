@@ -1,0 +1,19 @@
+{
+  "app": {
+    "name": "MenuChef",
+    "nav": "Menu principal",
+    "pages": {
+      "recipes": "Recettes",
+      "week": "Semaine",
+      "shopping": "Courses",
+      "fridge": "Frigo",
+      "quisto": "Quisto"
+    }
+  },
+  "recipes": {
+    "empty": {
+      "heading": "Aucune recette pour l'instant",
+      "text": "Vos recettes, privées ou publiques, apparaîtront ici."
+    }
+  }
+}

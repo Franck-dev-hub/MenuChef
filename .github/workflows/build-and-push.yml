@@ -1,0 +1,112 @@
+name: Build and Push to GHCR
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+"
+
+permissions:
+  contents: read
+  packages: write
+
+# Queued, not cancelled: two close rc tags must both finish their images.
+concurrency:
+  group: rc-build
+  cancel-in-progress: false
+
+jobs:
+  release-branch:
+    name: Check the release branch
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the tag is on release/X.Y.Z
+        run: |
+          version=${TAG%-rc.*}
+          branch="release/${version#v}"
+          commit=$(git rev-parse "refs/tags/${TAG}^{commit}")
+          if ! git rev-parse -q --verify "refs/remotes/origin/${branch}" > /dev/null; then
+            echo "::error::${TAG} needs the branch ${branch}"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$commit" "refs/remotes/origin/${branch}"; then
+            echo "::error::${TAG} points to ${commit}, which is not on ${branch}"
+            exit 1
+          fi
+
+  versions:
+    name: Versions
+    uses: ./.github/workflows/versions.yml
+
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yaml
+    permissions:
+      contents: read
+      packages: read
+
+  build-and-push:
+    name: Build and push ${{ matrix.name }}
+    needs: [release-branch, versions, ci]
+    # The prod server is an arm64 Mac mini: an amd64 runner builds images it cannot pull.
+    runs-on: ubuntu-24.04-arm
+    env:
+      REGISTRY: ${{ fromJSON(needs.versions.outputs.env).DOCKER_REGISTRY }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: api
+            file: docker/Dockerfile
+            target: frankenphp_release
+            args: |
+              PHP_EXTENSIONS=${{ fromJSON(needs.versions.outputs.env).PHP_EXTENSIONS }}
+              USER=${{ fromJSON(needs.versions.outputs.env).PROJECT_NAME }}
+              USER_ID=${{ fromJSON(needs.versions.outputs.env).PROJECT_USER_ID }}
+              GROUP_ID=${{ fromJSON(needs.versions.outputs.env).PROJECT_GROUP_ID }}
+              RELEASE_VERSION=${{ github.ref_name }}
+          - name: frontend
+            file: docker/frontend/Dockerfile
+            target: ""
+            args: ""
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Log in to GHCR
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.REGISTRY }}/${{ matrix.name }}
+          flavor: latest=false
+          tags: |
+            type=sha,format=long
+            type=ref,event=tag
+            # Watched by the preprod deploy agent: the last rc built goes to preprod.
+            type=raw,value=preprod
+
+      - name: Build and push ${{ matrix.name }}
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ${{ matrix.file }}
+          target: ${{ matrix.target }}
+          build-args: |
+            ${{ needs.versions.outputs.build-args }}
+            ${{ matrix.args }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          push: true
