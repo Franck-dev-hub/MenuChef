@@ -5,5 +5,5 @@
 
 :root[data-theme='dark'] {
   /* Lighter than the light accent, so text in it keeps 4.5:1 on the dark ground. */
-  --accent: #6898f0;
+  --accent: #4fb892;
 }

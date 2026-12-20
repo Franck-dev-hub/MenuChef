@@ -2,10 +2,10 @@ import { Type } from '@angular/core';
 import {
   LucideBookOpen,
   LucideCalendarDays,
-  LucideChartColumn,
+  LucideChefHat,
   LucideIcon,
-  LucideLayers,
-  LucideLayoutDashboard,
+  LucideRefrigerator,
+  LucideShoppingCart,
 } from '@lucide/angular';
 
 export interface AppPage {
@@ -21,13 +21,13 @@ export interface AppPage {
 // The routes and the menu are both built from this list: list a new page's key in app.html too.
 export const APP_PAGES: readonly AppPage[] = [
   {
-    path: 'dashboard',
-    key: 'dashboard',
-    icon: LucideLayoutDashboard,
-    load: () => import('./features/dashboard/dashboard-page').then((page) => page.DashboardPage),
+    path: 'recipes',
+    key: 'recipes',
+    icon: LucideBookOpen,
+    load: () => import('./features/recipes/recipes-page').then((page) => page.RecipesPage),
   },
-  { path: 'page-2', key: 'page2', icon: LucideLayers },
-  { path: 'page-3', key: 'page3', icon: LucideChartColumn },
-  { path: 'page-4', key: 'page4', icon: LucideCalendarDays },
-  { path: 'page-5', key: 'page5', icon: LucideBookOpen },
+  { path: 'week', key: 'week', icon: LucideCalendarDays },
+  { path: 'shopping', key: 'shopping', icon: LucideShoppingCart },
+  { path: 'fridge', key: 'fridge', icon: LucideRefrigerator },
+  { path: 'quisto', key: 'quisto', icon: LucideChefHat },
 ];

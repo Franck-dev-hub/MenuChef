@@ -1,21 +1,21 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideLayoutDashboard } from '@lucide/angular';
+import { LucideBookOpen } from '@lucide/angular';
 import { StatusPage } from '../../shared/ui/status-page/status-page';
 
 @Component({
-  selector: 'app-dashboard-page',
+  selector: 'app-recipes-page',
   imports: [TranslocoPipe, StatusPage],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './dashboard-page.html',
+  templateUrl: './recipes-page.html',
   styles: `
-    .dashboard {
+    .recipes {
       display: flex;
       flex-direction: column;
       padding-top: var(--space-6);
     }
 
-    .dashboard__title {
+    .recipes__title {
       margin: 0;
       font-family: var(--display-family);
       font-stretch: var(--display-stretch);
@@ -25,6 +25,6 @@ import { StatusPage } from '../../shared/ui/status-page/status-page';
     }
   `,
 })
-export class DashboardPage {
-  protected readonly icon = LucideLayoutDashboard;
+export class RecipesPage {
+  protected readonly icon = LucideBookOpen;
 }

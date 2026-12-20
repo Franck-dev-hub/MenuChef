@@ -7,9 +7,9 @@
     "light": "Passer au thème clair"
   },
   "hero": {
-    "title": "Tout ce qui compte,",
-    "accent": "au même endroit.",
-    "lead": "Suivez, rangez et retrouvez vos éléments, sur téléphone comme sur ordinateur."
+    "title": "Cuisinez avec ce que vous avez,",
+    "accent": "sans rien gaspiller.",
+    "lead": "Recettes, menus de la semaine, liste de courses et frigo, au même endroit."
   },
   "promises": {
     "label": "Nos engagements",
@@ -27,22 +27,22 @@
     }
   },
   "features": {
-    "title": "Fonctionnalités",
-    "search": {
-      "title": "Rechercher",
-      "text": "Retrouvez un élément en quelques lettres."
+    "title": "Ce que MenuChef fait pour vous",
+    "recipes": {
+      "title": "Recettes",
+      "text": "Vos recettes, privées ou partagées, aux portions qui s'adaptent."
     },
-    "sort": {
-      "title": "Ranger",
-      "text": "Des listes à trier et filtrer à votre façon."
+    "week": {
+      "title": "Semaine",
+      "text": "Les repas de la semaine, prévus en quelques touches."
     },
-    "track": {
-      "title": "Suivre",
-      "text": "Vos chiffres du jour, de la semaine et du mois."
+    "shopping": {
+      "title": "Courses",
+      "text": "Une liste qui se calcule seule, sans ce que vous avez déjà."
     },
-    "anywhere": {
-      "title": "Partout",
-      "text": "Le même compte sur téléphone et ordinateur."
+    "fridge": {
+      "title": "Frigo",
+      "text": "Ce qu'il vous reste, et ce qui périme bientôt."
     }
   },
   "platforms": {

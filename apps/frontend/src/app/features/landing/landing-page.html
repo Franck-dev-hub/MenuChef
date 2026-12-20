@@ -80,12 +80,12 @@
     <h2 class="landing__block-title" id="landing-features">
       {{ 'landing.features.title' | transloco }}
     </h2>
-    <!-- t(landing.features.search.title, landing.features.search.text) -->
-    <!-- t(landing.features.sort.title, landing.features.sort.text) -->
-    <!-- t(landing.features.track.title, landing.features.track.text) -->
-    <!-- t(landing.features.anywhere.title, landing.features.anywhere.text) -->
+    <!-- t(landing.features.recipes.title, landing.features.recipes.text) -->
+    <!-- t(landing.features.week.title, landing.features.week.text) -->
+    <!-- t(landing.features.shopping.title, landing.features.shopping.text) -->
+    <!-- t(landing.features.fridge.title, landing.features.fridge.text) -->
     <ul class="landing__cards landing__cards--four">
-      @for (feature of ['search', 'sort', 'track', 'anywhere']; track feature) {
+      @for (feature of ['recipes', 'week', 'shopping', 'fridge']; track feature) {
         <li class="landing__card">
           <span class="landing__tile"
             ><app-icon class="landing__tile-icon" [icon]="$any(icons)[feature]"

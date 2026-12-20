@@ -2,14 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
 import {
-  LucideChartColumn,
+  LucideBookOpen,
+  LucideCalendarDays,
   LucideChevronRight,
   LucideGlobe,
-  LucideLayoutGrid,
   LucideMapPin,
-  LucideSearch,
+  LucideRefrigerator,
   LucideShieldCheck,
-  LucideSmartphone,
+  LucideShoppingCart,
   LucideWallet,
 } from '@lucide/angular';
 import { APP_PAGES } from '../../app.pages';
@@ -68,10 +68,10 @@ export class LandingPage {
     free: LucideWallet,
     france: LucideMapPin,
     privacy: LucideShieldCheck,
-    search: LucideSearch,
-    sort: LucideLayoutGrid,
-    track: LucideChartColumn,
-    anywhere: LucideSmartphone,
+    recipes: LucideBookOpen,
+    week: LucideCalendarDays,
+    shopping: LucideShoppingCart,
+    fridge: LucideRefrigerator,
     web: LucideGlobe,
   };
 

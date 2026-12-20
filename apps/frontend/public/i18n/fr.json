@@ -3,15 +3,17 @@
     "name": "MenuChef",
     "nav": "Menu principal",
     "pages": {
-      "dashboard": "Tableau de bord",
-      "page2": "Page 2",
-      "page3": "Page 3",
-      "page4": "Page 4",
-      "page5": "Page 5"
+      "recipes": "Recettes",
+      "week": "Semaine",
+      "shopping": "Courses",
+      "fridge": "Frigo",
+      "quisto": "Quisto"
     }
   },
-  "dashboard": {
-    "heading": "Le projet tourne",
-    "text": "Ses écrans vont dans src/app/features/, ses onglets dans src/app/app.pages.ts."
+  "recipes": {
+    "empty": {
+      "heading": "Aucune recette pour l'instant",
+      "text": "Vos recettes, privées ou publiques, apparaîtront ici."
+    }
   }
 }

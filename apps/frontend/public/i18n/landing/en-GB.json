@@ -7,9 +7,9 @@
     "light": "Switch to the light theme"
   },
   "hero": {
-    "title": "Everything that matters,",
-    "accent": "in one place.",
-    "lead": "Track, sort and find your items, on your phone as on your computer."
+    "title": "Cook with what you have,",
+    "accent": "and waste nothing.",
+    "lead": "Recipes, the week's menus, the shopping list and the fridge, in one place."
   },
   "promises": {
     "label": "Our commitments",
@@ -27,22 +27,22 @@
     }
   },
   "features": {
-    "title": "Features",
-    "search": {
-      "title": "Search",
-      "text": "Find any item in a few letters."
+    "title": "What MenuChef does for you",
+    "recipes": {
+      "title": "Recipes",
+      "text": "Your recipes, private or shared, with servings that adapt."
     },
-    "sort": {
-      "title": "Sort",
-      "text": "Lists to sort and filter your way."
+    "week": {
+      "title": "Week",
+      "text": "The week's meals, planned in a few taps."
     },
-    "track": {
-      "title": "Track",
-      "text": "Your figures for the day, the week and the month."
+    "shopping": {
+      "title": "Shopping",
+      "text": "A list that works itself out, minus what you already have."
     },
-    "anywhere": {
-      "title": "Anywhere",
-      "text": "The same account on your phone and your computer."
+    "fridge": {
+      "title": "Fridge",
+      "text": "What you have left, and what goes off soon."
     }
   },
   "platforms": {
