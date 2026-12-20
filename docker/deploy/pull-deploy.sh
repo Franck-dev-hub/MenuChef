@@ -1,223 +1,156 @@
 #!/usr/bin/env bash
 #######################################
-# Deploys MenuChef when its API image changed on GHCR, run by launchd every 5 minutes.
+# Deploys the prod or preprod stack when the api image tagged :prod or :preprod
+# changes on the registry: backs up the database, checks out its git tag, pulls
+# the images, restarts the stack, probes /health and reports to Telegram. Run by
+# launchd every 5 minutes, see docs/base/deployment.md.
 # Globals:
-#   MENUCHEF_ENV (read, prod or preprod)
-#   MENUCHEF_DIR (read, the clone, ~/Server/menuchef or ~/Server/menuchef-preprod by default)
-#   DRY_RUN (read, 1 prints the commands that change something instead of running them)
-#   DEMO (read, 1 sends a sample of each Telegram message and deploys nothing)
-#   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (read from the env file, optional)
-#   PROJECT_URL, PROJECT_ACCESS (read from the env file, shown in the deploy message)
+#   DEPLOY_TARGET   prod (default) or preprod: the watched tag, the compose project
+#                   and every default path below.
+#   DEPLOY_DIR      Checkout of this repository, defaults to ~/Server/<name>, where
+#                   <name> is the slug, with -preprod for the preprod.
+#   BACKUP_DIR      Database dumps, the last 7 kept, defaults to ~/Server/backups/<name>.
+#   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+#                   Telegram bot and chat, read from DEPLOY_ENV_FILE when unset.
+#                   No notification when empty.
+#   DEPLOY_ENV_FILE Private env file, defaults to ~/.config/<slug>-deploy/env.
+#   DRY_RUN         1 prints the decision and changes nothing.
+#   DEMO            1 sends a sample of each Telegram message and changes nothing.
+#   XDG_STATE_HOME  Parent of the state folder <name>-deploy, defaults to ~/.local/state.
 # Arguments:
 #   None
 # Outputs:
-#   One line per step on stdout, errors on stderr
+#   Nothing when the stack is up to date, one line per step during a deploy.
+#   Errors on stderr.
 # Returns:
-#   1 when the deployment is refused or fails
+#   0 when up to date, deployed or waiting for images, 1 on failure.
 #######################################
+# The globals below are read by the sourced lib/ files, which shellcheck checks one by one.
+# shellcheck disable=SC2034
 set -euo pipefail
-# Dumps and state files readable by their owner only.
-umask 077
 
-readonly IMAGE_REPO=ghcr.io/franck-dev-hub/menuchef
-readonly KEEP_DUMPS=7
+LIB="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib"
+readonly LIB
+# shellcheck source=lib/common.sh
+source "$LIB/common.sh"
+# shellcheck source=lib/registry.sh
+source "$LIB/registry.sh"
+# shellcheck source=lib/notify.sh
+source "$LIB/notify.sh"
+# shellcheck source=lib/release.sh
+source "$LIB/release.sh"
+
+readonly SLUG=menuchef
+readonly DEPLOY_TARGET="${DEPLOY_TARGET:-prod}"
+case "$DEPLOY_TARGET" in
+    prod)
+        readonly NAME=$SLUG
+        readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD"
+        ;;
+    preprod)
+        readonly NAME=$SLUG-preprod
+        readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD PREPROD_AUTH_USER PREPROD_AUTH_HASH"
+        ;;
+    *)
+        err "DEPLOY_TARGET must be prod or preprod, not ${DEPLOY_TARGET}"
+        exit 1
+        ;;
+esac
+readonly SECRETS_FILE=".env.${DEPLOY_TARGET}.local"
+readonly WATCHED_TAG=$DEPLOY_TARGET
+readonly DEPLOY_DIR="${DEPLOY_DIR:-$HOME/Server/$NAME}"
+readonly BACKUP_DIR="${BACKUP_DIR:-$HOME/Server/backups/$NAME}"
+readonly DEPLOY_ENV_FILE="${DEPLOY_ENV_FILE:-$HOME/.config/$SLUG-deploy/env}"
+readonly DRY_RUN="${DRY_RUN:-0}"
+readonly STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/$NAME-deploy"
+readonly SERVICES="api frontend"
 readonly HEALTH_TRIES=30
-
-ENV="${MENUCHEF_ENV:-}"
-DIR=''
-ENV_FILE=''
-STATE_DIR=''
-DIGEST=''
-
-log() {
-  printf '%s [%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "${ENV:-?}" "$*"
-}
-
-notify() {
-  if [[ -z "${TELEGRAM_BOT_TOKEN:-}" || -z "${TELEGRAM_CHAT_ID:-}" ]]; then
-    return 0
-  fi
-  if [[ "${DRY_RUN:-}" == 1 ]]; then
-    log "DRY_RUN: Telegram message: $1"
-    return 0
-  fi
-  # The URL goes through stdin, so the token never shows in the process list.
-  printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "${TELEGRAM_BOT_TOKEN}" \
-    | curl -fsS -m 10 -o /dev/null -K - \
-      --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-      --data-urlencode "text=$1" \
-      --data-urlencode parse_mode=HTML \
-      --data-urlencode 'link_preview_options={"is_disabled":true}' || log "Telegram message not sent"
-}
-
-# Who can reach the stack, and where, for the deploy message.
-access_word() {
-  case "${PROJECT_ACCESS:-}" in
-    public) printf public ;;
-    private) printf privé ;;
-  esac
-}
-
-# The message is HTML: a failure reason may hold <, > or &.
-html() {
-  sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' <<< "$1"
-}
-
-live_message() {
-  printf '🟢 <b>%s - DEPLOY</b> %s\nmenuchef\n<code>%s en ligne</code>\n%s' \
-    "$(tr '[:lower:]' '[:upper:]' <<< "${ENV}")" "$(access_word)" "$1" "${PROJECT_URL:-}"
-}
-
-failed_message() {
-  printf '🔴 <b>%s - DEPLOY</b> %s\nmenuchef\n<code>en échec : %s</code>\n~/Library/Logs/menuchef-%s-deploy.log' \
-    "$(tr '[:lower:]' '[:upper:]' <<< "${ENV}")" "$(access_word)" "$(html "$1")" "${ENV}"
-}
-
-# Records the digest as failed, so the next runs leave it alone until a new image comes.
-fail() {
-  log "ERROR: $*" >&2
-  if [[ -n "${DIGEST}" && "${DRY_RUN:-}" != 1 ]]; then
-    printf '%s\n' "${DIGEST}" > "${STATE_DIR}/failed-digest"
-  fi
-  notify "$(failed_message "$*")"
-  exit 1
-}
-
-run() {
-  if [[ "${DRY_RUN:-}" == 1 ]]; then
-    log "DRY_RUN: $*"
-  else
-    "$@"
-  fi
-}
-
-compose() {
-  docker compose -f "compose.${ENV}.yaml" --env-file "${ENV_FILE}" "$@"
-}
-
-check_secrets() {
-  local required='APP_SECRET POSTGRES_PASSWORD'
-  local key value missing=''
-  if [[ "${ENV}" == preprod ]]; then
-    required="${required} BASIC_AUTH_USER BASIC_AUTH_HASH"
-  fi
-  for key in ${required}; do
-    value="${!key:-}"
-    if [[ -z "${value}" || "${value}" == change-me ]]; then
-      missing="${missing} ${key}"
-    fi
-  done
-  if [[ -n "${missing}" ]]; then
-    fail "missing or change-me in ${ENV_FILE}:${missing}"
-  fi
-}
-
-dump_database() {
-  local backup_dir="${HOME}/Server/backups/menuchef-${ENV}"
-  local dump dumps
-  if ! grep -qx database <<< "$(compose ps --status running --services)"; then
-    log "No running database, no dump"
-    return 0
-  fi
-  dump="${backup_dir}/menuchef-${ENV}-$(date '+%Y%m%d-%H%M%S').sql.gz"
-  if [[ "${DRY_RUN:-}" == 1 ]]; then
-    log "DRY_RUN: pg_dump to ${dump}, keeping the last ${KEEP_DUMPS}"
-    return 0
-  fi
-  mkdir -p "${backup_dir}"
-  # Written aside first, so a broken dump never counts among the kept ones.
-  compose exec -T database pg_dump -U menuchef menuchef | gzip > "${dump}.part" \
-    || fail "pg_dump failed"
-  mv "${dump}.part" "${dump}"
-  log "Dump written: ${dump}"
-  # The glob sorts by name, which is the date: the oldest come first.
-  dumps=("${backup_dir}"/menuchef-"${ENV}"-*.sql.gz)
-  if ((${#dumps[@]} > KEEP_DUMPS)); then
-    rm -f "${dumps[@]:0:${#dumps[@]}-KEEP_DUMPS}"
-  fi
-}
-
-wait_for_api() {
-  local try
-  for ((try = 1; try <= HEALTH_TRIES; try++)); do
-    if compose exec -T frontend wget -q -O /dev/null http://api:8080/api; then
-      return 0
-    fi
-    sleep 2
-  done
-  return 1
-}
+readonly HEALTH_DELAY=10
+readonly BACKUP_KEEP=7
+readonly FINAL_TAG='^v[0-9]+\.[0-9]+\.[0-9]+$'
+readonly RC_TAG='^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$'
 
 main() {
-  local deployed='' failed='' version
+    local digest deployed failed status
 
-  case "${ENV}" in
-    prod) DIR="${MENUCHEF_DIR:-${HOME}/Server/menuchef}" ;;
-    preprod) DIR="${MENUCHEF_DIR:-${HOME}/Server/menuchef-preprod}" ;;
-    *)
-      log "ERROR: MENUCHEF_ENV must be prod or preprod" >&2
-      exit 1
-      ;;
-  esac
-  cd "${DIR}"
-  ENV_FILE=".env.${ENV}.local"
-  STATE_DIR="${HOME}/.local/state/menuchef-${ENV}"
-  mkdir -p "${STATE_DIR}"
+    cd "$DEPLOY_DIR"
+    PROJECT=$(env_value .env PROJECT_NAME)
+    compose_args "$DEPLOY_TARGET"
+    lock
 
-  if [[ ! -f "${ENV_FILE}" ]]; then
-    fail "${DIR}/${ENV_FILE} is missing"
-  fi
-  set -a
-  # shellcheck source=/dev/null
-  . "./${ENV_FILE}"
-  set +a
+    REGISTRY_HOST=$(env_value .env DOCKER_REGISTRY)
+    REGISTRY_NAMESPACE=${REGISTRY_HOST#*/}
+    REGISTRY_HOST=${REGISTRY_HOST%%/*}
+    TELEGRAM_BOT_TOKEN="${TELEGRAM_BOT_TOKEN:-}"
+    TELEGRAM_CHAT_ID="${TELEGRAM_CHAT_ID:-}"
+    if [[ -f "$DEPLOY_ENV_FILE" ]]; then
+        [[ -n "$TELEGRAM_BOT_TOKEN" ]] || TELEGRAM_BOT_TOKEN=$(env_value "$DEPLOY_ENV_FILE" TELEGRAM_BOT_TOKEN)
+        [[ -n "$TELEGRAM_CHAT_ID" ]] || TELEGRAM_CHAT_ID=$(env_value "$DEPLOY_ENV_FILE" TELEGRAM_CHAT_ID)
+    fi
+    DEPLOYED_REF=""
 
-  if [[ "${DEMO:-}" == 1 ]]; then
-    notify "$(live_message "DÉMO $(git describe --tags 2>/dev/null || echo vX.Y.Z)")"
-    notify "$(failed_message "DÉMO docker compose pull failed")"
-    exit 0
-  fi
+    if [[ "${DEMO:-0}" == 1 ]]; then
+        notify "$(live_message "DÉMO $(git describe --tags 2>/dev/null || echo vX.Y.Z)")"
+        notify "$(failed_message "DÉMO vX.Y.Z")"
+        return 0
+    fi
 
-  # No fail() here: a registry outage would send a message every 5 minutes.
-  if ! DIGEST="$(docker buildx imagetools inspect "${IMAGE_REPO}/api:${ENV}" --format '{{.Manifest.Digest}}')"; then
-    log "ERROR: cannot read ${IMAGE_REPO}/api:${ENV} on GHCR" >&2
-    exit 1
-  fi
-  [[ -f "${STATE_DIR}/deployed-digest" ]] && deployed="$(cat "${STATE_DIR}/deployed-digest")"
-  [[ -f "${STATE_DIR}/failed-digest" ]] && failed="$(cat "${STATE_DIR}/failed-digest")"
-  if [[ "${DIGEST}" == "${deployed}" || "${DIGEST}" == "${failed}" ]]; then
-    exit 0
-  fi
-  log "New image ${DIGEST}"
+    status=0
+    digest=$(registry_digest api "$WATCHED_TAG") || status=$?
+    if ((status != 0)); then
+        # Logged once per outage, so a long one does not fill the log.
+        if [[ ! -f "$STATE_DIR/registry-error" ]]; then
+            err "cannot read api:${WATCHED_TAG} from ${REGISTRY_HOST} (code ${status})"
+            touch "$STATE_DIR/registry-error"
+        fi
+        return 1
+    fi
+    rm -f "$STATE_DIR/registry-error"
 
-  check_secrets
-  dump_database
+    deployed=$(cat "$STATE_DIR/deployed" 2>/dev/null || true)
+    failed=$(cat "$STATE_DIR/failed" 2>/dev/null || true)
 
-  run compose pull --quiet || fail "docker compose pull failed"
-  if [[ "${DRY_RUN:-}" == 1 ]]; then
-    version='<version of the pulled image>'
-  else
-    version="$(docker image inspect --format '{{ index .Config.Labels "org.opencontainers.image.version" }}' \
-      "${IMAGE_REPO}/api:${ENV}")" || fail "cannot read the version of the pulled image"
-    [[ -n "${version}" ]] || fail "the image has no org.opencontainers.image.version label"
-  fi
-  run git fetch --quiet --tags --force origin || fail "git fetch failed"
-  run git checkout --quiet --detach "refs/tags/${version}" || fail "git checkout ${version} failed"
+    if [[ "$DRY_RUN" == 1 ]]; then
+        echo "remote:   api:${WATCHED_TAG} ${digest}"
+        echo "deployed: ${deployed:-none}"
+        echo "failed:   ${failed:-none}"
+        if [[ "$digest" == "$deployed" || "$digest" == "$failed" ]]; then
+            echo "decision: nothing to do"
+        else
+            echo "decision: deploy"
+        fi
+        return 0
+    fi
 
-  # From here the stack leaves the deployed version: a rollback to it must redeploy.
-  run rm -f "${STATE_DIR}/deployed-digest"
-  run compose up -d --quiet-pull --remove-orphans || fail "docker compose up failed"
-  if [[ "${DRY_RUN:-}" != 1 ]] && ! wait_for_api; then
-    fail "${version}: /api did not answer 200"
-  fi
+    # A failed release is retried only once a new one replaces it.
+    [[ "$digest" != "$deployed" && "$digest" != "$failed" ]] || return 0
 
-  if [[ "${DRY_RUN:-}" != 1 ]]; then
-    printf '%s\n' "${DIGEST}" > "${STATE_DIR}/deployed-digest"
-    rm -f "${STATE_DIR}/failed-digest"
-  fi
-  log "Deployed ${version}"
-  notify "$(live_message "${version}")"
+    status=0
+    deploy "$digest" || status=$?
+
+    case "$status" in
+        0)
+            echo "$digest" > "$STATE_DIR/deployed"
+            rm -f "$STATE_DIR/failed"
+            log "Deployed ${DEPLOYED_REF}"
+            notify "$(live_message "$DEPLOYED_REF")"
+            ;;
+        3)
+            if [[ "$(cat "$STATE_DIR/waiting" 2>/dev/null || true)" != "$digest" ]]; then
+                log "Waiting for every image of ${digest}"
+                echo "$digest" > "$STATE_DIR/waiting"
+            fi
+            ;;
+        *)
+            echo "$digest" > "$STATE_DIR/failed"
+            # The stack no longer runs the last good digest: promoting it again must redeploy.
+            rm -f "$STATE_DIR/deployed"
+            err "deploy of ${digest} failed"
+            notify "$(failed_message "${DEPLOYED_REF:-$digest}")"
+            return 1
+            ;;
+    esac
 }
 
-# Called last: bash has read the whole script before git checkout rewrites it.
-main "$@"
+# Kept on one line: the git checkout replaces this file while it runs.
+main "$@"; exit

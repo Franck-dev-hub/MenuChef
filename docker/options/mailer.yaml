@@ -1,0 +1,6 @@
+services:
+  api:
+    environment:
+      MAILER_DSN: ${MAILER_DSN:?error}
+      MAILER_FROM: ${MAILER_FROM:?error}
+      ERROR_REPORT_TO: ${ERROR_REPORT_TO:?error}

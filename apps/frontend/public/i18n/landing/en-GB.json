@@ -1,0 +1,67 @@
+{
+  "signIn": "Sign in",
+  "signUp": "Create an account",
+  "open": "Open the app",
+  "theme": {
+    "dark": "Switch to the dark theme",
+    "light": "Switch to the light theme"
+  },
+  "hero": {
+    "title": "Everything that matters,",
+    "accent": "in one place.",
+    "lead": "Track, sort and find your items, on your phone as on your computer."
+  },
+  "promises": {
+    "label": "Our commitments",
+    "free": {
+      "title": "Free",
+      "text": "No card, no adverts."
+    },
+    "france": {
+      "title": "Hosted in France",
+      "text": "Your data stays on servers in France."
+    },
+    "privacy": {
+      "title": "GDPR at heart",
+      "text": "Never sold, exportable and erasable at any time."
+    }
+  },
+  "features": {
+    "title": "Features",
+    "search": {
+      "title": "Search",
+      "text": "Find any item in a few letters."
+    },
+    "sort": {
+      "title": "Sort",
+      "text": "Lists to sort and filter your way."
+    },
+    "track": {
+      "title": "Track",
+      "text": "Your figures for the day, the week and the month."
+    },
+    "anywhere": {
+      "title": "Anywhere",
+      "text": "The same account on your phone and your computer."
+    }
+  },
+  "platforms": {
+    "title": "Get started",
+    "soon": "Coming soon",
+    "web": {
+      "title": "Web",
+      "text": "In your browser, nothing to install.",
+      "action": "Open"
+    },
+    "desktop": {
+      "title": "Computer",
+      "text": "Windows, macOS and Linux."
+    },
+    "android": {
+      "title": "Android",
+      "text": "On Google Play.",
+      "action": "Google Play"
+    }
+  },
+  "footer": "Information"
+}

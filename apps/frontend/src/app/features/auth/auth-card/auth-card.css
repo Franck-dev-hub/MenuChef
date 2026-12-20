@@ -1,0 +1,95 @@
+/* Out of the shell's side padding, so the tint reaches the edges of the content area. */
+.auth-card {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - 56px);
+  margin: 0 calc(var(--space-4) * -1) calc(var(--space-6) * -1);
+  padding: var(--space-6) var(--space-4);
+  background: radial-gradient(
+    ellipse 90% 70% at 50% 0%,
+    color-mix(in oklch, var(--accent) 16%, transparent),
+    transparent 70%
+  );
+}
+
+.auth-card__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 26rem;
+  padding: var(--space-8) var(--space-6);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sheet);
+  background: var(--surface);
+  box-shadow: var(--shadow-overlay);
+}
+
+.auth-card__title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--display-family);
+  font-stretch: var(--display-stretch);
+  font-size: var(--text-title);
+  line-height: 1.75rem;
+  font-weight: 720;
+  text-align: center;
+}
+
+.auth-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.auth-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.auth-card__lead,
+.auth-card__foot {
+  margin: 0;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.auth-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.auth-card__link:hover {
+  text-decoration: underline;
+}
+
+.auth-card__notice {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--success-soft);
+  color: var(--ink);
+}
+
+.auth-card__error {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+@media (min-width: 56rem) {
+  .auth-card {
+    min-height: 100dvh;
+    margin: 0 calc(var(--space-8) * -1) calc(var(--space-8) * -1);
+  }
+
+  .auth-card__panel {
+    padding: var(--space-8) var(--space-8);
+  }
+}

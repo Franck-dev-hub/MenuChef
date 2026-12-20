@@ -1,0 +1,26 @@
+.colours {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.colours__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.colours__swatch {
+  height: 4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.colours__name {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink-soft);
+}

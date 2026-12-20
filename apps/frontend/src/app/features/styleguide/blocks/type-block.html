@@ -1,0 +1,16 @@
+<app-styleguide-section [heading]="'styleguide.type.title' | transloco">
+  <dl class="type">
+    @for (size of sizes; track size) {
+      <div class="type__row">
+        <dt class="type__name">--text-{{ size }}</dt>
+        <dd class="type__sample" [style.font-size]="'var(--text-' + size + ')'">
+          {{ 'styleguide.type.sample' | transloco }}
+        </dd>
+      </div>
+    }
+    <div class="type__row">
+      <dt class="type__name">--font-mono</dt>
+      <dd class="type__sample type__sample--mono">{{ 'styleguide.type.sample' | transloco }}</dd>
+    </div>
+  </dl>
+</app-styleguide-section>

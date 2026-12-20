@@ -1,0 +1,16 @@
+<app-styleguide-section [heading]="'styleguide.toasts.title' | transloco">
+  <!-- t(styleguide.toasts.info, styleguide.toasts.success, styleguide.toasts.warning, styleguide.toasts.danger) -->
+  <!-- t(styleguide.toasts.infoMessage, styleguide.toasts.successMessage, styleguide.toasts.warningMessage, styleguide.toasts.dangerMessage) -->
+  <div class="toasts-demo">
+    @for (tone of tones; track tone) {
+      @let message = 'styleguide.toasts.' + tone + 'Message' | transloco;
+      <app-button variant="secondary" (click)="show(message, tone)">
+        {{ 'styleguide.toasts.' + tone | transloco }}
+      </app-button>
+    }
+    @let sticky = 'styleguide.toasts.stickyMessage' | transloco;
+    <app-button variant="ghost" (click)="showSticky(sticky)">
+      {{ 'styleguide.toasts.sticky' | transloco }}
+    </app-button>
+  </div>
+</app-styleguide-section>

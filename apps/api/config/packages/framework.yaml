@@ -1,18 +1,14 @@
+# yaml-language-server: $schema=../schema.json
 framework:
     secret: '%env(APP_SECRET)%'
-    session: true
-    default_locale: en
-    # en stays first: an unsupported Accept-Language gets the first locale listed.
-    enabled_locales: [en, fr]
-    set_locale_from_accept_language: true
-    set_content_language_from_locale: true
-
-when@prod:
-    framework:
-        # Caddy sits in front on the stack's private network, and Traefik reaches it through the Docker gateway.
-        trusted_proxies: 'private_ranges'
-        # No x-forwarded-host: Caddy keeps the original Host, and a visitor could forge it.
-        trusted_headers: ['x-forwarded-for', 'x-forwarded-proto']
+    # The web app and the API share one origin, so the cookie never needs to cross sites.
+    session:
+        isolate_attributes: true
+        cookie_secure: auto
+        cookie_httponly: true
+        cookie_samesite: lax
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port']
 
 when@test:
     framework:

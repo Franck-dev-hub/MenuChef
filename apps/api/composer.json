@@ -1,48 +1,63 @@
 {
-    "name": "menuchef/api",
+    "name": "franck-dev-hub/menuchef-api",
     "description": "MenuChef API",
     "type": "project",
-    "license": "AGPL-3.0-only",
+    "license": "proprietary",
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
         "php": ">=8.5",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "api-platform/doctrine-orm": "^5.0",
-        "api-platform/symfony": "^5.0",
+        "api-platform/doctrine-orm": "^5.1",
+        "api-platform/symfony": "^5.1",
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.8",
-        "symfony/asset": "7.4.*",
-        "symfony/console": "7.4.*",
-        "symfony/dotenv": "7.4.*",
+        "easycorp/easyadmin-bundle": "^5.11",
+        "meilisearch/meilisearch-php": "^1.16",
+        "nyholm/psr7": "^1.8",
+        "predis/predis": "^3.2",
+        "symfony/asset": "8.2.*",
+        "symfony/console": "8.2.*",
+        "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2",
-        "symfony/framework-bundle": "7.4.*",
-        "symfony/runtime": "7.4.*",
-        "symfony/translation": "7.4.*",
-        "symfony/twig-bundle": "7.4.*",
-        "symfony/yaml": "7.4.*"
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/http-client": "8.2.*",
+        "symfony/mailer": "8.2.*",
+        "symfony/rate-limiter": "8.2.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/security-bundle": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/validator": "8.2.*",
+        "symfony/yaml": "8.2.*"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.95",
-        "phpstan/extension-installer": "^1.4",
+        "infection/infection": "^0.35.16",
+        "ion-bazan/composer-diff": "^2.5.2",
         "phpstan/phpstan": "^2.4",
         "phpstan/phpstan-doctrine": "^2.1",
-        "phpstan/phpstan-phpunit": "^2.1",
         "phpstan/phpstan-symfony": "^2.1",
         "phpunit/phpunit": "^13.5",
-        "symfony/browser-kit": "7.4.*"
+        "rector/rector": "^2.9",
+        "symfony/browser-kit": "8.2.*",
+        "symfony/css-selector": "8.2.*",
+        "symfony/maker-bundle": "^1.68"
     },
     "config": {
         "allow-plugins": {
+            "infection/extension-installer": true,
+            "ion-bazan/composer-diff": true,
             "php-http/discovery": true,
-            "phpstan/extension-installer": true,
             "symfony/flex": true,
             "symfony/runtime": true
         },
         "bump-after-update": true,
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "php": "8.5.0"
+        }
     },
     "autoload": {
         "psr-4": {
@@ -62,7 +77,9 @@
         "symfony/polyfill-php74": "*",
         "symfony/polyfill-php80": "*",
         "symfony/polyfill-php81": "*",
-        "symfony/polyfill-php82": "*"
+        "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*"
     },
     "scripts": {
         "auto-scripts": {
@@ -82,8 +99,8 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "7.4.*",
-            "docker": false
+            "docker": false,
+            "require": "8.2.*"
         }
     }
 }

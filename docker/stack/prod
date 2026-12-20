@@ -1,0 +1,7 @@
+docker/compose.yaml
+docker/compose.prod.yaml
+docker/options/mailer.yaml
+docker/options/matomo.yaml
+docker/options/meilisearch.yaml
+docker/options/redis.yaml
+docker/compose.project.yaml

@@ -1,0 +1,39 @@
+# Routes shared by every Caddyfile: the API first, then the routes of options and of the project.
+encode zstd gzip
+
+handle /api {
+	reverse_proxy api:8000
+}
+
+handle /api/* {
+	reverse_proxy api:8000
+}
+
+handle /bundles/* {
+	reverse_proxy api:8000
+}
+
+import routes.d/*.caddy
+
+# A container down or restarting, during a deploy say: the proxy stays up and answers for it.
+handle_errors 502 503 504 {
+	@api path /api /api/*
+	handle @api {
+		respond `{"error":"maintenance"}` 503
+	}
+	handle {
+		root * /etc/caddy/errors
+		rewrite * /maintenance.html
+		header Cache-Control no-store
+		file_server {
+			status 503
+		}
+	}
+}
+
+header {
+	X-Content-Type-Options nosniff
+	X-Frame-Options DENY
+	Referrer-Policy no-referrer
+	Strict-Transport-Security "max-age=31536000; includeSubDomains"
+}

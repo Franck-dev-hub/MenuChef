@@ -1,0 +1,22 @@
+# Dev only, with no login: the stack is never reachable from outside the laptop.
+services:
+  pgadmin:
+    image: dpage/pgadmin4:${PGADMIN_VERSION:?error}
+    environment:
+      SCRIPT_NAME: /_dev/pgadmin
+      PGADMIN_DEFAULT_EMAIL: dev@example.com
+      PGADMIN_DEFAULT_PASSWORD: dev
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    configs:
+      - source: pgadmin_servers
+        target: /pgadmin4/servers.json
+    depends_on:
+      database:
+        condition: service_healthy
+
+configs:
+  pgadmin_servers:
+    content: |
+      {"Servers": {"1": {"Name": "${PROJECT_NAME}", "Group": "Servers", "Host": "database", "Port": 5432,
+        "MaintenanceDB": "${POSTGRES_DB}", "Username": "${POSTGRES_USER}", "SSLMode": "prefer"}}}

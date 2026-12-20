@@ -1,0 +1,49 @@
+<div class="field" [class.field--disabled]="isDisabled()" [class.field--invalid]="invalid()">
+  <label class="field__label" [for]="id">
+    {{ label() }}
+    @if (optional()) {
+      <span class="field__optional">{{ 'ui.field.optional' | transloco }}</span>
+    }
+  </label>
+  @if (hint()) {
+    <p class="field__hint" [id]="hintId">{{ hint() }}</p>
+  }
+  <div class="field__control">
+    @if (icon(); as name) {
+      <app-icon class="field__icon" [icon]="name" />
+    }
+    <input
+      class="field__input"
+      [class.field__input--with-icon]="icon()"
+      [class.field__input--with-toggle]="isPassword()"
+      [id]="id"
+      [type]="inputType()"
+      [value]="value()"
+      [required]="required()"
+      [disabled]="isDisabled()"
+      [attr.autocomplete]="autocomplete()"
+      [attr.inputmode]="inputmode()"
+      [attr.placeholder]="placeholder()"
+      [attr.aria-invalid]="invalid() || null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="update($any($event.target).value)"
+      (blur)="blur()"
+    />
+    @if (isPassword()) {
+      <button
+        class="field__toggle"
+        type="button"
+        [attr.aria-controls]="id"
+        [disabled]="isDisabled()"
+        (click)="revealed.set(!revealed())"
+      >
+        {{ (revealed() ? 'ui.field.hide' : 'ui.field.show') | transloco }}
+      </button>
+    }
+  </div>
+  @if (invalid()) {
+    <p class="field__error" [id]="errorId">
+      <app-icon class="field__error-icon" [icon]="alertIcon" />{{ error() }}
+    </p>
+  }
+</div>

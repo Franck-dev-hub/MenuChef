@@ -1,0 +1,25 @@
+.styleguide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4);
+}
+
+.styleguide__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.styleguide__title {
+  font-size: var(--text-display);
+}
+
+.styleguide__lead {
+  margin: 0;
+  color: var(--ink-soft);
+}

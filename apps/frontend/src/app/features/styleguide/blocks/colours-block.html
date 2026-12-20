@@ -1,0 +1,10 @@
+<app-styleguide-section [heading]="'styleguide.colours.title' | transloco">
+  <ul class="colours">
+    @for (token of tokens; track token) {
+      <li class="colours__item">
+        <span class="colours__swatch" [style.background]="'var(--' + token + ')'"></span>
+        <code class="colours__name">--{{ token }}</code>
+      </li>
+    }
+  </ul>
+</app-styleguide-section>

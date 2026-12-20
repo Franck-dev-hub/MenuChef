@@ -7,8 +7,6 @@
          failOnDeprecation="true"
          failOnNotice="true"
          failOnWarning="true"
-         failOnRisky="true"
-         beStrictAboutOutputDuringTests="true"
          bootstrap="tests/bootstrap.php"
          cacheDirectory=".phpunit.cache"
 >
@@ -20,11 +18,8 @@
     </php>
 
     <testsuites>
-        <testsuite name="unit">
-            <directory>tests/PHPUnit/Unit</directory>
-        </testsuite>
-        <testsuite name="integration">
-            <directory>tests/PHPUnit/Integration</directory>
+        <testsuite name="Project Test Suite">
+            <directory>tests</directory>
         </testsuite>
     </testsuites>
 

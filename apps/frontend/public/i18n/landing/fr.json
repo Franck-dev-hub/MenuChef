@@ -1,0 +1,67 @@
+{
+  "signIn": "Se connecter",
+  "signUp": "Créer un compte",
+  "open": "Ouvrir l'app",
+  "theme": {
+    "dark": "Passer au thème sombre",
+    "light": "Passer au thème clair"
+  },
+  "hero": {
+    "title": "Tout ce qui compte,",
+    "accent": "au même endroit.",
+    "lead": "Suivez, rangez et retrouvez vos éléments, sur téléphone comme sur ordinateur."
+  },
+  "promises": {
+    "label": "Nos engagements",
+    "free": {
+      "title": "Gratuit",
+      "text": "Sans carte bancaire, sans publicité."
+    },
+    "france": {
+      "title": "Hébergé en France",
+      "text": "Vos données restent sur des serveurs en France."
+    },
+    "privacy": {
+      "title": "Respect du RGPD",
+      "text": "Jamais revendues, exportables et supprimables à tout moment."
+    }
+  },
+  "features": {
+    "title": "Fonctionnalités",
+    "search": {
+      "title": "Rechercher",
+      "text": "Retrouvez un élément en quelques lettres."
+    },
+    "sort": {
+      "title": "Ranger",
+      "text": "Des listes à trier et filtrer à votre façon."
+    },
+    "track": {
+      "title": "Suivre",
+      "text": "Vos chiffres du jour, de la semaine et du mois."
+    },
+    "anywhere": {
+      "title": "Partout",
+      "text": "Le même compte sur téléphone et ordinateur."
+    }
+  },
+  "platforms": {
+    "title": "Pour commencer",
+    "soon": "Bientôt disponible",
+    "web": {
+      "title": "Web",
+      "text": "Dans le navigateur, sans rien installer.",
+      "action": "Ouvrir"
+    },
+    "desktop": {
+      "title": "Ordinateur",
+      "text": "Windows, macOS et Linux."
+    },
+    "android": {
+      "title": "Android",
+      "text": "Sur Google Play.",
+      "action": "Google Play"
+    }
+  },
+  "footer": "Informations"
+}

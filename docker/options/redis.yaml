@@ -1,0 +1,36 @@
+# Two instances: the cache may lose keys under memory pressure, the sessions never may.
+services:
+  api:
+    environment:
+      REDIS_CACHE_URL: redis://redis-cache:6379
+      REDIS_SESSION_URL: redis://redis-session:6379
+    depends_on:
+      redis-cache:
+        condition: service_healthy
+      redis-session:
+        condition: service_healthy
+
+  redis-cache:
+    image: redis:${REDIS_VERSION:?error}-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "${REDIS_CACHE_MAXMEMORY:?error}", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis-session:
+    image: redis:${REDIS_VERSION:?error}-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "${REDIS_SESSION_MAXMEMORY:?error}", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis_session_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  redis_session_data:

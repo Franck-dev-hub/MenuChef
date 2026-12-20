@@ -1,0 +1,86 @@
+<dialog
+  #dialog
+  class="account-panel"
+  aria-labelledby="account-panel-title"
+  (cancel)="onCancel($event)"
+>
+  <div class="account-panel__inner">
+    <div
+      class="account-panel__grip"
+      aria-hidden="true"
+      (pointerdown)="onPullStart($event)"
+      (pointermove)="onPull($event)"
+      (pointerup)="onPullEnd(true)"
+      (pointercancel)="onPullEnd(false)"
+    >
+      <span class="account-panel__bar"></span>
+    </div>
+    <header
+      class="account-panel__head"
+      (pointerdown)="onPullStart($event)"
+      (pointermove)="onPull($event)"
+      (pointerup)="onPullEnd(false)"
+      (pointercancel)="onPullEnd(false)"
+    >
+      @if (service.account(); as account) {
+        <app-avatar large [name]="account.name" />
+        <div class="account-panel__identity">
+          <h2 class="account-panel__title" id="account-panel-title">{{ account.name }}</h2>
+          <p class="account-panel__email">{{ account.email }}</p>
+        </div>
+      } @else {
+        <app-logo />
+        <h2 class="account-panel__title" id="account-panel-title">{{ name() }}</h2>
+      }
+      <button
+        class="account-panel__close"
+        type="button"
+        [attr.aria-label]="'ui.close' | transloco"
+        (click)="close()"
+      >
+        <app-icon [icon]="icons.close" />
+      </button>
+    </header>
+    <div class="account-panel__body">
+      <nav class="ledger" [attr.aria-label]="'ui.account.label' | transloco">
+        <a class="ledger__row" [routerLink]="[...root(), 'settings']" (click)="close()">
+          <app-icon class="ledger__icon" [icon]="icons.settings" />
+          <span class="ledger__body">
+            <span class="ledger__title">{{ 'ui.settings.title' | transloco }}</span>
+          </span>
+          <app-icon class="ledger__end" [icon]="icons.chevron" />
+        </a>
+        <a class="ledger__row" [routerLink]="[...root(), 'about']" (click)="close()">
+          <app-icon class="ledger__icon" [icon]="icons.about" />
+          <span class="ledger__body">
+            <span class="ledger__title">{{ 'ui.about.title' | transloco }}</span>
+          </span>
+          <app-icon class="ledger__end" [icon]="icons.chevron" />
+        </a>
+        @if (dev) {
+          <a class="ledger__row" [routerLink]="[...root(), '_styleguide']" (click)="close()">
+            <app-icon class="ledger__icon" [icon]="icons.styleguide" />
+            <span class="ledger__body">
+              <span class="ledger__title">{{ 'ui.devRows.styleguide' | transloco }}</span>
+            </span>
+            <app-icon class="ledger__end" [icon]="icons.chevron" />
+          </a>
+        }
+      </nav>
+      <ng-content />
+      @if (service.account()) {
+        <div class="ledger">
+          <button class="ledger__row ledger__row--danger" type="button" (click)="signOut()">
+            <app-icon class="ledger__icon" [icon]="icons.signOut" />
+            <span class="ledger__body">
+              <span class="ledger__title">{{ 'ui.account.signOut' | transloco }}</span>
+            </span>
+          </button>
+        </div>
+      }
+      <p class="account-panel__version">
+        {{ 'ui.account.version' | transloco: { version: version.version() } }}
+      </p>
+    </div>
+  </div>
+</dialog>

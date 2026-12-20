@@ -1,0 +1,8 @@
+# Matomo builds its URLs from X-Forwarded-Uri once proxy_uri_header = 1 is set in its config.
+handle_path /matomo/* {
+	reverse_proxy matomo:80 {
+		header_up X-Forwarded-Uri /matomo
+	}
+}
+
+redir /matomo /matomo/ 308

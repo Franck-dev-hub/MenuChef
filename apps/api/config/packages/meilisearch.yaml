@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=../schema.json
+parameters:
+    env(MEILISEARCH_URL): 'http://meilisearch:7700'
+    env(MEILI_MASTER_KEY): ''
+
+services:
+    Meilisearch\Client:
+        arguments:
+            $url: '%env(MEILISEARCH_URL)%'
+            $apiKey: '%env(MEILI_MASTER_KEY)%'

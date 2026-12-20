@@ -1,0 +1,106 @@
+/* Tokens named by role. Each app overrides its palette and faces in project.css, never here. */
+:root {
+  color-scheme: light;
+
+  --ground: #eef0f2;
+  --surface: #ffffff;
+  --raised: #f6f7f8;
+  --track: #e3e6ea;
+  --ink: #1b2230;
+  --ink-soft: #3b4454;
+  --muted: #566070;
+  --line: #7d8796;
+  --line-soft: #dde1e6;
+  --hover: rgb(27 34 48 / 0.07);
+  --action: #1b2230;
+  --on-action: #ffffff;
+  --action-hover: #2e3747;
+  --accent: #2361d1;
+  --on-accent: #ffffff;
+  /* Mixed from the accent, so an app that changes only --accent keeps matching tints. */
+  --accent-soft: color-mix(in oklch, var(--accent) 12%, var(--surface));
+  --on-accent-soft: color-mix(in oklch, var(--accent) 75%, var(--ink));
+  --focus: var(--accent);
+  --knob: #ffffff;
+  --success: #0f7a43;
+  --success-soft: #e2f2e9;
+  --warning: #a3480b;
+  --warning-soft: #fbeadb;
+  --danger: #b0262d;
+  --danger-soft: #fae3e4;
+  --scrim: rgb(27 34 48 / 0.48);
+  --shadow-overlay: 0 12px 32px rgb(17 19 24 / 0.16);
+
+  --font-sans: 'Roboto', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --text-family: var(--font-sans);
+  --display-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  --display-stretch: 100%;
+  --text-caption: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-input: 1rem;
+  --text-heading: 1.0625rem;
+  --text-title: 1.375rem;
+  --text-display: 1.875rem;
+  --line-height: 1.5;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --radius-tessera: 4px;
+  --radius-inner: 8px;
+  --radius-control: 12px;
+  --radius-panel: 16px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+
+  /* 44px: WCAG 2.5.5 (AAA), above the 24px of 2.5.8. */
+  --target-min: 2.75rem;
+  --control-height: 3rem;
+  --tab-bar-height: 4rem;
+  --rail-width: 4.5rem;
+  --sidebar-width: 14.5rem;
+  --content-max: 75rem;
+  --duration: 200ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ground: #151a22;
+  --surface: #1f2631;
+  --raised: #262e3b;
+  --track: #10141b;
+  --ink: #e9edf2;
+  --ink-soft: #c3cad4;
+  --muted: #a2acba;
+  --line: #6f7a8a;
+  --line-soft: #2c3542;
+  --hover: rgb(233 237 242 / 0.08);
+  --action: #e9edf2;
+  --on-action: #151a22;
+  --action-hover: #c3cad4;
+  --accent: #6898f0;
+  --on-accent: #151a22;
+  --knob: #e9edf2;
+  --success: #4ade8a;
+  --success-soft: #163522;
+  --warning: #f5a35c;
+  --warning-soft: #3a2818;
+  --danger: #ff7a7f;
+  --danger-soft: #3d1f24;
+  --scrim: rgb(5 7 10 / 0.72);
+  --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}

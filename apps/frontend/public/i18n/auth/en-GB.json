@@ -1,0 +1,67 @@
+{
+  "title": "Log in",
+  "email": "Email",
+  "emailExample": "Enter your email",
+  "submit": "Log in",
+  "remember": "Stay logged in",
+  "noAccount": "No account yet?",
+  "password": {
+    "label": "Password",
+    "example": "••••••••••••••••",
+    "confirmation": "Confirm password"
+  },
+  "failure": {
+    "invalid_credentials": "Wrong email or password.",
+    "too_many_attempts": "Too many attempts. Try again in 15 minutes.",
+    "unknown": "The request failed. Try again."
+  },
+  "register": {
+    "title": "Create an account",
+    "username": "Username",
+    "usernameExample": "Enter your username",
+    "submit": "Create my account",
+    "hasAccount": "Already have an account?"
+  },
+  "errors": {
+    "username": {
+      "invalid": "3 to 30 characters: unaccented letters, digits, dot, dash or underscore.",
+      "taken": "This username is taken."
+    },
+    "email": {
+      "invalid": "This address is incomplete, for example name@example.com.",
+      "taken": "This address already has an account."
+    },
+    "password": {
+      "too_short": "{missing, plural, one {# character} other {# characters}} missing.",
+      "too_long": "100 characters at most. There are {extra} too many.",
+      "contains_identity": "The password must not contain your username or your email.",
+      "compromised": "This password appears in known leaks. Choose another one."
+    },
+    "confirmation": {
+      "mismatch": "The two passwords differ."
+    }
+  },
+  "forgot": {
+    "link": "Forgot your password?",
+    "title": "Forgotten password",
+    "lead": "Enter your email to reset your password.",
+    "submit": "Send the link",
+    "sent": "If an account exists for {email}, an email is on its way. The link lasts an hour.",
+    "back": "Back to log in"
+  },
+  "reset": {
+    "title": "New password",
+    "label": "New password",
+    "submit": "Save",
+    "done": "Password changed. Log in with the new one.",
+    "invalid": "This link no longer works: it expired or was already used.",
+    "again": "Ask for a new link"
+  },
+  "checklist": {
+    "length": "16 to 100 characters",
+    "identity": "Without your username or email",
+    "match": "The same in both fields",
+    "met": "(done)",
+    "todo": "(to do)"
+  }
+}

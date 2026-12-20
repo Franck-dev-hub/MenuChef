@@ -1,0 +1,5 @@
+handle /_dev/pgadmin* {
+	reverse_proxy pgadmin:80 {
+		header_up X-Script-Name /_dev/pgadmin
+	}
+}

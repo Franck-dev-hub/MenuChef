@@ -1,0 +1,51 @@
+{
+  "close": "Close",
+  "dismiss": "Dismiss the message",
+  "nav": {
+    "expand": "Expand the menu",
+    "collapse": "Collapse the menu"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": {
+      "label": "Theme",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    }
+  },
+  "field": {
+    "optional": "(optional)",
+    "show": "Show",
+    "hide": "Hide"
+  },
+  "account": {
+    "label": "Account and settings",
+    "menu": "Menu",
+    "signOut": "Sign out",
+    "version": "Version {version}"
+  },
+  "soon": {
+    "text": "Coming soon."
+  },
+  "error": {
+    "home": "Back to home",
+    "retry": "Try again",
+    "report": "Report the error",
+    "reported": "Thank you, the error is reported.",
+    "reportFailed": "Sending failed. Try again.",
+    "400": "Invalid request",
+    "403": "Access denied",
+    "404": "Page not found",
+    "500": "Server error",
+    "503": "Under maintenance"
+  },
+  "devRows": {
+    "styleguide": "Styleguide"
+  },
+  "about": {
+    "title": "About",
+    "home": "Home"
+  }
+}

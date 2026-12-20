@@ -1,0 +1,12 @@
+# Prod entry point, HTTP only: the front proxy of the server terminates TLS.
+{
+	admin off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	import proxy.routes.caddy
+	reverse_proxy frontend:80
+}

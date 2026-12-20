@@ -1,0 +1,10 @@
+<button
+  class="button"
+  [class]="'button--' + variant()"
+  [class.button--block]="block()"
+  [type]="type()"
+  [disabled]="disabled()"
+  [attr.aria-label]="label()"
+>
+  <ng-content />
+</button>

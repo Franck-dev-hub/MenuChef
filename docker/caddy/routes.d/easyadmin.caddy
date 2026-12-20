@@ -1,0 +1,4 @@
+# The back office is a Symfony page: it goes to the api, not to the web app.
+handle /admin* {
+	reverse_proxy api:8000
+}

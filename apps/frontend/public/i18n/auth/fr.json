@@ -1,0 +1,67 @@
+{
+  "title": "Connexion",
+  "email": "E-mail",
+  "emailExample": "Saisissez votre e-mail",
+  "submit": "Se connecter",
+  "remember": "Rester connecté",
+  "noAccount": "Pas encore de compte ?",
+  "password": {
+    "label": "Mot de passe",
+    "example": "••••••••••••••••",
+    "confirmation": "Confirmation du mot de passe"
+  },
+  "failure": {
+    "invalid_credentials": "E-mail ou mot de passe incorrect.",
+    "too_many_attempts": "Trop de tentatives. Réessayez dans 15 minutes.",
+    "unknown": "La demande a échoué. Réessayez."
+  },
+  "register": {
+    "title": "Créer un compte",
+    "username": "Pseudo",
+    "usernameExample": "Saisissez votre pseudo",
+    "submit": "Créer mon compte",
+    "hasAccount": "Déjà un compte ?"
+  },
+  "errors": {
+    "username": {
+      "invalid": "De 3 à 30 caractères : lettres sans accent, chiffres, point, tiret ou tiret bas.",
+      "taken": "Ce pseudo est déjà pris."
+    },
+    "email": {
+      "invalid": "Cette adresse n'est pas complète, par exemple nom@exemple.fr.",
+      "taken": "Cette adresse a déjà un compte."
+    },
+    "password": {
+      "too_short": "Il manque {missing, plural, one {# caractère} other {# caractères}}.",
+      "too_long": "100 caractères au plus. Il y en a {extra} de trop.",
+      "contains_identity": "Le mot de passe ne doit contenir ni votre pseudo ni votre e-mail.",
+      "compromised": "Ce mot de passe figure dans des fuites connues. Choisissez-en un autre."
+    },
+    "confirmation": {
+      "mismatch": "Les deux mots de passe diffèrent."
+    }
+  },
+  "forgot": {
+    "link": "Mot de passe oublié ?",
+    "title": "Mot de passe oublié",
+    "lead": "Saisissez votre e-mail pour réinitialiser votre mot de passe.",
+    "submit": "Envoyer le lien",
+    "sent": "Si un compte existe pour {email}, un e-mail vient de partir. Le lien vaut une heure.",
+    "back": "Retour à la connexion"
+  },
+  "reset": {
+    "title": "Nouveau mot de passe",
+    "label": "Nouveau mot de passe",
+    "submit": "Enregistrer",
+    "done": "Mot de passe changé. Connectez-vous avec le nouveau.",
+    "invalid": "Ce lien n'est plus valable : il a expiré ou a déjà servi.",
+    "again": "Demander un nouveau lien"
+  },
+  "checklist": {
+    "length": "De 16 à 100 caractères",
+    "identity": "Sans votre pseudo ni votre e-mail",
+    "match": "Identique dans les deux champs",
+    "met": "(fait)",
+    "todo": "(à faire)"
+  }
+}

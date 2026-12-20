@@ -1,0 +1,16 @@
+<!-- Always rendered, even empty: a screen reader only announces a live region it already knows. -->
+<ol class="toasts" aria-live="polite">
+  @for (item of toast.toasts(); track item.id) {
+    <li class="toasts__item" [class]="'toasts__item--' + item.tone">
+      <p class="toasts__message">{{ item.message }}</p>
+      <button
+        class="toasts__dismiss"
+        type="button"
+        [attr.aria-label]="'ui.dismiss' | transloco"
+        (click)="toast.dismiss(item.id)"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </li>
+  }
+</ol>

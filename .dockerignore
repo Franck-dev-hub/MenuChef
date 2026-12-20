@@ -1,0 +1,15 @@
+.git
+.idea
+.vscode
+.env.local
+.env.*.local
+**/node_modules
+**/.pnpm-store
+apps/frontend/dist
+apps/frontend/.angular
+apps/api/vendor
+apps/api/var
+apps/api/public/bundles
+docs/
+.castor/
+castor.php

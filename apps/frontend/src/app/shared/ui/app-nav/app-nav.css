@@ -1,0 +1,176 @@
+.app-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: block;
+}
+
+.app-nav__inner {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  min-height: var(--tab-bar-height);
+  padding: 0 var(--space-2) env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--line-soft);
+}
+
+.app-nav__brand,
+.app-nav__account {
+  display: none;
+}
+
+/* A bar of one or two pages helps no one: the top bar's panel holds the rest. */
+.app-nav--few {
+  display: none;
+}
+
+.app-nav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--tab-bar-height);
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 560;
+  text-decoration: none;
+}
+
+/* The current page shows by shape too, colour alone fails RGAA 3.1: a marker that glides between items. */
+.app-nav__item--current {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.app-nav__marker {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  z-index: 1;
+  width: 28px;
+  height: 4px;
+  border-radius: 0 0 var(--radius-tessera) var(--radius-tessera);
+  background: var(--accent);
+  transform: translateX(calc(var(--marker-x, 0px) - 14px));
+}
+
+.app-nav__marker--gliding {
+  /* A slight overshoot, a few pixels past the tab, then it settles: alive without wobbling. */
+  transition:
+    transform 340ms cubic-bezier(0.34, 1.2, 0.64, 1),
+    opacity var(--duration) ease;
+}
+
+.app-nav__marker--hidden {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .app-nav__item:hover,
+  .app-nav__brand:hover {
+    background-image: linear-gradient(var(--hover), var(--hover));
+  }
+}
+
+@media (min-width: 56rem) {
+  .app-nav,
+  .app-nav--few {
+    display: block;
+    top: 0;
+    flex-shrink: 0;
+    order: -1;
+    height: 100dvh;
+  }
+
+  .app-nav__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    width: var(--sidebar-width);
+    height: 100%;
+    padding: var(--space-6) var(--space-3);
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 0;
+    border-right: 1px solid var(--line-soft);
+    transition: width var(--duration) ease;
+  }
+
+  .app-nav--collapsed .app-nav__inner {
+    width: var(--rail-width);
+  }
+
+  .app-nav__brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: var(--control-height);
+    margin-bottom: var(--space-4);
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-family: var(--display-family);
+    font-stretch: var(--display-stretch);
+    font-size: 1.125rem;
+    font-weight: 760;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .app-nav__item {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    min-height: var(--control-height);
+    padding: 0 13px;
+    border-radius: var(--radius-control);
+    font-size: var(--text-input);
+    line-height: 1.375rem;
+  }
+
+  .app-nav__item--current {
+    background: var(--ground);
+  }
+
+  .app-nav__marker {
+    top: 0;
+    width: 4px;
+    height: 28px;
+    border-radius: 0 var(--radius-tessera) var(--radius-tessera) 0;
+    transform: translate(var(--marker-left, 0px), calc(var(--marker-y, 0px) - 14px));
+  }
+
+  .app-nav__icon {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .app-nav__label {
+    transition: opacity var(--duration) ease;
+  }
+
+  /* Clipped and transparent, never removed: screen readers still read the folded labels. */
+  .app-nav--collapsed .app-nav__label {
+    opacity: 0;
+  }
+
+  /* With the button's 6px, the 36px avatar centres on the 72px rail like the item icons. */
+  .app-nav__account {
+    display: flex;
+    margin-top: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-nav__marker--gliding {
+    transition: none;
+  }
+}

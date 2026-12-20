@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../schema.json
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+    providers:
+        users:
+            entity:
+                class: App\Entity\User
+    firewalls:
+        dev:
+            pattern: ^/(_profiler|_wdt|_error)
+            security: false
+        main:
+            lazy: true
+            provider: users
+            json_login:
+                check_path: auth_login
+                username_path: email
+                password_path: password
+                failure_handler: App\Security\JsonAuthenticationFailure
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 2592000
+                # A new password ends every remembered browser.
+                signature_properties: ['password']
+                samesite: lax
+            logout:
+                path: auth_logout
+            entry_point: App\Security\JsonEntryPoint
+    access_control:
+        - { path: ^/api/auth/(login|logout|register|password/forgot|password/reset)$, roles: PUBLIC_ACCESS }
+        # The easyadmin option's CRUD pages skip the dashboard's IsGranted: this rule covers them.
+        - { path: ^/admin, roles: ROLE_ADMIN }
+
+when@test:
+    security:
+        password_hashers:
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10

@@ -1,0 +1,51 @@
+{
+  "close": "Fermer",
+  "dismiss": "Fermer le message",
+  "nav": {
+    "expand": "Déplier le menu",
+    "collapse": "Replier le menu"
+  },
+  "settings": {
+    "title": "Réglages",
+    "language": "Langue",
+    "theme": {
+      "label": "Thème",
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    }
+  },
+  "field": {
+    "optional": "(facultatif)",
+    "show": "Afficher",
+    "hide": "Masquer"
+  },
+  "account": {
+    "label": "Compte et réglages",
+    "menu": "Menu",
+    "signOut": "Se déconnecter",
+    "version": "Version {version}"
+  },
+  "soon": {
+    "text": "Bientôt disponible."
+  },
+  "error": {
+    "home": "Retour à l'accueil",
+    "retry": "Réessayer",
+    "report": "Signaler l'erreur",
+    "reported": "Merci, l'erreur est signalée.",
+    "reportFailed": "L'envoi a échoué. Réessayez.",
+    "400": "Demande invalide",
+    "403": "Accès refusé",
+    "404": "Page introuvable",
+    "500": "Erreur du serveur",
+    "503": "Maintenance en cours"
+  },
+  "devRows": {
+    "styleguide": "Guide de style"
+  },
+  "about": {
+    "title": "À propos",
+    "home": "Accueil"
+  }
+}

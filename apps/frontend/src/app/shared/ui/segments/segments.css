@@ -1,0 +1,55 @@
+.segments-host {
+  display: block;
+}
+
+.segments {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-control);
+  background: var(--track);
+}
+
+/* Isolation keeps the thumb's z-index -1 above the track and under the labels. */
+.segments__thumb {
+  position: absolute;
+  z-index: -1;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px - (var(--segments-count, 2) - 1) * 4px) / var(--segments-count, 2));
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  transform: translateX(calc(var(--segments-index, 0) * (100% + 4px)));
+  transition: transform var(--duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.segments__item {
+  min-height: 2.5rem;
+  padding: var(--space-1) 6px;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segments__item--selected {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+@media (hover: hover) {
+  .segments__item:hover {
+    background-image: linear-gradient(var(--hover), var(--hover));
+  }
+}

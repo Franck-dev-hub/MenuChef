@@ -1,17 +1,39 @@
-# editorconfig.org
-
+# Single source of truth: a nested file with `root = true` would silently drop these rules.
 root = true
 
 [*]
 charset = utf-8
 end_of_line = lf
-indent_size = 4
 indent_style = space
+indent_size = 4
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[{compose.yaml,compose.*.yaml}]
+[*.md]
+indent_size = unset
+max_line_length = off
+
+[*.php]
+max_line_length = 120
+
+[*.{yaml,yml}]
 indent_size = 2
 
-[*.md]
-trim_trailing_whitespace = false
+[apps/api/**.{yaml,yml}]
+indent_size = 4
+
+[*.json]
+indent_size = 2
+
+[apps/api/composer.json]
+indent_size = 4
+
+[apps/frontend/{**.{ts,js,html,css,json},.prettierrc}]
+indent_size = 2
+max_line_length = 100
+
+[apps/frontend/**.{ts,js}]
+quote_type = single
+
+[*Caddyfile]
+indent_style = tab

@@ -1,0 +1,3 @@
+handle /_dev/mail* {
+	reverse_proxy mailpit:8025
+}

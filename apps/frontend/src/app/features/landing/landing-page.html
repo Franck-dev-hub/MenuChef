@@ -1,0 +1,185 @@
+<header class="landing__masthead">
+  <div class="landing__bar">
+    <a class="landing__brand" [routerLink]="root()"><app-logo />{{ 'app.name' | transloco }}</a>
+    <app-language-menu
+      class="landing__tools"
+      [languages]="languages"
+      [value]="language.language()"
+      [label]="'ui.settings.language' | transloco"
+      (valueChange)="switchLanguage($event)"
+    />
+    <app-theme-toggle
+      [dark]="theme.dark()"
+      [label]="(theme.dark() ? 'landing.theme.light' : 'landing.theme.dark') | transloco"
+      (flip)="toggleTheme()"
+    />
+    <span class="landing__divider" aria-hidden="true"></span>
+    @if (signUp(); as signUp) {
+      <a class="landing__action landing__action--ghost" [routerLink]="signIn()">{{
+        'landing.signIn' | transloco
+      }}</a>
+      <a
+        class="landing__action landing__action--primary landing__action--wide"
+        [routerLink]="signUp"
+        >{{ 'landing.signUp' | transloco }}</a
+      >
+    } @else {
+      <a class="landing__action landing__action--primary" [routerLink]="app()">{{
+        'landing.open' | transloco
+      }}</a>
+    }
+  </div>
+</header>
+
+<div class="landing__main">
+  <section class="landing__hero" aria-labelledby="landing-title">
+    <span class="landing__mark"><app-logo class="landing__logo" /></span>
+    <h1 class="landing__title" id="landing-title">
+      {{ 'landing.hero.title' | transloco }}
+      <span class="landing__accent">{{ 'landing.hero.accent' | transloco }}</span>
+    </h1>
+    <p class="landing__lead">{{ 'landing.hero.lead' | transloco }}</p>
+    <a
+      class="landing__action landing__action--primary landing__action--pill landing__start"
+      [routerLink]="signUp() ?? app()"
+    >
+      {{ (signUp() ? 'landing.signUp' : 'landing.open') | transloco }}
+      <app-icon class="landing__chevron" [icon]="icons.chevron" />
+    </a>
+  </section>
+
+  <ul class="landing__promises" [attr.aria-label]="'landing.promises.label' | transloco">
+    <li class="landing__promise">
+      <app-icon class="landing__promise-icon" [icon]="icons.free" />
+      <span class="landing__promise-body">
+        <span class="landing__promise-title">{{ 'landing.promises.free.title' | transloco }}</span>
+        <span class="landing__promise-text">{{ 'landing.promises.free.text' | transloco }}</span>
+      </span>
+    </li>
+    <li class="landing__promise">
+      <app-icon class="landing__promise-icon" [icon]="icons.france" />
+      <span class="landing__promise-body">
+        <span class="landing__promise-title">{{
+          'landing.promises.france.title' | transloco
+        }}</span>
+        <span class="landing__promise-text">{{ 'landing.promises.france.text' | transloco }}</span>
+      </span>
+    </li>
+    <li class="landing__promise">
+      <app-icon class="landing__promise-icon" [icon]="icons.privacy" />
+      <span class="landing__promise-body">
+        <span class="landing__promise-title">{{
+          'landing.promises.privacy.title' | transloco
+        }}</span>
+        <span class="landing__promise-text">{{ 'landing.promises.privacy.text' | transloco }}</span>
+      </span>
+    </li>
+  </ul>
+
+  <section class="landing__block" aria-labelledby="landing-features">
+    <h2 class="landing__block-title" id="landing-features">
+      {{ 'landing.features.title' | transloco }}
+    </h2>
+    <!-- t(landing.features.search.title, landing.features.search.text) -->
+    <!-- t(landing.features.sort.title, landing.features.sort.text) -->
+    <!-- t(landing.features.track.title, landing.features.track.text) -->
+    <!-- t(landing.features.anywhere.title, landing.features.anywhere.text) -->
+    <ul class="landing__cards landing__cards--four">
+      @for (feature of ['search', 'sort', 'track', 'anywhere']; track feature) {
+        <li class="landing__card">
+          <span class="landing__tile"
+            ><app-icon class="landing__tile-icon" [icon]="$any(icons)[feature]"
+          /></span>
+          <h3 class="landing__card-title">
+            {{ 'landing.features.' + feature + '.title' | transloco }}
+          </h3>
+          <p class="landing__card-text">
+            {{ 'landing.features.' + feature + '.text' | transloco }}
+          </p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="landing__block" aria-labelledby="landing-platforms">
+    <h2 class="landing__block-title" id="landing-platforms">
+      {{ 'landing.platforms.title' | transloco }}
+    </h2>
+    <ul class="landing__cards landing__cards--three">
+      <li class="landing__card landing__card--platform">
+        <span class="landing__tile"
+          ><app-icon class="landing__tile-icon" [icon]="icons.web"
+        /></span>
+        <h3 class="landing__card-title">{{ 'landing.platforms.web.title' | transloco }}</h3>
+        <p class="landing__card-text">{{ 'landing.platforms.web.text' | transloco }}</p>
+        <div class="landing__card-actions">
+          <a
+            class="landing__action landing__action--primary landing__action--pill"
+            [routerLink]="signIn()"
+          >
+            {{ 'landing.platforms.web.action' | transloco }}
+            <app-icon class="landing__chevron" [icon]="icons.chevron" />
+          </a>
+        </div>
+      </li>
+      <li class="landing__card landing__card--platform">
+        <span class="landing__tile landing__tile--wide">
+          @for (system of desktop; track system.key) {
+            <svg class="landing__brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+              <path [attr.d]="logos[system.key]" />
+            </svg>
+          }
+        </span>
+        <h3 class="landing__card-title">{{ 'landing.platforms.desktop.title' | transloco }}</h3>
+        <p class="landing__card-text">{{ 'landing.platforms.desktop.text' | transloco }}</p>
+        <div class="landing__card-actions">
+          @if (desktopReady) {
+            @for (system of desktop; track system.key) {
+              @if (system.url) {
+                <a
+                  class="landing__action landing__action--outline landing__action--pill"
+                  [href]="system.url"
+                  >{{ system.name }}</a
+                >
+              }
+            }
+          } @else {
+            <span class="landing__soon">{{ 'landing.platforms.soon' | transloco }}</span>
+          }
+        </div>
+      </li>
+      <li class="landing__card landing__card--platform">
+        <span class="landing__tile">
+          <svg class="landing__brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+            <path [attr.d]="logos.android" />
+          </svg>
+        </span>
+        <h3 class="landing__card-title">{{ 'landing.platforms.android.title' | transloco }}</h3>
+        <p class="landing__card-text">{{ 'landing.platforms.android.text' | transloco }}</p>
+        <div class="landing__card-actions">
+          @if (downloads.android) {
+            <a
+              class="landing__action landing__action--outline landing__action--pill"
+              [href]="downloads.android"
+              >{{ 'landing.platforms.android.action' | transloco }}</a
+            >
+          } @else {
+            <span class="landing__soon">{{ 'landing.platforms.soon' | transloco }}</span>
+          }
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<footer class="landing__footer">
+  <!-- t(legal.legal-notice.title, legal.terms.title, legal.privacy.title) -->
+  <!-- t(legal.cookies.title, legal.faq.title, legal.contact.title) -->
+  <nav class="landing__legal" [attr.aria-label]="'landing.footer' | transloco">
+    @for (page of legalPages; track page) {
+      <a class="landing__legal-link" [routerLink]="[...root(), 'legal', page]">{{
+        'legal.' + page + '.title' | transloco
+      }}</a>
+    }
+  </nav>
+</footer>

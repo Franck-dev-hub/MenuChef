@@ -1,0 +1,34 @@
+<!-- t(ui.error.400, ui.error.403, ui.error.404, ui.error.500, ui.error.503) -->
+<!-- Maintenance is no fault of the user: a works sign, not a code. -->
+<app-status-page
+  page
+  glyph
+  [code]="known() === '503' ? undefined : known()"
+  [icon]="works"
+  [heading]="'ui.error.' + known() | transloco"
+>
+  @if (known() === '503') {
+    <app-button (click)="reload()">{{ 'ui.error.retry' | transloco }}</app-button>
+  } @else {
+    <a class="error-page__home" [routerLink]="['/', language()]">
+      {{ 'ui.error.home' | transloco }}
+    </a>
+  }
+  @if (reportable()) {
+    @switch (report()) {
+      @case ('sent') {
+        <p class="error-page__notice" role="status">{{ 'ui.error.reported' | transloco }}</p>
+      }
+      @default {
+        <app-button variant="secondary" [disabled]="report() === 'sending'" (click)="send()">
+          {{ 'ui.error.report' | transloco }}
+        </app-button>
+      }
+    }
+    @if (report() === 'failed') {
+      <p class="error-page__notice error-page__notice--failed" role="alert">
+        {{ 'ui.error.reportFailed' | transloco }}
+      </p>
+    }
+  }
+</app-status-page>
