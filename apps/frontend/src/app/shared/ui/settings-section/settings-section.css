@@ -1,0 +1,156 @@
+.settings-section-host {
+  display: block;
+  scroll-margin-top: var(--space-4);
+}
+
+.settings-section {
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-panel);
+  background: var(--ground);
+}
+
+/* What cannot be undone: a red edge and heading, as GitHub's danger zone. */
+.settings-section--danger {
+  border-color: var(--danger-edge);
+}
+
+.settings-section--danger .settings-section__toggle {
+  color: var(--danger);
+}
+
+/* Reached through its link: two pulses of the edge say which section it is. */
+.settings-section--flash {
+  animation: settings-section-flash 1.4s ease;
+}
+
+/* Every step named: between two equal steps the edge would stay lit, one long pulse instead of two. */
+@keyframes settings-section-flash {
+  0%,
+  50%,
+  100% {
+    border-color: var(--line-soft);
+    box-shadow: none;
+  }
+
+  25%,
+  75% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-section--flash {
+    animation: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+}
+
+.settings-section__heading {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-weight: 700;
+}
+
+.settings-section__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: calc(var(--radius-panel) - 1px);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Inside the button and on its curve: the section's overflow would clip an outer ring's corners. */
+.settings-section__toggle:focus-visible {
+  outline-offset: -3px;
+}
+
+.settings-section--open .settings-section__toggle {
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.settings-section__chevron {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--ink-soft);
+  transition: transform var(--duration);
+}
+
+.settings-section--open .settings-section__chevron {
+  transform: rotate(180deg);
+}
+
+/* Rows from 0fr to 1fr: a height transition to the content's own size, in every browser. */
+.settings-section__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration) ease;
+}
+
+.settings-section--open .settings-section__panel {
+  grid-template-rows: 1fr;
+}
+
+.settings-section__body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.settings-section__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 4rem;
+  padding: var(--space-3) var(--space-5);
+  box-sizing: border-box;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Each row draws the line above it, and the first one is pulled under the heading:
+   rows from several components, nested in their hosts, still get one line between them. */
+.settings-section__rows {
+  margin-top: -1px;
+}
+
+/* A form or a message under the rows takes the whole width. */
+.settings-section__row--stack {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.settings-section__label {
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.settings-section__control {
+  width: min(16rem, 100%);
+}
+
+/* Four choices or more: wide enough for their names to stay apart. */
+.settings-section__control--wide {
+  width: min(22rem, 100%);
+}
+
+/* On a phone, a control under its label takes the row's whole width. */
+@container (max-width: 30rem) {
+  .settings-section__control {
+    width: 100%;
+  }
+}

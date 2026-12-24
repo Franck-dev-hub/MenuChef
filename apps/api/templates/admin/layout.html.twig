@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ block('title') }} - MenuChef</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    {# Not deferred: the theme is set before the first paint. #}
+    <script src="{{ admin_asset('theme.js') }}"></script>
+    {% for sheet in ['tokens', 'layout', 'side', 'controls', 'list', 'pages', 'jump', 'project'] %}
+        <link rel="stylesheet" href="{{ admin_asset(sheet ~ '.css') }}">
+    {% endfor %}
+    <script src="{{ admin_asset('admin.js') }}" defer></script>
+    <script src="{{ admin_asset('jump.js') }}" defer></script>
+</head>
+<body class="layout">
+    <a class="layout__skip" href="#main">Skip to content</a>
+    {{ include('admin/side.html.twig') }}
+    <script src="{{ admin_asset('side.js') }}"></script>
+    <main class="layout__main" id="main" tabindex="-1">
+        <div class="layout__content">
+            {{ include('admin/notices.html.twig') }}
+            <header class="page-head">
+                {% block head %}<h1 class="page-head__title">{% block title %}{% endblock %}</h1>{% endblock %}
+                <div class="page-head__actions">{% block actions %}{% endblock %}</div>
+            </header>
+            {% block body %}{% endblock %}
+        </div>
+    </main>
+    {{ include('admin/jump.html.twig') }}
+    {% block dialogs %}{% endblock %}
+</body>
+</html>

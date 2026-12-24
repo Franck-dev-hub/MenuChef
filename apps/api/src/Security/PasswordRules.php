@@ -14,6 +14,8 @@ final readonly class PasswordRules
 {
     public const int MIN = 16;
     public const int MAX = 100;
+    // KeePassXC's groups: printable ASCII and extended ASCII, so any keyboard can type it again.
+    public const string CHARACTERS = '/^[\x{20}-\x{7E}\x{A0}-\x{FF}]*$/u';
     // Shorter parts of an email or a username would forbid half of all passwords.
     private const int IDENTITY_MIN = 4;
 
@@ -22,7 +24,7 @@ final readonly class PasswordRules
     }
 
     /**
-     * @return 'too_short'|'too_long'|'contains_identity'|'compromised'|null the first broken rule
+     * @return 'too_short'|'too_long'|'unsupported_character'|'contains_identity'|'compromised'|null the first broken rule
      */
     public function check(string $password, string ...$identity): ?string
     {
@@ -32,6 +34,9 @@ final readonly class PasswordRules
         }
         if ($length > self::MAX) {
             return 'too_long';
+        }
+        if (1 !== preg_match(self::CHARACTERS, $password)) {
+            return 'unsupported_character';
         }
         $lower = mb_strtolower($password);
         foreach ($identity as $part) {

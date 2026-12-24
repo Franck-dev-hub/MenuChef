@@ -12,50 +12,6 @@
     var(--ground);
 }
 
-.landing__masthead {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  /* sRGB: mixed with transparent in oklch, the dark ground turns brown. */
-  background: color-mix(in srgb, var(--ground) 72%, transparent);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line-soft);
-}
-
-.landing__bar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  max-width: 64rem;
-  min-height: 64px;
-  margin: 0 auto;
-  padding: 0 var(--space-4);
-}
-
-.landing__brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
-  font-family: var(--display-family);
-  font-size: 1.125rem;
-  font-weight: 760;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.landing__tools {
-  margin-left: auto;
-}
-
-.landing__divider {
-  display: none;
-  width: 1px;
-  height: 24px;
-  margin: 0 var(--space-2);
-  background: var(--line-soft);
-}
-
 .landing__action {
   display: inline-flex;
   align-items: center;
@@ -69,6 +25,16 @@
   white-space: nowrap;
 }
 
+/* A button looks like a link: no border, background or font of the browser, and no weight
+   over the variants. */
+:where(button.landing__action) {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
 .landing__action--primary {
   background: var(--accent);
   color: var(--on-accent);
@@ -76,6 +42,11 @@
 
 .landing__action--ghost {
   padding: 0 var(--space-3);
+  color: var(--accent);
+}
+
+.landing__action--soft {
+  background: var(--accent-soft);
   color: var(--accent);
 }
 
@@ -89,13 +60,9 @@
   border-radius: var(--radius-pill);
 }
 
+.landing__action--soft.landing__action--pill,
 .landing__action--outline.landing__action--pill {
   padding: 0 var(--space-4);
-}
-
-/* Phones keep one way in up there, the sign-in: the hero holds the sign-up. */
-.landing__action--wide {
-  display: none;
 }
 
 .landing__chevron {

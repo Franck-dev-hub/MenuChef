@@ -1,0 +1,6 @@
+# The app behind a login has nothing to index: the pages say noindex themselves.
+User-agent: *
+Disallow: /api/
+Disallow: /admin
+
+Sitemap: https://menuchef.home.tabularium.fr:8443/sitemap.xml

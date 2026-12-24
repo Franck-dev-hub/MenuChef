@@ -49,7 +49,7 @@ import { Icon } from '../icon/icon';
 
     @media (hover: hover) {
       .theme-toggle__button:hover {
-        background: var(--hover);
+        box-shadow: inset 0 0 0 1px var(--hover-edge);
         color: var(--ink);
       }
     }

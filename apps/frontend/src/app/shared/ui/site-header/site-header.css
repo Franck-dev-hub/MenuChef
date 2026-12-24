@@ -1,0 +1,103 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: block;
+  /* sRGB: mixed with transparent in oklch, the dark ground turns brown. */
+  background: color-mix(in srgb, var(--ground) 72%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 64rem;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--display-family);
+  font-size: 1.125rem;
+  font-weight: 760;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header__tools {
+  margin-left: auto;
+}
+
+.site-header__divider {
+  display: none;
+  width: 1px;
+  height: 24px;
+  margin: 0 var(--space-2);
+  background: var(--line-soft);
+}
+
+.site-header__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header__action--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.site-header__action--ghost {
+  padding: 0 var(--space-3);
+  color: var(--accent);
+}
+
+/* Phones keep one way in up there, the sign-in: the landing's hero holds the sign-up. */
+.site-header__action--wide {
+  display: none;
+}
+
+/* At 320px the bar keeps the logo and the tools: the name stays for screen readers, the page never scrolls sideways. */
+@media (max-width: 24rem) {
+  .site-header__action--spare {
+    display: none;
+  }
+
+  .site-header__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 40rem) {
+  .site-header__divider {
+    display: block;
+  }
+
+  .site-header__action--wide {
+    display: inline-flex;
+  }
+}
+
+@media (hover: hover) {
+  .site-header__action:hover {
+    background-image: linear-gradient(var(--hover), var(--hover));
+  }
+}

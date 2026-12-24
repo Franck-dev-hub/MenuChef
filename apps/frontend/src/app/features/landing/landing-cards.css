@@ -13,7 +13,7 @@
   font-size: var(--text-title);
   line-height: 1.75rem;
   font-weight: 700;
-  white-space: nowrap;
+  text-align: center;
 }
 
 .landing__block-title::before,
@@ -22,6 +22,15 @@
   flex: 1;
   height: 1px;
   background: var(--line-soft);
+}
+
+/* The installer of the visitor's device, and the way to the others. */
+.landing__get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
 }
 
 .landing__cards {
@@ -87,10 +96,6 @@
   line-height: 1.25rem;
 }
 
-.landing__card--platform .landing__tile {
-  grid-row: span 3;
-}
-
 .landing__card-actions {
   display: flex;
   flex-wrap: wrap;
@@ -131,14 +136,6 @@
 
 /* Last: the wider layouts override the phone rules of both sheets. */
 @media (min-width: 40rem) {
-  .landing__divider {
-    display: block;
-  }
-
-  .landing__action--wide {
-    display: inline-flex;
-  }
-
   .landing__promises {
     grid-template-columns: repeat(3, 1fr);
   }

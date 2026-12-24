@@ -1,0 +1,25 @@
+<section
+  class="settings-section"
+  [class.settings-section--open]="expanded()"
+  [class.settings-section--flash]="flashing()"
+  [class.settings-section--danger]="tone() === 'danger'"
+>
+  <h2 class="settings-section__heading">
+    <button
+      type="button"
+      class="settings-section__toggle"
+      [attr.aria-expanded]="expanded()"
+      [attr.aria-controls]="panelId"
+      (click)="toggle()"
+    >
+      {{ heading() }}
+      <app-icon class="settings-section__chevron" [icon]="chevron" />
+    </button>
+  </h2>
+  <!-- Inert while folded: the hidden rows stay out of the tab order and screen readers. -->
+  <div class="settings-section__panel" [id]="panelId" [inert]="!expanded()">
+    <div class="settings-section__body">
+      <div class="settings-section__rows"><ng-content /></div>
+    </div>
+  </div>
+</section>

@@ -49,7 +49,8 @@
 }
 
 @media (hover: hover) {
-  .segments__item:hover {
-    background-image: linear-gradient(var(--hover), var(--hover));
+  .segments__item:not(.segments__item--selected):hover {
+    box-shadow: inset 0 0 0 1px var(--hover-edge);
+    color: var(--ink);
   }
 }

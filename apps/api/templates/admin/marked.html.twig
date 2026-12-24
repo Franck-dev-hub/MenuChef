@@ -1,0 +1,2 @@
+{# Escaped first: only the marks of Meilisearch become markup. #}
+{{ text|e|replace({(constant('App\\Admin\\Search\\SearchIndexes::MARK')): '<mark class="hits__mark">', (constant('App\\Admin\\Search\\SearchIndexes::END')): '</mark>'})|raw }}

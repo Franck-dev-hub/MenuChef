@@ -1,7 +1,32 @@
 #!/usr/bin/env bash
 #######################################
-# Logging, env file reading and compose helpers, sourced by pull-deploy.sh.
+# Logging, env file reading and compose helpers, sourced by pull-deploy.sh and isolate.sh.
 #######################################
+# The globals below are read by the scripts that source this file.
+# shellcheck disable=SC2034
+
+readonly SLUG=menuchef
+# Beside the Caddyfiles, in the folder Caddy mounts: its rule is in proxy.routes.caddy.
+readonly ISOLATED_FLAG=docker/caddy/isolated
+
+# Names the stack of DEPLOY_TARGET and its secrets.
+set_target() {
+    case "$DEPLOY_TARGET" in
+        prod)
+            readonly NAME=$SLUG
+            readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD"
+            ;;
+        preprod)
+            readonly NAME=$SLUG-preprod
+            readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD PREPROD_AUTH_USER PREPROD_AUTH_HASH"
+            ;;
+        *)
+            err "DEPLOY_TARGET must be prod or preprod, not ${DEPLOY_TARGET}"
+            exit 1
+            ;;
+    esac
+    readonly SECRETS_FILE=".env.${DEPLOY_TARGET}.local"
+}
 
 log() {
     echo "$(date '+%F %T') $*"

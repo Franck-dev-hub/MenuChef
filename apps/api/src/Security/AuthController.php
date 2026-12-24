@@ -22,6 +22,13 @@ final class AuthController
             : new JsonResponse(['error' => 'missing_credentials'], Response::HTTP_UNAUTHORIZED);
     }
 
+    // The same, for a native build: the native_login firewall answers once the user is logged in.
+    #[Route('/token', name: 'auth_token', methods: ['POST'])]
+    public function token(): JsonResponse
+    {
+        return new JsonResponse(['error' => 'missing_credentials'], Response::HTTP_UNAUTHORIZED);
+    }
+
     #[Route('/me', name: 'auth_me', methods: ['GET'])]
     public function me(#[CurrentUser] ?User $user): JsonResponse
     {
@@ -38,10 +45,15 @@ final class AuthController
     }
 
     /**
-     * @return array{email: string, username: string, roles: list<string>}
+     * @return array{email: string, username: string, hue: ?string, roles: list<string>}
      */
     public static function describe(User $user): array
     {
-        return ['email' => $user->getUserIdentifier(), 'username' => $user->getUsername(), 'roles' => $user->getRoles()];
+        return [
+            'email' => $user->getUserIdentifier(),
+            'username' => $user->getUsername(),
+            'hue' => $user->getAvatarHue(),
+            'roles' => $user->getRoles(),
+        ];
     }
 }

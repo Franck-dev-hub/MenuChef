@@ -50,6 +50,7 @@ final class RegisterTest extends WebTestCase
     {
         yield 'under 16 characters' => ['fifteen chars!!', 'too_short'];
         yield 'over 100 characters' => [str_repeat('a', 101), 'too_long'];
+        yield 'an emoji' => ['une phrase de passe 🙂 longue', 'unsupported_character'];
         yield 'holds the username' => ['my name is grace hopper', 'contains_identity'];
         yield 'holds the email local part' => ['grace.hopper rules them all', 'contains_identity'];
     }

@@ -1,0 +1,41 @@
+<app-placeholder-banner />
+@if (updates.ready(); as version) {
+  <aside class="native-update" role="status">
+    <!-- t(ui.native.update.ready, ui.native.update.available) -->
+    <p class="native-update__text">
+      {{
+        'ui.native.update.' + (updates.downloadOnly ? 'available' : 'ready')
+          | transloco: { version }
+      }}
+    </p>
+    <div class="native-update__actions">
+      <app-button variant="ghost" (click)="updates.later()">{{
+        'ui.native.update.later' | transloco
+      }}</app-button>
+      <!-- t(ui.native.update.desktop, ui.native.update.android, ui.native.update.download) -->
+      <app-button (click)="updates.install()">{{
+        'ui.native.update.' + (updates.downloadOnly ? 'download' : updates.platform) | transloco
+      }}</app-button>
+    </div>
+  </aside>
+}
+<app-dialog
+  [heading]="'ui.native.changelog.title' | transloco"
+  [closeButton]="false"
+  [open]="showChangelog()"
+  (openChange)="closeChangelog($event)"
+>
+  @for (entry of changelog.entries(); track entry.version) {
+    <section class="native-changelog">
+      <h3 class="native-changelog__version">
+        {{ 'ui.native.changelog.version' | transloco: { version: entry.version } }}
+      </h3>
+      <ul class="native-changelog__notes">
+        @for (note of entry.notes; track $index) {
+          <li>{{ note }}</li>
+        }
+      </ul>
+    </section>
+  }
+  <app-button dialogActions (click)="changelog.dismiss()">{{ 'ui.close' | transloco }}</app-button>
+</app-dialog>

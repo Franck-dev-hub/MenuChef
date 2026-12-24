@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
 import {
@@ -14,31 +22,37 @@ import {
 } from '@lucide/angular';
 import { APP_PAGES } from '../../app.pages';
 import { AccountService } from '../../core/account/account.service';
+import { DownloadFormat, DownloadsService } from '../../core/downloads/downloads.service';
 import { LanguageService } from '../../core/i18n/language.service';
-import { LANGUAGES, Language, nativeName } from '../../core/i18n/languages';
 import { LEGAL_PAGES } from '../../core/legal/legal-pages';
-import { ThemeService } from '../../core/theme/theme.service';
 import { Icon } from '../../shared/ui/icon/icon';
-import { LanguageChoice, LanguageMenu } from '../../shared/ui/language-menu/language-menu';
 import { Logo } from '../../shared/ui/logo/logo';
-import { ThemeToggle } from '../../shared/ui/theme-toggle/theme-toggle';
+import { SiteHeader } from '../../shared/ui/site-header/site-header';
 import { DOWNLOADS } from './downloads';
-import { PLATFORM_LOGOS } from './platform-logos';
+import { PLATFORM_LOGOS, PlatformLogo } from './platform-logos';
+
+const SYSTEMS: readonly { key: string; logo: PlatformLogo; formats: readonly DownloadFormat[] }[] =
+  [
+    { key: 'linux', logo: 'linux', formats: ['appimage', 'deb', 'rpm', 'pacman'] },
+    { key: 'android', logo: 'android', formats: ['apk'] },
+    { key: 'windows', logo: 'windows', formats: ['exe'] },
+    { key: 'macos', logo: 'apple', formats: ['dmg'] },
+  ];
 
 // The page at the root of each language, for visitors: the app itself sits behind an account.
 @Component({
   selector: 'app-landing-page',
-  imports: [RouterLink, TranslocoPipe, Icon, LanguageMenu, Logo, ThemeToggle],
+  imports: [NgTemplateOutlet, RouterLink, TranslocoPipe, Icon, Logo, SiteHeader],
   providers: [provideTranslocoScope('ui', 'legal', 'landing')],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'landing' },
+  host: { class: 'landing', '(document:click)': 'closeMenus($event)' },
   templateUrl: './landing-page.html',
-  styleUrls: ['./landing-page.css', './landing-cards.css'],
+  styleUrls: ['./landing-page.css', './landing-cards.css', './landing-platforms.css'],
 })
 export class LandingPage {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly account = inject(AccountService);
   protected readonly language = inject(LanguageService);
-  protected readonly theme = inject(ThemeService);
 
   protected readonly root = computed(() => ['/', this.language.language()]);
   protected readonly app = computed(() => [...this.root(), APP_PAGES[0].path]);
@@ -50,18 +64,17 @@ export class LandingPage {
     this.account.signUpPath ? [...this.root(), this.account.signUpPath] : null,
   );
 
-  protected readonly languages: readonly LanguageChoice[] = LANGUAGES.map((code) => ({
-    value: code,
-    label: nativeName(code),
-  }));
   protected readonly legalPages = LEGAL_PAGES;
-  protected readonly downloads = DOWNLOADS;
-  protected readonly desktop = [
-    { key: 'windows', name: 'Windows', url: DOWNLOADS.windows },
-    { key: 'apple', name: 'macOS', url: DOWNLOADS.macos },
-    { key: 'linux', name: 'Linux', url: DOWNLOADS.linux },
-  ] as const;
-  protected readonly desktopReady = this.desktop.some((system) => system.url !== '');
+  protected readonly downloads = inject(DownloadsService);
+  protected readonly systems = computed(() =>
+    SYSTEMS.map((system) => ({
+      ...system,
+      files: this.downloads.files().filter((file) => system.formats.includes(file.format)),
+    })),
+  );
+  protected readonly playStore = DOWNLOADS.playStore;
+  // The visitor's own installer comes first: the other systems wait behind a button.
+  protected readonly allPlatforms = signal(false);
   protected readonly logos = PLATFORM_LOGOS;
   protected readonly icons = {
     chevron: LucideChevronRight,
@@ -75,11 +88,26 @@ export class LandingPage {
     web: LucideGlobe,
   };
 
-  protected switchLanguage(code: string): void {
-    void this.language.switchTo(code as Language);
+  // Opens upwards when the window has no room below it, as a right-click menu does.
+  protected placeMenu(event: Event): void {
+    const menu = event.target as HTMLDetailsElement;
+    const list = menu.querySelector('.landing__menu-list');
+    if (!menu.open || !list) {
+      return;
+    }
+    menu.classList.remove('landing__menu--up');
+    const trigger = menu.getBoundingClientRect();
+    const below = window.innerHeight - trigger.bottom;
+    const needed = list.getBoundingClientRect().height + 6;
+    menu.classList.toggle('landing__menu--up', needed > below && trigger.top > below);
   }
 
-  protected toggleTheme(): void {
-    this.theme.choice.set(this.theme.dark() ? 'light' : 'dark');
+  // A <details> stays open on a click elsewhere: the header's language menu closes, so these do too.
+  protected closeMenus(event: Event): void {
+    for (const menu of this.host.nativeElement.querySelectorAll('details[open]')) {
+      if (!menu.contains(event.target as Node)) {
+        menu.removeAttribute('open');
+      }
+    }
   }
 }

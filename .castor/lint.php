@@ -41,11 +41,13 @@ function frontend(
     \exec_in(\App::Frontend, ['pnpm', 'exec', 'tsc', '--noEmit', '-p', 'tsconfig.app.json']);
     io()->section('Translation keys');
     \exec_in(\App::Frontend, ['pnpm', 'exec', 'transloco-keys-manager', 'find', '--emit-error-on-extra-keys']);
+    changelog();
 }
 
-#[AsTask(name: 'project', description: 'Run the checks that read the whole tree: versions, file size, imports')]
+#[AsTask(name: 'project', description: 'Run the checks that read the whole tree: owned files, versions, file size, imports')]
 function project(): void
 {
+    owned();
     php_version();
     local_versions();
     file_size();

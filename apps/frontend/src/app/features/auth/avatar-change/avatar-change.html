@@ -1,0 +1,73 @@
+@if (user(); as user) {
+  <div class="settings-section__row avatar-change">
+    <button
+      class="avatar-change__button"
+      type="button"
+      [attr.aria-label]="'auth.avatar.edit' | transloco"
+      (click)="open()"
+    >
+      <app-avatar large [name]="user.username" [hue]="user.hue" />
+      <span class="avatar-change__pencil"><app-icon [icon]="icons.pencil" /></span>
+    </button>
+    <span class="avatar-change__identity">
+      <span class="avatar-change__name">{{ user.username }}</span>
+      <span class="account-dialog__value">{{ user.email }}</span>
+    </span>
+  </div>
+
+  <app-dialog
+    [heading]="'auth.avatar.title' | transloco"
+    [open]="opened()"
+    (openChange)="opened.set($event)"
+  >
+    @if (opened()) {
+      <div class="account-dialog">
+        <!-- t(auth.avatar.hues.accent, auth.avatar.hues.red, auth.avatar.hues.orange, auth.avatar.hues.amber, auth.avatar.hues.green) -->
+        <!-- t(auth.avatar.hues.teal, auth.avatar.hues.blue, auth.avatar.hues.violet, auth.avatar.hues.pink, auth.avatar.hues.custom) -->
+        <fieldset class="avatar-change__hues">
+          <legend class="visually-hidden">{{ 'auth.avatar.title' | transloco }}</legend>
+          @for (hue of hues; track hue) {
+            <label class="avatar-change__hue">
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="avatar-hue"
+                [checked]="picked() === hue"
+                (change)="picked.set(hue)"
+              />
+              <app-avatar [name]="user.username" [hue]="hue" />
+              <span class="visually-hidden">{{
+                'auth.avatar.hues.' + (hue ?? 'accent') | transloco
+              }}</span>
+            </label>
+          }
+          <label class="avatar-change__hue" [class.avatar-change__hue--picked]="custom()">
+            <input
+              class="avatar-change__colour"
+              type="color"
+              [value]="custom() ? picked() : '#6d8ce8'"
+              (input)="pickColour($event)"
+            />
+            @if (custom()) {
+              <app-avatar [name]="user.username" [hue]="picked()" />
+            } @else {
+              <span class="avatar-change__any"><app-icon [icon]="icons.plus" /></span>
+            }
+            <span class="visually-hidden">{{ 'auth.avatar.hues.custom' | transloco }}</span>
+          </label>
+        </fieldset>
+        @if (failed()) {
+          <p class="account-dialog__error" role="alert">{{ 'auth.failure.unknown' | transloco }}</p>
+        }
+        <div class="account-dialog__actions">
+          <app-button variant="ghost" (click)="opened.set(false)">{{
+            'auth.twoFactor.cancel' | transloco
+          }}</app-button>
+          <app-button [disabled]="pending()" (click)="save()">{{
+            'auth.avatar.submit' | transloco
+          }}</app-button>
+        </div>
+      </div>
+    }
+  </app-dialog>
+}

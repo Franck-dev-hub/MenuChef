@@ -1,4 +1,11 @@
 # yaml-language-server: $schema=../schema.json
+parameters:
+    # The language of a mail sent without a request, such as the warning to an unused account.
+    app.default_language: 'fr'
+    app.languages: ['fr', 'en-GB']
+    # An account unused this long gets a warning mail, then goes a month later: admins never do.
+    app.inactive_after: '3 years'
+
 rate_limiter:
     registration:
         policy: sliding_window
@@ -8,6 +15,18 @@ rate_limiter:
         policy: sliding_window
         limit: 5
         interval: '15 minutes'
+    two_factor:
+        policy: sliding_window
+        limit: 5
+        interval: '15 minutes'
+    account_change:
+        policy: sliding_window
+        limit: 5
+        interval: '15 minutes'
+    username_check:
+        policy: sliding_window
+        limit: 30
+        interval: '1 minute'
 
 when@test:
     framework:
@@ -19,4 +38,10 @@ when@test:
         registration:
             policy: no_limit
         password_reset:
+            policy: no_limit
+        two_factor:
+            policy: no_limit
+        account_change:
+            policy: no_limit
+        username_check:
             policy: no_limit

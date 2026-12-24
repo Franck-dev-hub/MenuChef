@@ -1,7 +1,4 @@
-// Fill a link once its build is published: until then its card says "coming soon".
+// The Play Store page of the app, once published there: the site serves the other installers.
 export const DOWNLOADS = {
-  windows: '',
-  macos: '',
-  linux: '',
-  android: '',
+  playStore: '',
 } as const;

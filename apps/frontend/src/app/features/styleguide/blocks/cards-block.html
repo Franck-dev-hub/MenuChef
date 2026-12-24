@@ -13,5 +13,8 @@
     <app-card>
       <p>{{ 'styleguide.cards.bare' | transloco }}</p>
     </app-card>
+    <app-feature-teaser feature="styleguide" [heading]="'styleguide.cards.teaser' | transloco">
+      {{ 'styleguide.cards.teaserBody' | transloco }}
+    </app-feature-teaser>
   </div>
 </app-styleguide-section>

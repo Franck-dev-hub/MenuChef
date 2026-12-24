@@ -1,6 +1,13 @@
 # Routes shared by every Caddyfile: the API first, then the routes of options and of the project.
 encode zstd gzip
 
+# Written by castor prod:isolate, read at each request: no reload, and a deploy leaves it there.
+@isolated file {
+	root /etc/caddy
+	try_files /isolated
+}
+error @isolated 503
+
 handle /api {
 	reverse_proxy api:8000
 }
@@ -11,6 +18,15 @@ handle /api/* {
 
 handle /bundles/* {
 	reverse_proxy api:8000
+}
+
+# The installers of the desktop and android options: a folder per option, absent without one.
+handle /downloads/* {
+	root * /srv
+	header Cache-Control no-cache
+	# Public files, read by the Android app from its own origin.
+	header Access-Control-Allow-Origin *
+	file_server
 }
 
 import routes.d/*.caddy
@@ -34,6 +50,7 @@ handle_errors 502 503 504 {
 header {
 	X-Content-Type-Options nosniff
 	X-Frame-Options DENY
-	Referrer-Policy no-referrer
+	# No referrer leaves the site, and its own forms keep their Origin: no-referrer sends "null".
+	Referrer-Policy same-origin
 	Strict-Transport-Security "max-age=31536000; includeSubDomains"
 }

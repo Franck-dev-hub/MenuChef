@@ -1,0 +1,44 @@
+<header class="site-header__bar">
+  <a class="site-header__brand" [routerLink]="root()"
+    ><app-logo /><span class="site-header__name">{{ 'app.name' | transloco }}</span></a
+  >
+  <app-language-menu
+    class="site-header__tools"
+    [languages]="languages"
+    [value]="language.language()"
+    [label]="'ui.settings.language' | transloco"
+    (valueChange)="switchLanguage($event)"
+  />
+  <app-theme-toggle
+    [dark]="theme.dark()"
+    [label]="(theme.dark() ? 'ui.header.light' : 'ui.header.dark') | transloco"
+    (flip)="toggleTheme()"
+  />
+  <span class="site-header__divider" aria-hidden="true"></span>
+  @if (signUp(); as signUp) {
+    @if (current() !== 'sign-in') {
+      <a
+        class="site-header__action site-header__action--ghost"
+        [class.site-header__action--spare]="!!current()"
+        [routerLink]="signIn()"
+        >{{ 'ui.header.signIn' | transloco }}</a
+      >
+    }
+    @if (current() !== 'sign-up') {
+      <!-- On the way in, the card holds the main button and the same link: this one stays a plain one. -->
+      <a
+        class="site-header__action"
+        [class.site-header__action--primary]="!current()"
+        [class.site-header__action--wide]="!current()"
+        [class.site-header__action--ghost]="!!current()"
+        [class.site-header__action--spare]="!!current()"
+        [routerLink]="signUp"
+        >{{ 'ui.header.signUp' | transloco }}</a
+      >
+    }
+  } @else {
+    <a class="site-header__action site-header__action--primary" [routerLink]="app()">{{
+      'ui.header.open' | transloco
+    }}</a>
+  }
+</header>

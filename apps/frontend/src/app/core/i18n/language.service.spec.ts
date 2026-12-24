@@ -35,9 +35,9 @@ describe('LanguageService', () => {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, other);
     const router = TestBed.inject(Router);
 
-    await router.navigateByUrl('/recipes/12?tab=steps');
+    await router.navigateByUrl('/items/12?tab=steps');
 
-    expect(router.url).toBe(`/${other}/recipes/12?tab=steps`);
+    expect(router.url).toBe(`/${other}/items/12?tab=steps`);
   });
 
   it('activates the language of the URL and remembers it', async () => {
@@ -50,11 +50,11 @@ describe('LanguageService', () => {
 
   it('switches language on the same page, keeping the query', async () => {
     const router = TestBed.inject(Router);
-    await router.navigateByUrl(`/${first}/recipes/12?tab=steps`);
+    await router.navigateByUrl(`/${first}/items/12?tab=steps`);
 
     await TestBed.inject(LanguageService).switchTo(other);
 
-    expect(router.url).toBe(`/${other}/recipes/12?tab=steps`);
+    expect(router.url).toBe(`/${other}/items/12?tab=steps`);
     expect(TestBed.inject(LanguageService).language()).toBe(other);
   });
 });

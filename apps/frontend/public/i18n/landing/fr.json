@@ -1,11 +1,6 @@
 {
-  "signIn": "Se connecter",
   "signUp": "Créer un compte",
   "open": "Ouvrir l'app",
-  "theme": {
-    "dark": "Passer au thème sombre",
-    "light": "Passer au thème clair"
-  },
   "hero": {
     "title": "Cuisinez avec ce que vous avez,",
     "accent": "sans rien gaspiller.",
@@ -48,19 +43,43 @@
   "platforms": {
     "title": "Pour commencer",
     "soon": "Bientôt disponible",
+    "download": "Télécharger pour {system}",
+    "all": "Toutes les plateformes",
+    "get": "Télécharger",
     "web": {
       "title": "Web",
-      "text": "Dans le navigateur, sans rien installer.",
       "action": "Ouvrir"
     },
-    "desktop": {
-      "title": "Ordinateur",
-      "text": "Windows, macOS et Linux."
+    "linux": {
+      "title": "Linux"
+    },
+    "macos": {
+      "title": "macOS"
+    },
+    "windows": {
+      "title": "Windows"
     },
     "android": {
       "title": "Android",
-      "text": "Sur Google Play.",
       "action": "Google Play"
+    },
+    "formats": {
+      "exe": "Windows",
+      "appimage": "Linux (AppImage)",
+      "deb": "Debian (.deb)",
+      "rpm": "Fedora (.rpm)",
+      "pacman": "Arch (.pacman)",
+      "apk": "Android (APK)",
+      "dmg": "macOS"
+    },
+    "files": {
+      "appimage": "AppImage",
+      "deb": "Debian (.deb)",
+      "rpm": "Fedora (.rpm)",
+      "pacman": "Arch (.pacman)",
+      "dmg": "Image disque (.dmg)",
+      "exe": "Installateur (.exe)",
+      "apk": "APK"
     }
   },
   "footer": "Informations"

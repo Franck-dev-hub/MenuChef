@@ -36,7 +36,8 @@
 }
 
 @media (hover: hover) {
+  /* A fill, not an edge: the round avatar inside already draws a ring. */
   .account-button:hover {
-    background-image: linear-gradient(var(--hover), var(--hover));
+    background-color: var(--hover);
   }
 }

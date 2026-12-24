@@ -5,7 +5,8 @@ description: "Which files the base owns, which belong to the project, and how up
 
 # Base updates
 
-`.base.lock` holds the base version, the launch answers, the owned files and the seeds written.
+`.base.lock` holds the base version, the launch answers, the owned files and the seeds written.\
+`castor lint:owned` fails on an owned file edited or deleted by hand, in the CI too.
 
 | Kind | Written | Edit it? |
 |---|---|---|

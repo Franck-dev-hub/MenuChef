@@ -42,7 +42,7 @@ final class PasswordResetTest extends WebTestCase
 
         $this->post('/api/auth/password/reset', $link['query'] + ['password' => self::NEW_PASSWORD]);
         self::assertResponseStatusCodeSame(204);
-        $this->post('/api/auth/login', ['email' => self::EMAIL, 'password' => self::NEW_PASSWORD]);
+        $this->post('/api/auth/login', ['login' => self::EMAIL, 'password' => self::NEW_PASSWORD]);
         self::assertResponseIsSuccessful();
 
         $this->post('/api/auth/password/reset', $link['query'] + ['password' => 'yet another long passphrase']);

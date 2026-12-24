@@ -1,7 +1,7 @@
 {
   "title": "Connexion",
   "email": "E-mail",
-  "emailExample": "Saisissez votre e-mail",
+  "login": "E-mail ou pseudo",
   "submit": "Se connecter",
   "remember": "Rester connecté",
   "noAccount": "Pas encore de compte ?",
@@ -10,35 +10,47 @@
     "example": "••••••••••••••••",
     "confirmation": "Confirmation du mot de passe"
   },
+  "code": {
+    "label": "Code de vérification",
+    "hint": "Code à 6 chiffres ou code de secours"
+  },
   "failure": {
-    "invalid_credentials": "E-mail ou mot de passe incorrect.",
-    "too_many_attempts": "Trop de tentatives. Réessayez dans 15 minutes.",
-    "unknown": "La demande a échoué. Réessayez."
+    "invalid_credentials": "Identifiant ou mot de passe incorrect",
+    "too_many_attempts": "Trop de tentatives, réessayez dans 15 minutes",
+    "account_suspended": "Compte suspendu, contactez-nous",
+    "invalid_code": "Code incorrect, attendez le suivant ou utilisez un code de secours",
+    "unknown": "Échec, réessayez",
+    "account_paused": "Compte en pause",
+    "account_deleting": "Suppression prévue"
   },
   "register": {
     "title": "Créer un compte",
     "username": "Pseudo",
-    "usernameExample": "Saisissez votre pseudo",
     "submit": "Créer mon compte",
-    "hasAccount": "Déjà un compte ?"
+    "hasAccount": "Déjà un compte ?",
+    "usernameExample": "Ado"
   },
   "errors": {
     "username": {
-      "invalid": "De 3 à 30 caractères : lettres sans accent, chiffres, point, tiret ou tiret bas.",
-      "taken": "Ce pseudo est déjà pris."
+      "invalid": "3 à 30 caractères : A-Z a-z 0-9 . - _",
+      "taken": "Pseudo déjà pris",
+      "same": "Pseudo inchangé"
     },
     "email": {
-      "invalid": "Cette adresse n'est pas complète, par exemple nom@exemple.fr.",
-      "taken": "Cette adresse a déjà un compte."
+      "invalid": "Adresse incomplète",
+      "taken": "Adresse déjà utilisée",
+      "same": "Adresse inchangée",
+      "required": "E-mail requis"
     },
     "password": {
       "too_short": "Il manque {missing, plural, one {# caractère} other {# caractères}}.",
-      "too_long": "100 caractères au plus. Il y en a {extra} de trop.",
-      "contains_identity": "Le mot de passe ne doit contenir ni votre pseudo ni votre e-mail.",
-      "compromised": "Ce mot de passe figure dans des fuites connues. Choisissez-en un autre."
+      "too_long": "{extra} caractères de trop",
+      "contains_identity": "Sans votre pseudo ni votre e-mail",
+      "compromised": "Mot de passe divulgué, changez-le",
+      "unsupported_character": "Non pris en charge : {characters}"
     },
     "confirmation": {
-      "mismatch": "Les deux mots de passe diffèrent."
+      "mismatch": "Mots de passe différents"
     }
   },
   "forgot": {
@@ -47,7 +59,8 @@
     "lead": "Saisissez votre e-mail pour réinitialiser votre mot de passe.",
     "submit": "Envoyer le lien",
     "sent": "Si un compte existe pour {email}, un e-mail vient de partir. Le lien vaut une heure.",
-    "back": "Retour à la connexion"
+    "back": "Retour à la connexion",
+    "backToSettings": "Retour aux réglages"
   },
   "reset": {
     "title": "Nouveau mot de passe",
@@ -59,9 +72,153 @@
   },
   "checklist": {
     "length": "De 16 à 100 caractères",
+    "characters": "Caractères courants",
     "identity": "Sans votre pseudo ni votre e-mail",
     "match": "Identique dans les deux champs",
     "met": "(fait)",
-    "todo": "(à faire)"
-  }
+    "todo": "(à faire)",
+    "refused": "Non pris en charge : {characters}"
+  },
+  "twoFactor": {
+    "section": "Sécurité",
+    "title": "Double authentification",
+    "on": "activée",
+    "off": "désactivée",
+    "left": "{count, plural, =0 {Plus aucun code de secours} one {# code de secours restant} other {# codes de secours restants}}",
+    "start": "Activer",
+    "cancel": "Annuler",
+    "setup": {
+      "scan": "Scannez ce QR code avec votre application d'authentification",
+      "qr": "QR code",
+      "manual": "Saisir à la main",
+      "byHand": "Saisissez cette clé dans l'application",
+      "code": "Code 2FA",
+      "submit": "Valider"
+    },
+    "backup": {
+      "label": "Codes de secours",
+      "lead": "Gardez ces codes de secours. Chacun sert une fois.",
+      "saved": "Terminé"
+    },
+    "renew": {
+      "lead": "Vos codes actuels seront supprimés",
+      "submit": "Générer"
+    },
+    "disable": {
+      "title": "Désactiver la double authentification",
+      "lead": "Votre compte ne sera protégé que par votre mot de passe",
+      "submit": "Désactiver"
+    },
+    "failure": {
+      "invalid_code": "Code incorrect",
+      "invalid_password": "Mot de passe incorrect",
+      "too_many_attempts": "Trop de tentatives, réessayez dans 15 minutes",
+      "already_on": "Déjà activée",
+      "unknown": "Échec, réessayez"
+    }
+  },
+  "account": {
+    "profile": "Profil",
+    "change": "Modifier"
+  },
+  "changePassword": {
+    "title": "Changer le mot de passe",
+    "current": "Mot de passe actuel",
+    "submit": "Changer le mot de passe",
+    "done": "Mot de passe changé"
+  },
+  "changeEmail": {
+    "title": "Changer d'adresse e-mail",
+    "label": "Nouvelle adresse",
+    "submit": "Envoyer le lien",
+    "sent": "Un lien part vers {email}"
+  },
+  "confirmEmail": {
+    "title": "Nouvelle adresse",
+    "pending": "Vérification du lien…",
+    "done": "Votre adresse a changé. Connectez-vous avec la nouvelle.",
+    "invalid_link": "Ce lien ne marche plus : il a expiré ou a déjà servi.",
+    "taken": "Cette adresse a déjà un compte.",
+    "unknown": "Échec, réessayez"
+  },
+  "strength": {
+    "label": "Robustesse :",
+    "weak": "faible",
+    "fair": "moyenne",
+    "good": "bonne",
+    "strong": "forte"
+  },
+  "changeUsername": {
+    "title": "Changer de pseudo",
+    "label": "Nouveau pseudo",
+    "hint": "3 à 30 caractères : A-Z a-z 0-9 . - _",
+    "free": "Ce pseudo est libre",
+    "lead": "Vous pouvez vous connecter avec votre pseudo ou votre e-mail",
+    "submit": "Enregistrer",
+    "done": "Pseudo changé"
+  },
+  "avatar": {
+    "edit": "Changer la couleur de l'avatar",
+    "title": "Couleur de l'avatar",
+    "submit": "Enregistrer",
+    "done": "Avatar changé",
+    "hues": {
+      "accent": "Accent",
+      "red": "Rouge",
+      "orange": "Orange",
+      "amber": "Ambre",
+      "green": "Vert",
+      "teal": "Turquoise",
+      "blue": "Bleu",
+      "violet": "Violet",
+      "pink": "Rose",
+      "custom": "Votre couleur"
+    }
+  },
+  "deleteAccount": {
+    "zone": "Zone de danger",
+    "title": "Supprimer le compte",
+    "open": "Supprimer",
+    "warning": "Se reconnecter avant annule.",
+    "confirm": "Tapez {username} pour confirmer",
+    "submit": "Supprimer",
+    "done": "Suppression prévue",
+    "failure": {
+      "confirmation": "Le pseudo ne correspond pas.",
+      "last_admin": "Le dernier admin ne peut pas partir.\nPassez d'abord le rôle."
+    },
+    "warningTitle": "Supprimé dans 30 jours",
+    "label": "Suppression du compte"
+  },
+  "pauseAccount": {
+    "title": "Mettre le compte en pause",
+    "open": "Mettre en pause",
+    "text": "Chaque appareil est déconnecté.\nReconnectez-vous pour reprendre.",
+    "submit": "Mettre en pause",
+    "done": "Compte en pause",
+    "label": "Mise en pause du compte"
+  },
+  "resume": {
+    "account_paused": "Reprendre",
+    "account_deleting": "Garder le compte"
+  },
+  "devices": {
+    "section": "Appareils",
+    "web": "Navigateur",
+    "app": "Appli",
+    "on": "sur {system}",
+    "current": "Cet appareil",
+    "seen": "Vu le {date}",
+    "signOut": "Déconnecter",
+    "signOutDevice": "Déconnecter {device}"
+  },
+  "exportData": {
+    "section": "Vos données",
+    "title": "Exporter vos données",
+    "label": "Fichier JSON",
+    "open": "Exporter",
+    "submit": "Télécharger"
+  },
+  "loginLabel": "Identifiant",
+  "emailExample": "nom@exemple.fr"
 }

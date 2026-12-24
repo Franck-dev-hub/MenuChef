@@ -1,0 +1,26 @@
+# One JSON line per request, in the caddy_data volume: it outlives a restart and a deploy.
+log {
+	output file /data/logs/access.log {
+		# Daily even on a quiet site: files are deleted by age, so one must not span months.
+		roll_at 00:00
+		roll_size 50MiB
+		roll_keep_for 4392h
+		# The default of 10 would drop the 6 months: a file a day, and room for an attack.
+		roll_keep 400
+	}
+	format filter {
+		# Cookies, Authorization and the referrer, whose URL may carry a mailed link.
+		request>headers delete
+		resp_headers delete
+		# The signature and email of mailed links, also encoded inside the page URL sent to Matomo.
+		# And what an admin searches in the back office: often a name or an email.
+		request>uri multi_regexp {
+			regexp "(?i)([?&]q=)[^&]*" "${1}REDACTED"
+			regexp "(?i)([?&][^=&]*(?:hash|token|passw|secret|code|sign|email|current)[^=&]*=)[^&]*" "${1}REDACTED"
+			regexp "(?i)((?:%3F|%26)[^=&%]*(?:hash|token|passw|secret|code|sign|email|current)[^=&%]*%3D)(?:[^&%]|%[013-9a-f][0-9a-f]|%2[0-57-9a-f])*" "${1}REDACTED"
+		}
+		wrap json {
+			time_format rfc3339
+		}
+	}
+}

@@ -1,0 +1,37 @@
+{% macro badge(label, tone) %}<span class="badge badge--{{ tone }}">{{ label }}</span>{% endmacro %}
+
+{% macro fact(label, value) %}
+    <div class="facts__row"><dt class="facts__label">{{ label }}</dt><dd class="facts__value">{{ value }}</dd></div>
+{% endmacro %}
+
+{# ids: from admin_account_ids(). A name with no account stays plain text. #}
+{% macro account(name, id) %}
+    {%- if id %}<a class="link" href="{{ path('admin_user_show', {id: id}) }}">{{ name }}</a>{% else %}{{ name }}{% endif -%}
+{% endmacro %}
+
+{# A sortable column head: a click sorts, a second one reverses. #}
+{% macro sort(list, key, label) %}
+    {% set on = list.request.sort == key %}
+    {% set down = on and list.request.descending %}
+    <th class="table__head" scope="col"{% if on %} aria-sort="{{ down ? 'descending' : 'ascending' }}"{% endif %}>
+        <a class="table__sort" href="?{{ list.request.query|merge({sort: (on and not down ? '-' : '') ~ key})|url_encode }}">{{ label }}<span aria-hidden="true">{{ on ? (down ? '↓' : '↑') }}</span></a>
+    </th>
+{% endmacro %}
+
+{% macro date(at, format = 'd/m/Y H:i') %}
+    {%- if at %}<time datetime="{{ at|date('c') }}" title="{{ at|date('d/m/Y H:i') }}">{{ at|date(format) }}</time>{% else %}<span class="layout__muted">Never</span>{% endif -%}
+{% endmacro %}
+
+{# A confirmed action: its dialog posts to the URL. #}
+{% macro confirm(id, title, text, button, url, tone = 'accent') %}
+    <dialog class="dialog" id="{{ id }}" aria-labelledby="{{ id }}-title">
+        <form class="dialog__form" method="post" action="{{ url }}">
+            <h2 class="dialog__title" id="{{ id }}-title">{{ title }}</h2>
+            <p class="dialog__text">{{ text }}</p>
+            <div class="dialog__actions">
+                <button class="button" type="button" data-dialog-close>Cancel</button>
+                <button class="button button--{{ tone }}" type="submit">{{ button }}</button>
+            </div>
+        </form>
+    </dialog>
+{% endmacro %}

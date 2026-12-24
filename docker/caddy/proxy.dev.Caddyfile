@@ -1,6 +1,8 @@
 # Dev entry point: the same routes, the Angular dev server for the rest, and the dev tools.
 {
 	admin off
+	# The isolation of proxy.routes.caddy goes before every route and the basic auth.
+	order error before redir
 }
 
 :80 {

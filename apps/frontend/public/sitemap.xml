@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The public pages, in each language: add a page the project opens to visitors. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://menuchef.home.tabularium.fr:8443/fr</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/fr/about</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/fr/legal/legal-notice</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/fr/legal/terms</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/fr/legal/privacy</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/fr/legal/cookies</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/fr/legal/faq</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/fr/legal/contact</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/fr/legal/accessibility</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/en-GB</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/en-GB/about</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/en-GB/legal/legal-notice</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/en-GB/legal/terms</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/en-GB/legal/privacy</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/en-GB/legal/cookies</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/en-GB/legal/faq</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/en-GB/legal/contact</loc></url>
+  <url><loc>https://menuchef.home.tabularium.fr:8443/en-GB/legal/accessibility</loc></url>
+</urlset>
