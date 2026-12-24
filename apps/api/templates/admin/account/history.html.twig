@@ -1,0 +1,26 @@
+{% import 'admin/macros.html.twig' as ui %}
+<section class="card">
+    <div class="card__head">
+        <h2 class="card__title">Changes by admins</h2>
+        <a class="button" href="{{ path('admin_log', {q: user.email}) }}">See all<span class="layout__hidden"> the changes</span></a>
+    </div>
+    {% if history %}
+        {% set ids = admin_account_ids(history|map(line => line.log.admin)) %}
+        <table class="table table--cards table--titled">
+            <thead class="table__heads">
+                <tr>{% for head in ['At', 'Change', 'Admin'] %}<th class="table__head" scope="col">{{ head }}</th>{% endfor %}</tr>
+            </thead>
+            <tbody class="table__body">
+                {% for line in history %}
+                    <tr class="table__row">
+                        <td class="table__cell" data-label="At">{{ ui.date(line.log.at) }}</td>
+                        <td class="table__cell" data-label="Change"><a class="link" href="{{ path('admin_log_show', {id: line.log.id}) }}">{{ line.change }}</a></td>
+                        <td class="table__cell" data-label="Admin">{{ ui.account(line.log.admin, ids[line.log.admin|lower] ?? null) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="card__text">None in the last year.</p>
+    {% endif %}
+</section>

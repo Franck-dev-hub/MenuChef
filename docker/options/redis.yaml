@@ -1,4 +1,11 @@
 # Two instances: the cache may lose keys under memory pressure, the sessions never may.
+# Their output rotates as the base's containers do: 3 files of 50 MB.
+x-redis-logging: &redis-logging
+  driver: json-file
+  options:
+    max-size: 50m
+    max-file: "3"
+
 services:
   api:
     environment:
@@ -12,6 +19,7 @@ services:
 
   redis-cache:
     image: redis:${REDIS_VERSION:?error}-alpine
+    logging: *redis-logging
     restart: unless-stopped
     command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "${REDIS_CACHE_MAXMEMORY:?error}", "--maxmemory-policy", "allkeys-lru"]
     healthcheck:
@@ -22,6 +30,7 @@ services:
 
   redis-session:
     image: redis:${REDIS_VERSION:?error}-alpine
+    logging: *redis-logging
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes", "--maxmemory", "${REDIS_SESSION_MAXMEMORY:?error}", "--maxmemory-policy", "noeviction"]
     volumes:

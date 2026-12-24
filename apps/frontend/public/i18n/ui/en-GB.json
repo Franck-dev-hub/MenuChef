@@ -7,6 +7,7 @@
   },
   "settings": {
     "title": "Settings",
+    "appearance": "Appearance",
     "language": "Language",
     "theme": {
       "label": "Theme",
@@ -27,13 +28,20 @@
     "version": "Version {version}"
   },
   "soon": {
-    "text": "Coming soon."
+    "text": "Coming soon.",
+    "interested": "I'm interested",
+    "notInterested": "I'm not interested",
+    "saidInterested": "You said \"{feature}\" interests you.",
+    "saidNotInterested": "You said \"{feature}\" does not interest you.",
+    "undo": "Undo",
+    "failed": "Sending failed. Try again."
   },
   "error": {
     "home": "Back to home",
     "retry": "Try again",
     "report": "Report the error",
     "reported": "Thank you, the error is reported.",
+    "backAt": "Expected back: {at}.",
     "reportFailed": "Sending failed. Try again.",
     "400": "Invalid request",
     "403": "Access denied",
@@ -46,6 +54,46 @@
   },
   "about": {
     "title": "About",
-    "home": "Home"
+    "home": "Home",
+    "groups": {
+      "help": "Help",
+      "legal": "Legal"
+    },
+    "pages": {
+      "faq": "Answers to common questions",
+      "contact": "How to reach us",
+      "legal-notice": "Who publishes and hosts the app",
+      "terms": "The rules for using the app",
+      "privacy": "What data is kept, and why",
+      "cookies": "What your browser stores",
+      "accessibility": "How the app can be used by all"
+    }
+  },
+  "native": {
+    "update": {
+      "ready": "Version {version} is ready.",
+      "available": "Version {version} is available.",
+      "later": "Later",
+      "desktop": "Restart",
+      "android": "Install",
+      "download": "Download"
+    },
+    "changelog": {
+      "title": "What's new",
+      "version": "Version {version}"
+    }
+  },
+  "placeholders": {
+    "lead": "Texts to complete before going live:",
+    "fold": "Fold the banner",
+    "unfold": "Unfold the banner"
+  },
+  "skip": "Skip to content",
+  "header": {
+    "signIn": "Sign in",
+    "signUp": "Create an account",
+    "open": "Open the app",
+    "light": "Switch to the light theme",
+    "dark": "Switch to the dark theme"
   }
 }

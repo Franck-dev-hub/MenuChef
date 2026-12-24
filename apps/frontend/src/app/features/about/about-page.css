@@ -1,0 +1,122 @@
+.about-page {
+  display: flex;
+  flex-direction: column;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-top: var(--space-6);
+}
+
+.about-page__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-8) var(--space-4);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  text-align: center;
+}
+
+.about-page__logo {
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-4);
+}
+
+.about-page__eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-page__name {
+  margin: var(--space-1) 0 0;
+  font-family: var(--display-family);
+  font-stretch: var(--display-stretch);
+  font-size: var(--text-display);
+  line-height: 2.25rem;
+  font-weight: 720;
+}
+
+.about-page__version {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--on-accent-soft);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.about-page__group {
+  margin: var(--space-8) 0 var(--space-3);
+  color: var(--ink-soft);
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.about-page__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+  box-sizing: border-box;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .about-card:hover {
+    box-shadow: inset 0 0 0 1px var(--hover-edge);
+  }
+}
+
+.about-card__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.about-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.about-card__title {
+  font-weight: 600;
+}
+
+.about-card__text {
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+.about-card__end {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--muted);
+}

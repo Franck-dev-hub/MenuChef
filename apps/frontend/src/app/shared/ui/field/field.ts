@@ -42,6 +42,8 @@ export class Field implements ControlValueAccessor {
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly autocomplete = input<string>();
   readonly placeholder = input<string>();
+  /** Keeps the error's line while there is none: an error shown on leaving the field moves nothing below it. */
+  readonly reserveError = input(false, { transform: booleanAttribute });
   /** Errors show when the field is left, never while typing. */
   readonly blurred = output<void>();
 

@@ -1,0 +1,35 @@
+@if (pages().length > 0) {
+  <aside
+    #banner
+    class="placeholder-banner"
+    [class.placeholder-banner--folded]="folded()"
+    [class.placeholder-banner--moving]="moving()"
+    [attr.aria-label]="'ui.placeholders.lead' | transloco"
+  >
+    <app-icon class="placeholder-banner__icon" [icon]="icons.warning" />
+    @if (!folded()) {
+      <p class="placeholder-banner__text">
+        {{ 'ui.placeholders.lead' | transloco }}
+        @for (item of pages(); track item.page) {
+          <a
+            class="placeholder-banner__link"
+            [routerLink]="['/', language(), 'legal', item.page]"
+            >{{ item.title }}</a
+          >
+        }
+      </p>
+    }
+    <button
+      class="placeholder-banner__toggle"
+      type="button"
+      [attr.aria-label]="(folded() ? 'ui.placeholders.unfold' : 'ui.placeholders.fold') | transloco"
+      [attr.aria-expanded]="!folded()"
+      (click)="toggle()"
+    >
+      <svg class="placeholder-banner__sign" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12h14" />
+        <path class="placeholder-banner__upright" d="M12 5v14" />
+      </svg>
+    </button>
+  </aside>
+}

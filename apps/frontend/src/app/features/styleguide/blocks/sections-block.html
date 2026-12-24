@@ -1,0 +1,23 @@
+<app-styleguide-section [heading]="'styleguide.sections.title' | transloco">
+  <app-settings-section [heading]="'styleguide.sections.heading' | transloco">
+    <div class="settings-section__row">
+      <span class="settings-section__label">{{ 'styleguide.sections.density' | transloco }}</span>
+      <app-segments
+        class="settings-section__control"
+        [label]="'styleguide.sections.density' | transloco"
+        [options]="[
+          { value: 'comfortable', label: 'styleguide.sections.comfortable' | transloco },
+          { value: 'compact', label: 'styleguide.sections.compact' | transloco },
+        ]"
+        [(value)]="density"
+      />
+    </div>
+    <div class="settings-section__row">
+      <span class="settings-section__label">{{ 'styleguide.sections.export' | transloco }}</span>
+      <app-button variant="secondary">{{ 'styleguide.sections.action' | transloco }}</app-button>
+    </div>
+    <p class="settings-section__row settings-section__row--stack">
+      {{ 'styleguide.sections.note' | transloco }}
+    </p>
+  </app-settings-section>
+</app-styleguide-section>

@@ -1,0 +1,43 @@
+{% extends 'admin/layout.html.twig' %}
+{% import 'admin/macros.html.twig' as ui %}
+
+{% block title 'Security log' %}
+
+{% block body %}
+    {{ include('admin/list/filters.html.twig', {
+        search: {label: 'Search an email or an IP', placeholder: '203.0.113.8'},
+        selects: {type: {label: 'Event', options: types}},
+        sorts: {at: 'Date', email: 'Email'},
+    }) }}
+    <div class="layout__stack" data-live-region>
+        {% if list.items %}
+            {% set ids = admin_account_ids(list.items|map(event => event.email)) %}
+            <div class="card card--scroll">
+                <table class="table table--cards">
+                    <thead class="table__heads">
+                        <tr>
+                            {{ ui.sort(list, 'at', 'At') }}
+                            <th class="table__head" scope="col">Event</th>
+                            {{ ui.sort(list, 'email', 'Email') }}
+                            <th class="table__head" scope="col">IP</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table__body">
+                        {% for event in list.items %}
+                            {% set label = admin_event(event.type) %}
+                            <tr class="table__row">
+                                <td class="table__cell table__cell--line" data-label="At">{{ ui.date(event.at) }}</td>
+                                <td class="table__cell" data-label="Event">{{ ui.badge(label.label, label.tone) }}</td>
+                                <td class="table__cell" data-label="Email">{{ ui.account(event.email, ids[event.email|lower] ?? null) }}</td>
+                                <td class="table__cell" data-label="IP">{{ event.ip ?: '-' }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            {{ include('admin/list/empty.html.twig', {nothing: 'No event yet', noMatch: 'No event matches'}) }}
+        {% endif %}
+        {{ include('admin/list/pages.html.twig') }}
+    </div>
+{% endblock %}

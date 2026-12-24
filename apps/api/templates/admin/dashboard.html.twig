@@ -1,0 +1,88 @@
+{% extends 'admin/layout.html.twig' %}
+{% import 'admin/macros.html.twig' as ui %}
+
+{% block title 'Dashboard' %}
+
+{% block body %}
+    {% if alerts %}
+        <section class="card card--danger">
+            <div class="card__head"><h2 class="card__title">To check</h2></div>
+            {% for alert in alerts %}
+                <div class="zone">
+                    <div><strong class="zone__title">{{ alert.label }}</strong><span class="layout__muted">{{ alert.value }}</span></div>
+                    <a class="button" href="{{ path(alert.route) }}">Open<span class="layout__hidden"> {{ alert.label|lower }}</span></a>
+                </div>
+            {% endfor %}
+        </section>
+    {% endif %}
+
+    <div class="stats">
+        {% for stat in [
+            {label: 'Accounts', value: accounts, icon: 'users', url: path('admin_user')},
+            {label: 'Sign-ups, 7 days', value: signUps, icon: 'user-plus', url: path('admin_user', {sort: '-created'})},
+            {label: 'Suspended', value: suspended, icon: 'ban', url: path('admin_user', {status: 'suspended'})},
+            {label: 'Security events, 7 days', value: events, icon: 'shield', url: path('admin_security')},
+        ] %}
+            {{ include('admin/stat.html.twig', stat, with_context: false) }}
+        {% endfor %}
+    </div>
+
+    {# One chart per metric, each its own scale and span: a busy one never flattens the others. #}
+    {% set formats = {hour: 'd/m H:00', day: 'd/m', month: 'm/Y'} %}
+    <form class="charts" method="get" data-submit-on-change>
+        {% for metric in series %}
+            {% set format = formats[metric.period.unit] %}
+            <section class="card chart{{ metric.key == 'failed_logins' ? ' chart--danger' }}">
+                <div class="chart__head">
+                    <h2 class="card__title">{{ metric.label }}</h2>
+                    <select class="field__control field__control--small" name="period[{{ metric.key }}]" aria-label="Period of {{ metric.label }}">
+                        {% for period in periods %}
+                            <option value="{{ period.value }}"{% if period == metric.period %} selected{% endif %}>{{ period.label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <strong class="chart__total">{{ metric.total|number_format }}</strong>
+                <div class="chart__plot" role="group" aria-label="{{ metric.label }}, {{ metric.period.label|lower }}">
+                    {% for bar in metric.bars %}
+                        {% set tip = bar.at|date(format) ~ ': ' ~ bar.value %}
+                        {% set side = loop.index0 < loop.length / 3 ? ' chart__bar--start' : (loop.revindex0 < loop.length / 3 ? ' chart__bar--end') %}
+                        <span class="chart__bar{{ side }}" tabindex="0" role="img" data-tip="{{ tip }}" aria-label="{{ tip }}" style="--value: {{ metric.max > 0 ? bar.value / metric.max : 0 }}"></span>
+                    {% endfor %}
+                </div>
+                <div class="chart__axis">
+                    <span>{{ (metric.bars|first).at|date(format) }}</span>
+                    <span>{{ (metric.bars|last).at|date(format) }}</span>
+                </div>
+            </section>
+        {% endfor %}
+        <noscript><button class="button" type="submit">Show</button></noscript>
+    </form>
+
+    <section class="card">
+        <div class="card__head">
+            <h2 class="card__title">Last changes</h2>
+            <a class="button" href="{{ path('admin_log') }}">Open the admin log</a>
+        </div>
+        {% if lines %}
+            {% set ids = admin_account_ids(lines|map(line => line.log.admin)) %}
+            <table class="table table--cards table--titled">
+                <thead class="table__heads">
+                    <tr>{% for head in ['At', 'Admin', 'Action', 'On', 'Change'] %}<th class="table__head" scope="col">{{ head }}</th>{% endfor %}</tr>
+                </thead>
+                <tbody class="table__body">
+                    {% for line in lines %}
+                        <tr class="table__row">
+                            <td class="table__cell" data-label="At">{{ ui.date(line.log.at) }}</td>
+                            <td class="table__cell" data-label="Admin">{{ ui.account(line.log.admin, ids[line.log.admin|lower] ?? null) }}</td>
+                            <td class="table__cell" data-label="Action">{{ ui.badge(line.log.action, line.tone) }}</td>
+                            <td class="table__cell" data-label="On">{{ ui.account(line.on, line.accountId) }}</td>
+                            <td class="table__cell" data-label="Change">{{ line.change }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="card__text">No change yet.</p>
+        {% endif %}
+    </section>
+{% endblock %}

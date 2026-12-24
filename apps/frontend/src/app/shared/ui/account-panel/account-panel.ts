@@ -21,7 +21,6 @@ import {
 } from '@lucide/angular';
 import { AccountService } from '../../../core/account/account.service';
 import { LanguageService } from '../../../core/i18n/language.service';
-import { AppVersionService } from '../../../core/version/app-version.service';
 import { Avatar } from '../avatar/avatar';
 import { Icon } from '../icon/icon';
 import { Logo } from '../logo/logo';
@@ -32,7 +31,7 @@ export const PULL_TO_CLOSE = 100;
 const TAP = 8;
 const SLIDE_MS = 240;
 
-// The account, the settings and the version: a sheet from the bottom on phones, a panel on the right
+// The account and the settings: a sheet from the bottom on phones, a panel on the right
 // from 56rem. A native modal dialog, so focus stays in it and the page behind is inert.
 @Component({
   selector: 'app-account-panel',
@@ -48,7 +47,6 @@ export class AccountPanel {
   readonly name = input.required<string>();
 
   protected readonly service = inject(AccountService);
-  protected readonly version = inject(AppVersionService);
   private readonly language = inject(LanguageService);
   private readonly router = inject(Router);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
@@ -63,6 +61,11 @@ export class AccountPanel {
   };
   protected readonly dev = isDevMode();
   protected readonly root = computed(() => ['/', this.language.language()]);
+  // The auth option's settings open their Profile section on this fragment.
+  private readonly profile = computed(() =>
+    this.router.createUrlTree([...this.root(), 'settings'], { fragment: 'profile' }),
+  );
+  protected readonly profileHref = computed(() => this.router.serializeUrl(this.profile()));
 
   private pull: { from: number; moved: number } | null = null;
   private closing = false;
@@ -107,6 +110,16 @@ export class AccountPanel {
     await this.service.signOut();
     this.close();
     await this.router.navigate(this.root());
+  }
+
+  protected openProfile(event: MouseEvent): void {
+    // A middle click or a modifier opens a new tab: the browser does that on its own.
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    this.close();
+    void this.router.navigateByUrl(this.profile(), { onSameUrlNavigation: 'reload' });
   }
 
   protected onCancel(event: Event): void {

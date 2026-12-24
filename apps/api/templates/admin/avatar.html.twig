@@ -1,0 +1,6 @@
+{# The app's avatar: the first letter on the account's hue, the accent when it chose none. #}
+{% set angles = {red: 25, orange: 55, amber: 85, green: 145, teal: 190, blue: 250, violet: 295, pink: 345} %}
+{% set hue = user.avatarHue %}
+{% set colour = hue is null ? 'var(--accent)'
+    : (hue starts with '#' ? 'oklch(from ' ~ hue ~ ' 68% min(c, 0.2) h)' : 'oklch(68% 0.15 ' ~ (angles[hue] ?? 250) ~ ')') %}
+<span class="avatar{{ large|default(false) ? ' avatar--large' }}" style="--avatar: {{ colour }}" aria-hidden="true">{{ user.username|first|upper }}</span>

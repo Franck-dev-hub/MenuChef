@@ -1,0 +1,62 @@
+{% extends 'admin/layout.html.twig' %}
+{% import 'admin/macros.html.twig' as ui %}
+
+{% set log = line.log %}
+
+{% block title line.change %}
+
+{% block head %}
+    <div>
+        <h1 class="page-head__title">{{ line.change }}</h1>
+        <span class="layout__muted">On {{ line.on }}, by {{ log.admin }}, {{ log.at|date('d/m/Y') }} at {{ log.at|date('H:i') }}</span>
+    </div>
+{% endblock %}
+
+{% block actions %}
+    {% if line.accountId %}<a class="button" href="{{ path('admin_user_show', {id: line.accountId}) }}">{{ admin_icon('users') }}Open the account</a>{% endif %}
+{% endblock %}
+
+{% block body %}
+    <div class="columns">
+        <section class="card">
+            <div class="card__head"><h2 class="card__title">Entry</h2></div>
+            <dl class="facts">
+                {{ ui.fact('At', ui.date(log.at)) }}
+                {{ ui.fact('Admin', log.admin) }}
+                {{ ui.fact('Action', ui.badge(log.action, line.tone)) }}
+                {{ ui.fact('Entity', line.entity) }}
+                {{ ui.fact('ID', log.entityId) }}
+            </dl>
+        </section>
+        <section class="card">
+            <div class="card__head"><h2 class="card__title">Changes</h2></div>
+            {% if log.changes %}
+                <table class="table table--cards table--titled">
+                    <thead class="table__heads">
+                        <tr>{% for head in ['Field', 'Before', 'After'] %}<th class="table__head" scope="col">{{ head }}</th>{% endfor %}</tr>
+                    </thead>
+                    <tbody class="table__body">
+                        {% for field, change in log.changes %}
+                            <tr class="table__row">
+                                <th class="table__cell table__cell--title" scope="row">{{ field }}</th>
+                                {% for index, label in ['Before', 'After'] %}
+                                    <td class="table__cell" data-label="{{ label }}">
+                                        {%- if change == 'hidden' %}{{ ui.badge('hidden', 'neutral') }}
+                                        {%- else %}{% set value = change[index] %}
+                                            {%- if value is null or value is same as([]) or value is same as('') %}<span class="layout__muted">none</span>
+                                            {%- elseif value is iterable %}{{ value|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES')) }}
+                                            {%- else %}{{ value is same as(true) ? 'yes' : (value is same as(false) ? 'no' : value) }}{% endif -%}
+                                        {% endif -%}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <p class="card__text">Passwords, codes and stamps are never kept.</p>
+            {% else %}
+                <p class="card__text">No field to show.</p>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

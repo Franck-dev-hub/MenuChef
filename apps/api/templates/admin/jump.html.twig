@@ -1,0 +1,5 @@
+<dialog class="dialog jump" aria-label="Go to a page or an account" data-jump="{{ path('admin_jump') }}">
+    <input class="field__control" type="text" role="combobox" aria-label="A page, a name or an email" aria-autocomplete="list" aria-expanded="true" aria-controls="jump-list" placeholder="A page, a name or an email" autocomplete="off" autocapitalize="off" spellcheck="false" data-jump-input>
+    <ul class="jump__list" id="jump-list" role="listbox" aria-label="Results" data-jump-list></ul>
+    <p class="jump__empty" role="status" data-jump-status></p>
+</dialog>

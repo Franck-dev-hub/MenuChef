@@ -6,8 +6,12 @@
   [code]="known() === '503' ? undefined : known()"
   [icon]="works"
   [heading]="'ui.error.' + known() | transloco"
+  [text]="known() === '503' ? notice().message : undefined"
 >
   @if (known() === '503') {
+    @if (backAt(); as at) {
+      <p class="error-page__notice">{{ 'ui.error.backAt' | transloco: { at } }}</p>
+    }
     <app-button (click)="reload()">{{ 'ui.error.retry' | transloco }}</app-button>
   } @else {
     <a class="error-page__home" [routerLink]="['/', language()]">

@@ -1,4 +1,9 @@
-<div class="field" [class.field--disabled]="isDisabled()" [class.field--invalid]="invalid()">
+<div
+  class="field"
+  [class.field--disabled]="isDisabled()"
+  [class.field--invalid]="invalid()"
+  [class.field--reserve]="reserveError()"
+>
   <label class="field__label" [for]="id">
     {{ label() }}
     @if (optional()) {

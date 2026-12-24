@@ -1,13 +1,19 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
+import '../platform/native-shell';
 
 // Read at start, not built in: prod reuses the rc's image, and nginx serves the deployed tag.
+// A native build knows its own version: it embeds the web build and has no /version.json.
 @Injectable({ providedIn: 'root' })
 export class AppVersionService {
-  readonly version = signal('dev');
+  private readonly shell = inject(DOCUMENT).defaultView?.nativeShell;
+
+  readonly version = signal(this.shell?.version ?? 'dev');
   readonly major = computed(() => this.version().split('.')[0]);
 
   constructor() {
-    void this.load();
+    if (!this.shell) {
+      void this.load();
+    }
   }
 
   // The dev server has no /version.json: any failure keeps `dev`.

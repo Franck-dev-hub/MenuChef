@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\User;
-use App\Repository\UserRepository;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -18,13 +17,12 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final readonly class RegisterController
 {
-    private const string USERNAME = '/^[a-z0-9._-]{3,30}$/';
-
     public function __construct(
-        private UserRepository $users,
         private EntityManagerInterface $entityManager,
         private UserPasswordHasherInterface $hasher,
         private PasswordRules $rules,
+        private EmailRules $emails,
+        private UsernameRules $usernames,
         private Security $security,
         private RateLimiterFactoryInterface $registrationLimiter,
     ) {
@@ -37,13 +35,13 @@ final readonly class RegisterController
             return new JsonResponse(['error' => 'too_many_attempts'], Response::HTTP_TOO_MANY_REQUESTS);
         }
         $body = $request->toArray();
-        $username = mb_strtolower(trim(\is_string($body['username'] ?? null) ? $body['username'] : ''));
+        $username = UsernameRules::normalise($body['username'] ?? null);
         $email = mb_strtolower(trim(\is_string($body['email'] ?? null) ? $body['email'] : ''));
         $password = \is_string($body['password'] ?? null) ? $body['password'] : '';
 
         $errors = array_filter([
-            'username' => $this->usernameError($username),
-            'email' => $this->emailError($email),
+            'username' => $this->usernames->check($username),
+            'email' => $this->emails->check($email),
             'password' => $this->rules->check($password, $email, $username),
         ]);
         if ([] !== $errors || '' === $username || '' === $email) {
@@ -62,24 +60,5 @@ final readonly class RegisterController
         $this->security->login($user, 'json_login', 'main');
 
         return new JsonResponse(AuthController::describe($user), Response::HTTP_CREATED);
-    }
-
-    private function usernameError(string $username): ?string
-    {
-        if (1 !== preg_match(self::USERNAME, $username)) {
-            return 'invalid';
-        }
-
-        return $this->users->findOneByUsername($username) instanceof User ? 'taken' : null;
-    }
-
-    // Saying an email is taken tells who has an account: sign-up cannot work without it, and login does not.
-    private function emailError(string $email): ?string
-    {
-        if (mb_strlen($email) > 180 || false === filter_var($email, \FILTER_VALIDATE_EMAIL)) {
-            return 'invalid';
-        }
-
-        return $this->users->findOneByEmail($email) instanceof User ? 'taken' : null;
     }
 }

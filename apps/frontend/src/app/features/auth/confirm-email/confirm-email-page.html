@@ -1,0 +1,21 @@
+<app-auth-card [heading]="'auth.confirmEmail.title' | transloco">
+  @switch (status()) {
+    @case ('pending') {
+      <p class="auth-card__notice" role="status">{{ 'auth.confirmEmail.pending' | transloco }}</p>
+    }
+    @case ('done') {
+      <p class="auth-card__notice" role="status">{{ 'auth.confirmEmail.done' | transloco }}</p>
+      <p class="auth-card__foot">
+        <a class="auth-card__link" [routerLink]="['/', language(), 'login']">{{
+          'auth.forgot.back' | transloco
+        }}</a>
+      </p>
+    }
+    @default {
+      <!-- t(auth.confirmEmail.invalid_link, auth.confirmEmail.taken, auth.confirmEmail.unknown) -->
+      <p class="auth-card__error" role="alert">
+        {{ 'auth.confirmEmail.' + status() | transloco }}
+      </p>
+    }
+  }
+</app-auth-card>

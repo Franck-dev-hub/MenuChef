@@ -1,0 +1,95 @@
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/Roboto-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/BricolageGrotesque-Variable.woff2') format('woff2');
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+/* The app's tokens, named by role: see apps/frontend/src/styles/tokens.css. */
+:root {
+  color-scheme: light;
+
+  --ground: #eef0f2;
+  --surface: #ffffff;
+  --raised: #f6f7f8;
+  --track: #e3e6ea;
+  --ink: #1b2230;
+  --ink-soft: #3b4454;
+  --muted: #566070;
+  --line: #7d8796;
+  --line-soft: #dde1e6;
+  --action: #1b2230;
+  --on-action: #ffffff;
+  --accent: #1f6b55;
+  --on-accent: #ffffff;
+  --accent-soft: color-mix(in oklch, var(--accent) 12%, var(--surface));
+  --on-accent-soft: color-mix(in oklch, var(--accent) 75%, var(--ink));
+  --success: #0f7a43;
+  --success-soft: #e2f2e9;
+  --warning: #a3480b;
+  --warning-soft: #fbeadb;
+  --danger: #b0262d;
+  --danger-edge: #d1242f;
+  --danger-soft: #fae3e4;
+  --side: #1b2230;
+  --side-ink: #ffffff;
+  --side-muted: #a2acba;
+  --side-line: #3b4454;
+  /* The project's accent may be dark: lightened, it shows on the sidebar. */
+  --side-accent: color-mix(in oklab, #1f6b55 50%, #ffffff);
+  --scrim: rgb(16 20 27 / 0.55);
+
+  --text-family: 'Roboto', system-ui, sans-serif;
+  --display-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  --display-stretch: 100%;
+
+  --radius-control: 6px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --target: 2.25rem;
+  --target-small: 2rem;
+}
+
+/* A finger needs more room than a mouse. */
+@media (width <= 60rem), (pointer: coarse) {
+  :root {
+    --target: 2.75rem;
+    --target-small: 2.75rem;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ground: #151a22;
+  --surface: #1f2631;
+  --raised: #262e3b;
+  --track: #10141b;
+  --ink: #e9edf2;
+  --ink-soft: #c3cad4;
+  --muted: #a2acba;
+  --line: #6f7a8a;
+  --line-soft: #2c3542;
+  --action: #e9edf2;
+  --on-action: #151a22;
+  /* The project's accent may be dark: lightened, its text keeps its contrast here. */
+  --accent: color-mix(in oklab, #1f6b55 50%, #ffffff);
+  --on-accent: #151a22;
+  --success: #4ade8a;
+  --success-soft: #163522;
+  --warning: #f5a35c;
+  --warning-soft: #3a2818;
+  --danger: #ff7a7f;
+  --danger-edge: #da3633;
+  --danger-soft: #3d1f24;
+  --side: #10141b;
+  --scrim: rgb(5 7 10 / 0.72);
+}

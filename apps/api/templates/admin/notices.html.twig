@@ -1,0 +1,24 @@
+{% if maintenance_on() %}
+    <div class="notice notice--warning" role="status">
+        {{ admin_icon('triangle-alert') }}
+        <span class="notice__text"><strong>Maintenance on.</strong> The app shows its maintenance page to everyone but admins.</span>
+        {% if app.request.attributes.get('_route') != 'admin_settings' %}
+            <a class="button" href="{{ path('admin_settings') }}">Open settings</a>
+        {% endif %}
+    </div>
+{% endif %}
+{# Filled by admin.js: the legal texts are files of the web app, on the same host. #}
+<div class="notice notice--warning notice--hidden" role="note" data-legal="fr">
+    {{ admin_icon('triangle-alert') }}
+    <span class="notice__text"><strong>Texts to complete:</strong> the release to prod refuses them until then.</span>
+    <span class="notice__links" data-legal-links></span>
+</div>
+{% for tone, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="notice notice--{{ tone }}" role="{{ tone == 'danger' ? 'alert' : 'status' }}" data-notice>
+            {{ admin_icon(tone == 'danger' ? 'triangle-alert' : 'check') }}
+            <span class="notice__text">{{ message }}</span>
+            <button class="button button--bare" type="button" data-notice-close>{{ admin_icon('x') }}<span class="layout__hidden">Close</span></button>
+        </div>
+    {% endfor %}
+{% endfor %}

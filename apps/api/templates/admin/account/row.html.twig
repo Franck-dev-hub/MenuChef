@@ -1,0 +1,27 @@
+{% import 'admin/macros.html.twig' as ui %}
+{% set user = account.user %}
+{% set page = path('admin_user_show', {id: user.id}) %}
+<tr class="table__row" data-id="{{ user.id }}">
+    <th class="table__cell table__cell--title" scope="row">
+        <span class="account">
+            {{ include('admin/avatar.html.twig') }}
+            <span class="account__text"><strong class="account__name">{{ user.username }}</strong><span class="account__email">{{ user.email }}</span></span>
+        </span>
+    </th>
+    <td class="table__cell" data-label="ID">{{ user.id }}</td>
+    <td class="table__cell" data-label="Status"><span class="layout__badges">{% for badge in account.badges %}{{ ui.badge(badge.label, badge.tone) }}{% endfor %}</span></td>
+    <td class="table__cell" data-label="2FA">{{ account.twoFactor ? 'On' : 'Off' }}</td>
+    <td class="table__cell table__cell--line" data-label="Last login">{{ ui.date(user.lastLoginAt, 'd/m/Y') }}</td>
+    <td class="table__cell table__cell--line" data-label="Signed up">{{ ui.date(user.createdAt, 'd/m/Y') }}</td>
+    <td class="table__cell table__cell--actions">
+        <span class="table__actions">
+            <a class="button button--small" href="{{ page }}">{{ admin_icon('eye') }}Details<span class="layout__hidden"> of {{ user.username }}</span></a>
+            {% if user.id == app.user.id %}
+                <span class="layout__muted">Your account</span>
+            {% else %}
+                <a class="button button--small button--accent" href="{{ page }}?open=roles">{{ admin_icon('shield') }}Roles<span class="layout__hidden"> of {{ user.username }}</span></a>
+                <a class="button button--small button--danger" href="{{ page }}?open=delete">{{ admin_icon('trash') }}Delete<span class="layout__hidden"> {{ user.username }}</span></a>
+            {% endif %}
+        </span>
+    </td>
+</tr>

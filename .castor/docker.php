@@ -78,4 +78,13 @@ function display_urls(): void
         ['Styleguide' => $url.'/_styleguide'],
         ['Without docker-gen-hosts' => 'http://localhost:'.$env['HTTP_PORT']],
     );
+    // The auth option's dev accounts, as DevAccountsFixtures.php writes them: change both together.
+    if (is_file(\root().'/apps/api/src/DataFixtures/DevAccountsFixtures.php')) {
+        io()->definitionList(
+            ['Admin' => 'admin@menuchef.test'],
+            ['User' => 'user@menuchef.test'],
+            ['Password' => 'tabula-dev-password'],
+            ['Admin 2FA code' => 'castor 2fa, or secret TABULADEVADMINTWOFACTORSECRETKEY'],
+        );
+    }
 }

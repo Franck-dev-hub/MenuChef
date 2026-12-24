@@ -8,6 +8,7 @@ export const LEGAL_PAGES = [
   'cookies',
   'faq',
   'contact',
+  'accessibility',
 ] as const;
 export type LegalPage = (typeof LEGAL_PAGES)[number];
 

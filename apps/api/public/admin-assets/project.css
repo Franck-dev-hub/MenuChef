@@ -1,0 +1,5 @@
+/* This app's edition of the back office, over tokens.css: its dark accent, its titles. The base never rewrites this file. */
+:root[data-theme='dark'] {
+  /* As in the app's project.css. */
+  --accent: #4fb892;
+}

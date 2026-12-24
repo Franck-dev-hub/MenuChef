@@ -1,0 +1,92 @@
+@if (user(); as user) {
+  <div class="settings-section__row">
+    <span class="settings-section__label">{{ 'auth.deleteAccount.label' | transloco }}</span>
+    <app-button variant="danger" (click)="open()">{{
+      'auth.deleteAccount.open' | transloco
+    }}</app-button>
+  </div>
+
+  <!-- t(auth.deleteAccount.failure.confirmation, auth.deleteAccount.failure.last_admin) -->
+  <!-- t(auth.failure.too_many_attempts, auth.failure.unknown) -->
+  <app-dialog
+    [heading]="'auth.deleteAccount.title' | transloco"
+    [open]="opened()"
+    (openChange)="$event || close()"
+  >
+    @if (opened()) {
+      <form class="account-dialog" novalidate (ngSubmit)="submit()">
+        <div class="account-dialog__warning" role="note">
+          <p class="account-dialog__warning-title">
+            <app-icon class="account-dialog__warning-icon" [icon]="icons.warning" />
+            {{ 'auth.deleteAccount.warningTitle' | transloco }}
+          </p>
+          <p class="account-dialog__warning-text">{{ 'auth.deleteAccount.warning' | transloco }}</p>
+        </div>
+        <app-field
+          autocomplete="off"
+          required
+          [icon]="icons.user"
+          [label]="'auth.deleteAccount.confirm' | transloco: { username: user.username }"
+          [(value)]="confirmation"
+        />
+        <app-field
+          type="password"
+          autocomplete="current-password"
+          required
+          [icon]="icons.lock"
+          [label]="'auth.password.label' | transloco"
+          [error]="
+            failure() === 'invalid_password'
+              ? ('auth.twoFactor.failure.invalid_password' | transloco)
+              : undefined
+          "
+          [(value)]="password"
+        />
+        @if (needsCode()) {
+          <app-field
+            autocomplete="one-time-code"
+            required
+            [icon]="icons.code"
+            [label]="'auth.twoFactor.setup.code' | transloco"
+            [error]="
+              failure() === 'invalid_code'
+                ? ('auth.twoFactor.failure.invalid_code' | transloco)
+                : undefined
+            "
+            [(value)]="code"
+          />
+        }
+        @switch (failure()) {
+          @case ('confirmation') {
+            <p class="account-dialog__error" role="alert">
+              {{ 'auth.deleteAccount.failure.confirmation' | transloco }}
+            </p>
+          }
+          @case ('last_admin') {
+            <p class="account-dialog__error" role="alert">
+              {{ 'auth.deleteAccount.failure.last_admin' | transloco }}
+            </p>
+          }
+          @case ('too_many_attempts') {
+            <p class="account-dialog__error" role="alert">
+              {{ 'auth.failure.too_many_attempts' | transloco }}
+            </p>
+          }
+          @case ('unknown') {
+            <p class="account-dialog__error" role="alert">
+              {{ 'auth.failure.unknown' | transloco }}
+            </p>
+          }
+        }
+        <div class="account-dialog__actions">
+          <app-button variant="ghost" (click)="close()">{{
+            'auth.twoFactor.cancel' | transloco
+          }}</app-button>
+          <app-button variant="danger" type="submit" [disabled]="!confirmed() || pending()">
+            {{ 'auth.deleteAccount.submit' | transloco }}
+          </app-button>
+        </div>
+      </form>
+    }
+  </app-dialog>
+}

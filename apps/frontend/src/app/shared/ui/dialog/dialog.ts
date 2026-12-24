@@ -3,6 +3,7 @@ import {
   Component,
   DOCUMENT,
   ElementRef,
+  booleanAttribute,
   effect,
   inject,
   input,
@@ -16,7 +17,8 @@ let nextId = 0;
 @Component({
   selector: 'app-dialog',
   imports: [TranslocoPipe],
-  providers: [provideTranslocoScope('ui')],
+  // View-only: as a provider it would turn the parent's pipes on this element, such as heading, to ui.
+  viewProviders: [provideTranslocoScope('ui')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dialog.html',
   styleUrl: './dialog.css',
@@ -24,6 +26,8 @@ let nextId = 0;
 })
 export class Dialog {
   readonly heading = input.required<string>();
+  /** Off when the actions already hold a way to close: two ways to close confuse. */
+  readonly closeButton = input(true, { transform: booleanAttribute });
   readonly open = model(false);
 
   protected readonly headingId = `dialog-${nextId++}-heading`;

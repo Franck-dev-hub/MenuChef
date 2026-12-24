@@ -1,11 +1,6 @@
 {
-  "signIn": "Sign in",
   "signUp": "Create an account",
   "open": "Open the app",
-  "theme": {
-    "dark": "Switch to the dark theme",
-    "light": "Switch to the light theme"
-  },
   "hero": {
     "title": "Cook with what you have,",
     "accent": "and waste nothing.",
@@ -48,19 +43,43 @@
   "platforms": {
     "title": "Get started",
     "soon": "Coming soon",
+    "download": "Download for {system}",
+    "all": "All platforms",
+    "get": "Download",
     "web": {
       "title": "Web",
-      "text": "In your browser, nothing to install.",
       "action": "Open"
     },
-    "desktop": {
-      "title": "Computer",
-      "text": "Windows, macOS and Linux."
+    "linux": {
+      "title": "Linux"
+    },
+    "macos": {
+      "title": "macOS"
+    },
+    "windows": {
+      "title": "Windows"
     },
     "android": {
       "title": "Android",
-      "text": "On Google Play.",
       "action": "Google Play"
+    },
+    "formats": {
+      "exe": "Windows",
+      "appimage": "Linux (AppImage)",
+      "deb": "Debian (.deb)",
+      "rpm": "Fedora (.rpm)",
+      "pacman": "Arch (.pacman)",
+      "apk": "Android (APK)",
+      "dmg": "macOS"
+    },
+    "files": {
+      "appimage": "AppImage",
+      "deb": "Debian (.deb)",
+      "rpm": "Fedora (.rpm)",
+      "pacman": "Arch (.pacman)",
+      "dmg": "Disk image (.dmg)",
+      "exe": "Installer (.exe)",
+      "apk": "APK"
     }
   },
   "footer": "Information"

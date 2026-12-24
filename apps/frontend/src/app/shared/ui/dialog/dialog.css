@@ -1,3 +1,8 @@
+:host {
+  /* No box of its own: in a grid or a flex list, only the open dialog, in the top layer, shows. */
+  display: contents;
+}
+
 .dialog {
   width: min(32rem, calc(100% - 2 * var(--space-4)));
   max-height: calc(100dvh - 2 * var(--space-4));
@@ -48,7 +53,7 @@
 }
 
 .dialog__close:hover {
-  background: var(--hover);
+  box-shadow: inset 0 0 0 1px var(--hover-edge);
   color: var(--ink);
 }
 

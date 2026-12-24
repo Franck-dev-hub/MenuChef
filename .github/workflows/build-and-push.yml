@@ -40,6 +40,19 @@ jobs:
             exit 1
           fi
 
+      # The app shows these notes after its update: a release without them would show nothing.
+      - name: Check the release has its notes
+        run: |
+          version=${TAG%-rc.*}
+          if ! jq -e --arg v "${version#v}" 'index($v) != null' apps/frontend/public/changelog/index.json > /dev/null; then
+            echo "::error::${TAG} has no release notes: run castor changelog:new ${version#v}"
+            exit 1
+          fi
+
+      # Preprod may still show them: the release to prod refuses them.
+      - name: Note the placeholders left
+        run: .github/scripts/legal-placeholders.sh warning
+
   versions:
     name: Versions
     uses: ./.github/workflows/versions.yml

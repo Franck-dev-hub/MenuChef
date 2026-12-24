@@ -1,0 +1,46 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title 'Settings' %}
+
+{% block body %}
+    <section class="card">
+        <div class="card__head"><h2 class="card__title">Appearance</h2></div>
+        <div class="zone">
+            <div><strong class="layout__strong">Theme of the back office</strong><span class="layout__muted">Kept in this browser</span></div>
+            <div class="choice" role="group" aria-label="Theme">
+                {% for theme, label in {system: 'System', light: 'Light', dark: 'Dark'} %}
+                    <button class="button" type="button" aria-pressed="false" data-theme-choice="{{ theme }}">{{ label }}</button>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {% set on = maintenance_on() %}
+    <section class="card">
+        <div class="card__head"><h2 class="card__title">Maintenance</h2></div>
+        <form class="zone" method="post" action="{{ path('admin_maintenance') }}">
+            {# Enter in a field presses the first submit button: disabled, it cannot close the app. #}
+            {% if not on %}<button type="submit" disabled hidden></button>{% endif %}
+            <div class="zone__line">
+                <strong class="layout__strong">{{ on ? 'The app is closed to visitors' : 'The app is open' }}</strong>
+                <span class="layout__muted">{{ on ? 'You still see the app, as an admin. Check in a private window.' : 'Turned on, visitors get the maintenance page. Admins keep the app.' }}</span>
+            </div>
+            <div class="field field--wide">
+                <label class="field__label" for="maintenance-message">Message to visitors, optional</label>
+                <input class="field__control" id="maintenance-message" name="message" value="{{ notice.message }}" maxlength="{{ constant('App\\Admin\\Page\\SettingsController::MESSAGE_LENGTH') }}" autocomplete="off">
+            </div>
+            <div class="field">
+                <label class="field__label" for="maintenance-until">Back at, optional</label>
+                <input class="field__control" id="maintenance-until" type="datetime-local" name="until" value="{{ notice.until ? notice.until|date('Y-m-d\\TH:i') }}">
+            </div>
+            <div class="zone__line zone__line--end">
+                {% if on %}
+                    <button class="button" type="submit" name="maintenance" value="on">Save the message</button>
+                    <button class="button button--accent" type="submit" name="maintenance" value="off">Turn off</button>
+                {% else %}
+                    <button class="button button--danger" type="submit" name="maintenance" value="on">Turn on</button>
+                {% endif %}
+            </div>
+        </form>
+    </section>
+{% endblock %}

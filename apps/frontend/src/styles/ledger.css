@@ -32,10 +32,27 @@
   text-align: left;
   text-decoration: none;
   cursor: pointer;
+  /* Its edge is part shadow, part divider: dividers snap, so the shadow must not fade. */
+  transition: none;
+}
+
+.ledger__row:first-child {
+  border-top-left-radius: var(--radius-panel);
+  border-top-right-radius: var(--radius-panel);
+}
+
+.ledger__row:last-child {
+  border-bottom-left-radius: var(--radius-panel);
+  border-bottom-right-radius: var(--radius-panel);
 }
 
 .ledger__row + .ledger__row {
   border-top: 1px solid var(--line-soft);
+}
+
+/* Inside the row: the block's overflow would clip an outer ring to a line between two rows. */
+.ledger__row:focus-visible {
+  outline-offset: -3px;
 }
 
 .ledger__row--danger {
@@ -81,7 +98,33 @@
 }
 
 @media (hover: hover) {
+  /* The edge takes over the row's own lines: the divider above and below, the block's frame on the sides. */
   .ledger__row:hover {
-    background-image: linear-gradient(var(--hover), var(--hover));
+    border-top-color: var(--hover-edge);
+    box-shadow:
+      inset 1px 0 var(--hover-edge),
+      inset -1px 0 var(--hover-edge);
+  }
+
+  .ledger__row:hover + .ledger__row {
+    border-top-color: var(--hover-edge);
+  }
+
+  .ledger__row:first-child:hover {
+    box-shadow:
+      inset 1px 0 var(--hover-edge),
+      inset -1px 0 var(--hover-edge),
+      inset 0 1px var(--hover-edge);
+  }
+
+  .ledger__row:last-child:hover {
+    box-shadow:
+      inset 1px 0 var(--hover-edge),
+      inset -1px 0 var(--hover-edge),
+      inset 0 -1px var(--hover-edge);
+  }
+
+  .ledger__row:only-child:hover {
+    box-shadow: inset 0 0 0 1px var(--hover-edge);
   }
 }

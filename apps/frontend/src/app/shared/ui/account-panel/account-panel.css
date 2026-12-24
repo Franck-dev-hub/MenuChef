@@ -53,6 +53,24 @@
   padding: var(--space-4) var(--space-3) var(--space-4) var(--space-4);
 }
 
+.account-panel__profile {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-control);
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .account-panel__profile:hover {
+    box-shadow: inset 0 0 0 1px var(--hover-edge);
+  }
+}
+
 .account-panel__identity {
   display: flex;
   flex: 1;
@@ -101,18 +119,9 @@
   padding: 0 var(--space-4) var(--space-6);
 }
 
-.account-panel__version {
-  margin: auto 0 0;
-  padding-top: var(--space-6);
-  color: var(--muted);
-  font-size: var(--text-caption);
-  line-height: 1.125rem;
-  text-align: center;
-}
-
 @media (hover: hover) {
   .account-panel__close:hover {
-    background-image: linear-gradient(var(--hover), var(--hover));
+    box-shadow: inset 0 0 0 1px var(--hover-edge);
   }
 }
 

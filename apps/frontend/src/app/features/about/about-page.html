@@ -1,0 +1,30 @@
+<section class="about-page" aria-labelledby="about-title">
+  <header class="about-page__hero">
+    <app-logo class="about-page__logo" />
+    <p class="about-page__eyebrow">{{ 'ui.about.title' | transloco }}</p>
+    <h1 class="about-page__name" id="about-title">{{ 'app.name' | transloco }}</h1>
+    <p class="about-page__version">
+      {{ 'ui.account.version' | transloco: { version: version() } }}
+    </p>
+  </header>
+  @for (group of groups; track group.key) {
+    <!-- t(ui.about.groups.help, ui.about.groups.legal) -->
+    <h2 class="about-page__group">{{ 'ui.about.groups.' + group.key | transloco }}</h2>
+    <ul class="about-page__cards">
+      @for (page of group.pages; track page) {
+        <li>
+          <a class="about-card" [routerLink]="['/', language(), 'legal', page]">
+            <span class="about-card__icon"><app-icon [icon]="icons[page]" /></span>
+            <span class="about-card__body">
+              <!-- t(legal.legal-notice.title, legal.terms.title, legal.privacy.title, legal.cookies.title, legal.faq.title, legal.contact.title, legal.accessibility.title) -->
+              <span class="about-card__title">{{ 'legal.' + page + '.title' | transloco }}</span>
+              <!-- t(ui.about.pages.legal-notice, ui.about.pages.terms, ui.about.pages.privacy, ui.about.pages.cookies, ui.about.pages.faq, ui.about.pages.contact, ui.about.pages.accessibility) -->
+              <span class="about-card__text">{{ 'ui.about.pages.' + page | transloco }}</span>
+            </span>
+            <app-icon class="about-card__end" [icon]="chevron" />
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</section>
