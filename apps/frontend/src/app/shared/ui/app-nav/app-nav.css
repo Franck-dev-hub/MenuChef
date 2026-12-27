@@ -29,24 +29,29 @@
 .app-nav__item {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
   min-height: var(--tab-bar-height);
   color: var(--muted);
-  font-size: 0.75rem;
-  line-height: 1rem;
   font-weight: 560;
   text-decoration: none;
 }
 
-/* One line under the icon: a long name is cut rather than doubling the bar's height. */
-.app-nav__label {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+/* Phones show icons alone. Clipped, never removed: screen readers still read the names. */
+@media (width < 56rem) {
+  .app-nav__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.app-nav__icon {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 /* The current page shows by shape too, colour alone fails RGAA 3.1: a marker that glides between items. */
@@ -133,7 +138,6 @@
   }
 
   .app-nav__item {
-    flex-direction: row;
     justify-content: flex-start;
     gap: 14px;
     min-height: var(--control-height);
@@ -161,6 +165,10 @@
   }
 
   .app-nav__label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     transition: opacity var(--duration) ease;
   }
 

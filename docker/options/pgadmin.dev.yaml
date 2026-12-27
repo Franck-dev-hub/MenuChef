@@ -2,6 +2,7 @@
 services:
   pgadmin:
     image: dpage/pgadmin4:${PGADMIN_VERSION:?error}
+    restart: unless-stopped
     environment:
       SCRIPT_NAME: /_dev/pgadmin
       PGADMIN_DEFAULT_EMAIL: dev@example.com
