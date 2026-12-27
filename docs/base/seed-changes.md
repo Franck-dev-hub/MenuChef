@@ -8,6 +8,14 @@ description: "Seeds the base changed after a project was created: what to copy b
 An update never rewrites a seed: when the base changes one, the project copies the change itself.\
 New seeds, such as migrations, arrive alone.
 
+## interest: the poll leaves auth
+
+The "I'm interested" buttons were part of auth: they are now the interest option, off by default.
+
+- To keep them, add `interest` to the `options` of `.base.lock` before the update.
+- Without it, the `feature_interest` table stays: drop it in a migration of the project, and take
+  it out of the privacy page, `public/i18n/legal/`.
+
 ## back-office: EasyAdmin is gone
 
 The easyadmin option is now `back-office`, with pages of its own: the update renames it by itself.
