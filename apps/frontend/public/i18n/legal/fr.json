@@ -66,7 +66,6 @@
           "Journaux de sécurité : l'e-mail saisi et l'adresse IP des connexions échouées, des réinitialisations de mot de passe et des changements de compte, pour bloquer les attaques.",
           "Journal d'accès : l'adresse IP, la page demandée et la date de chaque requête, pour retracer une attaque.",
           "Mesure d'usage : les jours où chaque compte a ouvert l'app, pour compter les comptes actifs. Elle n'est jamais partagée ni utilisée pour de la publicité.",
-          "Fonctions à venir : les pages où vous en avez vu une et votre réponse, intéressé ou non, pour choisir quoi développer ensuite.",
           "Appareils : noms du navigateur et du système, dernière utilisation. Jamais l'adresse IP."
         ]
       },
