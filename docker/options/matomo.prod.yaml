@@ -1,0 +1,5 @@
+# Prod and preprod: the interface of Matomo answers only the addresses of .env.prod.local.
+services:
+  caddy:
+    environment:
+      ADMIN_ALLOWED_IPS: ${ADMIN_ALLOWED_IPS:-}

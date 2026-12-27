@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../schema.json
+# The session instance keeps its data on disk and never evicts: a token outlives a restart.
+cache:
+    pools:
+        native_tokens.cache:
+            adapter: cache.adapter.redis
+            provider: '%env(REDIS_SESSION_URL)%'
+
+# An array pool is emptied after each request: the token of a test would not reach the next one.
+when@test:
+    cache:
+        pools:
+            native_tokens.cache:
+                adapter: cache.adapter.filesystem

@@ -1,0 +1,82 @@
+@if (user(); as user) {
+  <div class="settings-section__row">
+    <span class="settings-section__label">{{ 'auth.email' | transloco }}</span>
+    <span class="account-dialog__end">
+      <span class="account-dialog__value">{{ user.email }}</span>
+      <app-button variant="secondary" (click)="open()">{{
+        'auth.account.change' | transloco
+      }}</app-button>
+    </span>
+  </div>
+}
+
+<!-- t(auth.errors.email.invalid, auth.errors.email.taken, auth.errors.email.same) -->
+<!-- t(auth.failure.too_many_attempts, auth.failure.unknown) -->
+<app-dialog
+  [heading]="'auth.changeEmail.title' | transloco"
+  [open]="opened()"
+  (openChange)="$event || close()"
+>
+  @if (sentTo(); as sentTo) {
+    <div class="account-dialog">
+      <p class="account-dialog__text">
+        {{ 'auth.changeEmail.sent' | transloco: { email: sentTo } }}
+      </p>
+      <div class="account-dialog__actions">
+        <app-button (click)="close()">{{ 'auth.twoFactor.backup.saved' | transloco }}</app-button>
+      </div>
+    </div>
+  } @else if (opened()) {
+    <form class="account-dialog" novalidate (ngSubmit)="submit()">
+      <app-field
+        type="email"
+        autocomplete="email"
+        required
+        [icon]="icons.mail"
+        [label]="'auth.changeEmail.label' | transloco"
+        [error]="errors().email ? ('auth.errors.email.' + errors().email | transloco) : undefined"
+        [(value)]="email"
+      />
+      <app-field
+        type="password"
+        autocomplete="current-password"
+        required
+        [icon]="icons.lock"
+        [label]="'auth.password.label' | transloco"
+        [error]="
+          failure() === 'invalid_password'
+            ? ('auth.twoFactor.failure.invalid_password' | transloco)
+            : undefined
+        "
+        [(value)]="password"
+      />
+      @if (needsCode()) {
+        <app-field
+          autocomplete="one-time-code"
+          required
+          [icon]="icons.code"
+          [label]="'auth.twoFactor.setup.code' | transloco"
+          [error]="
+            failure() === 'invalid_code'
+              ? ('auth.twoFactor.failure.invalid_code' | transloco)
+              : undefined
+          "
+          [(value)]="code"
+        />
+      }
+      @if (failure() === 'too_many_attempts' || failure() === 'unknown') {
+        <p class="account-dialog__error" role="alert">
+          {{ 'auth.failure.' + failure() | transloco }}
+        </p>
+      }
+      <div class="account-dialog__actions">
+        <app-button variant="ghost" (click)="close()">{{
+          'auth.twoFactor.cancel' | transloco
+        }}</app-button>
+        <app-button type="submit" [disabled]="pending()">
+          {{ 'auth.changeEmail.submit' | transloco }}
+        </app-button>
+      </div>
+    </form>
+  }
+</app-dialog>

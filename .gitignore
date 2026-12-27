@@ -3,6 +3,12 @@
 .DS_Store
 .env.local
 .env.*.local
+# The flag of castor prod:isolate: a deploy must never remove it.
+/docker/caddy/isolated
 node_modules/
 .pnpm-store/
 /.castor.stub.php
+# A global gitignore often hides .claude/, and AGENTS.md needs this file.
+!/.claude/
+/.claude/*
+!/.claude/standards.md

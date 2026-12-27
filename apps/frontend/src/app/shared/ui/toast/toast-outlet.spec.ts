@@ -38,4 +38,21 @@ describe('ToastOutlet', () => {
 
     expect(element.querySelector('.toasts__item')).toBeNull();
   });
+
+  it('runs the action of a toast, then closes it', async () => {
+    const fixture = TestBed.createComponent(ToastOutlet);
+    const run = vi.fn();
+    TestBed.inject(ToastService).show('Saved', { duration: 0, action: { label: 'Undo', run } });
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    const action = element.querySelector('.toasts__action') as HTMLButtonElement;
+
+    expect(action.textContent?.trim()).toBe('Undo');
+
+    action.click();
+    await fixture.whenStable();
+
+    expect(run).toHaveBeenCalledOnce();
+    expect(element.querySelector('.toasts__item')).toBeNull();
+  });
 });

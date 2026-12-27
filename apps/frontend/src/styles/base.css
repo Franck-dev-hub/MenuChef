@@ -32,6 +32,22 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Hover edges and fills fade in and out; a component with its own transition repeats these. */
+:where(button, a) {
+  transition:
+    box-shadow var(--duration) ease,
+    background-color var(--duration) ease,
+    color var(--duration) ease;
+}
+
+/* Room for the fixed banner of unfinished legal texts, see placeholder-banner.ts.
+   Inside the page's main, not the body: the sidebar would stop short of the window's foot. */
+main::after {
+  content: '';
+  display: block;
+  height: var(--placeholder-space, 0px);
+}
+
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;

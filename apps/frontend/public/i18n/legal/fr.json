@@ -13,7 +13,9 @@
       },
       {
         "heading": "Hébergeur",
-        "paragraphs": ["[À compléter : nom de l'hébergeur, adresse, téléphone]."]
+        "paragraphs": [
+          "[À compléter : nom de l'hébergeur, adresse, téléphone]."
+        ]
       },
       {
         "heading": "Propriété intellectuelle",
@@ -60,25 +62,33 @@
       {
         "heading": "Données collectées",
         "paragraphs": [
-          "Pour un compte : l'adresse e-mail, le pseudo et une empreinte du mot de passe, jamais le mot de passe lui-même. [À compléter : les autres données de l'app.]"
+          "Pour un compte : l'adresse e-mail, le pseudo, la couleur d'avatar et une empreinte du mot de passe, jamais le mot de passe lui-même. [À compléter : les autres données de l'app.]",
+          "Journaux de sécurité : l'e-mail saisi et l'adresse IP des connexions échouées, des réinitialisations de mot de passe et des changements de compte, pour bloquer les attaques.",
+          "Journal d'accès : l'adresse IP, la page demandée et la date de chaque requête, pour retracer une attaque.",
+          "Mesure d'usage : les jours où chaque compte a ouvert l'app, pour compter les comptes actifs. Elle n'est jamais partagée ni utilisée pour de la publicité.",
+          "Fonctions à venir : les pages où vous en avez vu une et votre réponse, intéressé ou non, pour choisir quoi développer ensuite.",
+          "Appareils : noms du navigateur et du système, dernière utilisation. Jamais l'adresse IP."
         ]
       },
       {
         "heading": "Utilisation",
         "paragraphs": [
-          "Ces données servent seulement à faire fonctionner votre compte. Elles ne sont ni vendues ni cédées."
+          "Ces données servent seulement à faire fonctionner votre compte. Elles ne sont ni vendues ni cédées.",
+          "Un mail vous prévient d'un nouvel appareil, d'un nouveau mot de passe, de la double authentification coupée ou d'une suppression."
         ]
       },
       {
         "heading": "Durée de conservation",
         "paragraphs": [
-          "Les données sont gardées tant que le compte existe, puis supprimées. [À compléter : durées des sauvegardes.]"
+          "Les données sont gardées tant que le compte existe, puis supprimées. [À compléter : durées des sauvegardes.]",
+          "Journal d'accès : 6 mois. Journaux de sécurité : 90 jours. Mesure d'usage : 13 mois. Changements faits par les admins : 1 an. Ensuite, ils sont supprimés.",
+          "Appareils : 30 jours après leur dernière utilisation. Un compte inutilisé 3 ans : supprimé un mois après un mail."
         ]
       },
       {
         "heading": "Vos droits",
         "paragraphs": [
-          "Vous pouvez accéder à vos données, les corriger, les supprimer ou les recevoir en écrivant à contact@menuchef.home.tabularium.fr. Vous pouvez aussi saisir la CNIL."
+          "Vous pouvez accéder à vos données, les corriger, les exporter ou les supprimer. Export et suppression sont dans les Réglages : la suppression attend 30 jours, une connexion l'annule. Sinon, écrivez à contact@menuchef.home.tabularium.fr. Vous pouvez aussi saisir la CNIL."
         ]
       }
     ]
@@ -91,12 +101,6 @@
         "heading": "Cookies nécessaires",
         "paragraphs": [
           "Un cookie de session garde votre connexion ouverte. Un second cookie, posé seulement si vous cochez « Rester connecté », la garde 30 jours. Ils sont nécessaires au service et ne demandent pas de consentement."
-        ]
-      },
-      {
-        "heading": "Mesure d'audience",
-        "paragraphs": [
-          "[À compléter : outil de mesure d'audience et réglage, ou supprimer cette section.]"
         ]
       }
     ]
@@ -126,6 +130,37 @@
         "paragraphs": [
           "Une question, un problème, une idée : contact@menuchef.home.tabularium.fr",
           "[À compléter : délai de réponse habituel.]"
+        ]
+      }
+    ]
+  },
+  "accessibility": {
+    "title": "Accessibilité",
+    "updated": "Mis à jour le [À compléter : date].",
+    "sections": [
+      {
+        "heading": "État de conformité",
+        "paragraphs": [
+          "MenuChef est [À compléter : totalement, partiellement ou non] conforme au RGAA 4.1.2."
+        ]
+      },
+      {
+        "heading": "Tests",
+        "paragraphs": [
+          "Chaque version passe des tests automatiques : règles WCAG 2.2 AA, zoom à 400 % et espacement du texte élargi.",
+          "[À compléter : date et résultat du dernier audit manuel.]"
+        ]
+      },
+      {
+        "heading": "Signaler un problème",
+        "paragraphs": [
+          "Un contenu vous reste inaccessible ? Écrivez à contact@menuchef.home.tabularium.fr, nous vous proposerons une alternative."
+        ]
+      },
+      {
+        "heading": "Recours",
+        "paragraphs": [
+          "Sans réponse satisfaisante, vous pouvez saisir le Défenseur des droits."
         ]
       }
     ]

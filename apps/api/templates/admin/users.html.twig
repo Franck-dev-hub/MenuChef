@@ -1,0 +1,46 @@
+{% extends 'admin/layout.html.twig' %}
+{% import 'admin/macros.html.twig' as ui %}
+
+{% block title 'Users' %}
+
+{% block actions %}
+    <a class="button" href="{{ path('admin_user_export_csv', list.request.query) }}" download data-live-link>{{ admin_icon('download') }}Export CSV</a>
+{% endblock %}
+
+{% block body %}
+    {{ include('admin/list/filters.html.twig', {
+        search: {label: 'Search a name or an email', placeholder: 'marion@example.com'},
+        selects: {
+            status: {label: 'Status', options: {active: 'Active', admin: 'Admin', suspended: 'Suspended', paused: 'Paused', deletion: 'Deletion asked'}},
+            two_factor: {label: '2FA', options: {on: 'On', off: 'Off'}},
+        },
+        sorts: {id: 'ID', name: 'Account', last: 'Last login', created: 'Signed up'},
+    }) }}
+    <div class="layout__stack" data-live-region>
+        {% if list.items %}
+            <div class="card card--scroll">
+                <table class="table table--cards">
+                    <thead class="table__heads">
+                        <tr>
+                            {{ ui.sort(list, 'name', 'Account') }}
+                            {{ ui.sort(list, 'id', 'ID') }}
+                            <th class="table__head" scope="col">Status</th>
+                            <th class="table__head" scope="col">2FA</th>
+                            {{ ui.sort(list, 'last', 'Last login') }}
+                            {{ ui.sort(list, 'created', 'Signed up') }}
+                            <th class="table__head" scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table__body">
+                        {% for account in list.items %}
+                            {{ include('admin/account/row.html.twig') }}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            {{ include('admin/list/empty.html.twig', {nothing: 'No account yet', noMatch: 'No account matches'}) }}
+        {% endif %}
+        {{ include('admin/list/pages.html.twig') }}
+    </div>
+{% endblock %}

@@ -1,12 +1,17 @@
 # Prod entry point, HTTP only: the front proxy of the server terminates TLS.
 {
 	admin off
+	# The isolation of proxy.routes.caddy goes before every route and the basic auth.
+	order error before redir
 	servers {
-		trusted_proxies static private_ranges
+		trusted_proxies static {$CADDY_TRUSTED_PROXIES:private_ranges}
+		# Right to left, skipping the proxies: a client cannot pose as another by sending the header.
+		trusted_proxies_strict
 	}
 }
 
 :80 {
+	import access-log.caddy
 	import proxy.routes.caddy
 	reverse_proxy frontend:80
 }

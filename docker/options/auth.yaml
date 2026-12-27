@@ -1,0 +1,5 @@
+# The key that seals the TOTP secrets: prod and preprod refuse to start with the dev value.
+services:
+  api:
+    environment:
+      TOTP_KEY: ${TOTP_KEY:?error}

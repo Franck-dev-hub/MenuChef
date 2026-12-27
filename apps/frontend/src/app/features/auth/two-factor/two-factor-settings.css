@@ -1,0 +1,98 @@
+.two-factor__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.two-factor__status--on {
+  color: var(--success);
+}
+
+.two-factor__status .icon,
+.two-factor__warning .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.two-factor__warning {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.two-factor__text {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.two-factor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.two-factor__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* The QR code, then the way to type the key under it: centred, as a phone scans the middle. */
+.two-factor__scan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.two-factor__actions--end {
+  justify-content: flex-end;
+}
+
+/* The QR code needs its light quiet zone to scan, in the dark theme too. */
+.two-factor__qr {
+  padding: var(--space-2);
+  border-radius: var(--radius-control);
+  background: #fff;
+}
+
+.two-factor__secret,
+.two-factor__codes {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.two-factor__secret {
+  word-spacing: 0.25em;
+}
+
+.two-factor__codes {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.two-factor__error {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Its rows sit straight in the section's list of rows. */
+:host {
+  display: contents;
+}

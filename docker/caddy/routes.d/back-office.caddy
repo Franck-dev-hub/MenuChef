@@ -1,0 +1,7 @@
+# The back office is a Symfony page: it goes to the api, not to the web app.
+handle /admin* {
+	# Prod and preprod pass ADMIN_ALLOWED_IPS, empty by default so nobody gets in: dev leaves it unset.
+	@outside not client_ip {$ADMIN_ALLOWED_IPS:0.0.0.0/0 ::/0}
+	respond @outside 403
+	reverse_proxy api:8000
+}

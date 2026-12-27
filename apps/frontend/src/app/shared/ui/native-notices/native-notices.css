@@ -1,0 +1,50 @@
+.native-update {
+  position: fixed;
+  inset-inline: var(--space-3);
+  /* Above the tab bar, which phones show at the bottom: see app-nav.css. */
+  inset-block-end: calc(var(--tab-bar-height) + var(--space-3) + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-soft);
+  border-inline-start: var(--space-1) solid var(--accent);
+  border-radius: var(--radius-panel);
+  background: var(--raised);
+  box-shadow: var(--shadow-overlay);
+}
+
+.native-update__text {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+.native-update__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+.native-changelog + .native-changelog {
+  margin-top: var(--space-4);
+}
+
+.native-changelog__version {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-body);
+}
+
+.native-changelog__notes {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+@media (min-width: 56rem) {
+  .native-update {
+    inset-block-end: var(--space-4);
+  }
+}

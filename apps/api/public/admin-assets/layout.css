@@ -1,0 +1,131 @@
+.layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  min-height: 100vh;
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 0.9375rem/1.5 var(--text-family);
+}
+
+.layout__skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--action);
+  color: var(--on-action);
+  translate: 0 -200%;
+}
+
+.layout__skip:focus {
+  translate: 0 0;
+}
+
+.layout__main {
+  min-width: 0;
+  outline: none;
+  container-type: inline-size;
+}
+
+.layout__content,
+.layout__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.layout__content {
+  box-sizing: border-box;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 1.75rem 2rem;
+}
+
+.layout__muted {
+  color: var(--muted);
+}
+
+.layout__strong {
+  display: block;
+  font-weight: 500;
+}
+
+.layout__badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+/* Read by a screen reader only. */
+.layout__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page-head__title {
+  margin: 0;
+  font: 700 1.75rem/1.25 var(--display-family);
+  font-stretch: var(--display-stretch);
+  overflow-wrap: anywhere;
+}
+
+.page-head__id {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+@media (max-width: 60rem) {
+  .layout {
+    display: block;
+  }
+
+  .layout__content {
+    padding: 1.25rem 1rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .page-head__title {
+    font-size: 1.5rem;
+  }
+
+  .page-head__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .page-head__actions:empty {
+    display: none;
+  }
+}

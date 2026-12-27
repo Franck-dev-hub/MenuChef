@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { ToastService } from './toast.service';
+import { ToastAction, ToastService } from './toast.service';
 
 @Component({
   selector: 'app-toast-outlet',
@@ -12,4 +12,9 @@ import { ToastService } from './toast.service';
 })
 export class ToastOutlet {
   protected readonly toast = inject(ToastService);
+
+  protected run(id: number, action: ToastAction): void {
+    this.toast.dismiss(id);
+    action.run();
+  }
 }

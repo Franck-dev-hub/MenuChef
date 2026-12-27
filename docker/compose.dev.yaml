@@ -38,6 +38,8 @@ services:
       PATH: /tmp/pnpm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
       # A uid other than the image's node user (1001 on a CI runner) has no home: npm would write /.npm.
       HOME: /tmp
+      # The dev server refuses a host it does not know: a second checkout has its own domain.
+      __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: ${PROJECT_DOMAIN:?error}
       CHOKIDAR_USEPOLLING: "true"
       CI: "true"
       pnpm_config_frozen_lockfile: "false"

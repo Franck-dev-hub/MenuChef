@@ -1,0 +1,70 @@
+{% extends 'admin/layout.html.twig' %}
+{% import 'admin/macros.html.twig' as ui %}
+
+{% block title 'Health' %}
+
+{% block body %}
+    {% set tones = {critical: 'danger', high: 'danger', medium: 'warning'} %}
+    <div class="notice notice--{{ problems ? 'danger' : 'success' }}" role="status">
+        {{ admin_icon(problems ? 'triangle-alert' : 'check') }}
+        {% if problems %}
+            <span class="notice__text"><strong>{{ problems|length }} {{ problems|length == 1 ? 'point' : 'points' }} to check:</strong> {{ problems|join(', ') }}.</span>
+        {% else %}
+            <span class="notice__text"><strong>All good.</strong> Nothing to check.</span>
+        {% endif %}
+    </div>
+
+    <section class="card">
+        <div class="card__head"><h2 class="card__title">Server</h2></div>
+        <table class="table table--cards table--titled">
+            <thead class="table__heads">
+                <tr>{% for head in ['Check', 'Value', 'State'] %}<th class="table__head" scope="col">{{ head }}</th>{% endfor %}</tr>
+            </thead>
+            <tbody class="table__body">
+                {% for check in checks %}
+                    <tr class="table__row">
+                        <th class="table__cell table__cell--title" scope="row">{{ check.label }}</th>
+                        <td class="table__cell" data-label="Value">{{ check.value }}</td>
+                        <td class="table__cell"{% if check.ok is not null %} data-label="State"{% endif %}>
+                            {%- if check.ok is same as(true) %}{{ ui.badge('OK', 'success') }}{% elseif check.ok is same as(false) %}{{ ui.badge('To check', 'danger') }}{% endif -%}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <div class="card__head">
+            <h2 class="card__title">Known vulnerabilities</h2>
+            <span class="layout__badges">
+                {% for severity in constant('App\\Admin\\Advisories::SEVERITIES')|filter(severity => counts[severity] is defined) %}
+                    {{ ui.badge(counts[severity] ~ ' ' ~ severity, tones[severity] ?? 'neutral') }}
+                {% endfor %}
+            </span>
+        </div>
+        {% if advisories is null %}
+            <p class="card__text">Packagist could not be reached. Try again in five minutes.</p>
+        {% elseif advisories is empty %}
+            <p class="card__text">None known. The web app's packages are audited by CI.</p>
+        {% else %}
+            <table class="table table--cards table--titled">
+                <thead class="table__heads">
+                    <tr>{% for head in ['Package', 'Severity', 'Version', 'Advisory'] %}<th class="table__head" scope="col">{{ head }}</th>{% endfor %}</tr>
+                </thead>
+                <tbody class="table__body">
+                    {% for advisory in advisories %}
+                        <tr class="table__row">
+                            <th class="table__cell table__cell--title" scope="row">{{ advisory.package }}</th>
+                            <td class="table__cell" data-label="Severity">{{ ui.badge(advisory.severity, tones[advisory.severity] ?? 'neutral') }}</td>
+                            <td class="table__cell" data-label="Version">{{ advisory.version }}</td>
+                            <td class="table__cell" data-label="Advisory">
+                                {%- if advisory.link %}<a class="link" href="{{ advisory.link }}" rel="noreferrer" target="_blank">{{ advisory.cve ?? advisory.title }}</a>{% else %}{{ advisory.cve ?? advisory.title }}{% endif -%}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </section>
+{% endblock %}

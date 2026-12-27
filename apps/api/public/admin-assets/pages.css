@@ -1,0 +1,289 @@
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid currentcolor;
+  border-radius: 12px;
+}
+
+.notice--hidden {
+  display: none;
+}
+
+.notice--success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.notice--warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.notice--danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.notice__text {
+  flex: 1 1 15rem;
+}
+
+.notice__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--avatar);
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--avatar) 22%, var(--surface));
+  color: color-mix(in oklch, var(--avatar) 45%, var(--ink));
+  font-weight: 600;
+}
+
+.avatar--large {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.5rem;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.account__text {
+  min-width: 0;
+}
+
+.account__name {
+  display: block;
+  font-weight: 600;
+}
+
+.account__email {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.facts {
+  margin: 0;
+}
+
+.facts__row,
+.zone {
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.facts__row:last-child,
+.zone:last-child {
+  border-bottom: 0;
+}
+
+.facts__row {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.facts__label {
+  color: var(--muted);
+}
+
+.facts__value {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.zone__title {
+  display: block;
+  font-weight: 500;
+}
+
+.zone__line {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.zone__line--end {
+  justify-content: flex-end;
+}
+
+.stats,
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.charts {
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.stat:hover {
+  border-color: var(--accent);
+}
+
+.stat__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--on-accent-soft);
+}
+
+.stat__label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.stat__value,
+.chart__total {
+  font: 700 1.75rem/1.2 var(--display-family);
+  font-stretch: var(--display-stretch);
+}
+
+.chart {
+  --bar: var(--accent);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1.125rem 1.25rem;
+}
+
+.chart--danger {
+  --bar: var(--danger);
+}
+
+.chart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.chart__plot {
+  margin-top: 1rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 6rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.chart__bar {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  outline: none;
+}
+
+.chart__bar::before {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--value) * 100%);
+  border-radius: 3px 3px 0 0;
+  background: var(--bar);
+  content: '';
+}
+
+.chart__bar:hover,
+.chart__bar:focus-visible {
+  background: var(--track);
+}
+
+.chart__bar:hover::after,
+.chart__bar:focus-visible::after {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: 50%;
+  z-index: 2;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 6px;
+  background: var(--action);
+  color: var(--on-action);
+  content: attr(data-tip);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% 0;
+}
+
+/* At the edges, the value opens inwards: centred, it would leave the card on a phone. */
+.chart__bar--start:hover::after,
+.chart__bar--start:focus-visible::after {
+  left: 0;
+  translate: 0 0;
+}
+
+.chart__bar--end:hover::after,
+.chart__bar--end:focus-visible::after {
+  right: 0;
+  left: auto;
+  translate: 0 0;
+}
+
+.chart__axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.rate {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 7rem;
+}
+
+.rate__bar {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--accent) var(--rate), var(--track) var(--rate));
+}
+
+.rate__value {
+  width: 2.5rem;
+  text-align: right;
+}

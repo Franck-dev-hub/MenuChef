@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../schema.json
+http_client:
+    scoped_clients:
+        packagist.client:
+            base_uri: 'https://packagist.org/'
+
+when@test:
+    http_client:
+        scoped_clients:
+            packagist.client:
+                # Empty answers: no test depends on the network, nor on today's advisories.
+                mock_response_factory: true

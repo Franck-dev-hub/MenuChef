@@ -14,12 +14,13 @@ import { LanguageService } from './core/i18n/language.service';
 import { ThemeService } from './core/theme/theme.service';
 import { AccountPanel } from './shared/ui/account-panel/account-panel';
 import { AppNav, NavItem } from './shared/ui/app-nav/app-nav';
+import { NativeNotices } from './shared/ui/native-notices/native-notices';
 import { ToastOutlet } from './shared/ui/toast/toast-outlet';
 import { TopBar } from './shared/ui/top-bar/top-bar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TranslocoPipe, TopBar, AppNav, AccountPanel, ToastOutlet],
+  imports: [RouterOutlet, TranslocoPipe, TopBar, AppNav, AccountPanel, ToastOutlet, NativeNotices],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'shell' },

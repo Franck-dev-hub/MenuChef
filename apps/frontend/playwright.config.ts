@@ -9,6 +9,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env['CI'],
   retries: process.env['CI'] ? 2 : 0,
+  // Not half the cores: on a big machine, that many browsers slow the dev server into timeouts.
+  workers: process.env['CI'] ? 2 : 4,
   reporter: process.env['CI'] ? 'github' : 'list',
   use: {
     baseURL: process.env['E2E_BASE_URL'] ?? `http://${host}`,

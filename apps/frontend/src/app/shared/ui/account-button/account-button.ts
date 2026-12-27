@@ -25,7 +25,7 @@ import { Avatar } from '../avatar/avatar';
     aria-haspopup="dialog"
     (click)="pressed.emit($any($event.currentTarget))"
   >
-    <app-avatar [name]="service.account()?.name ?? null" />
+    <app-avatar [name]="service.account()?.name ?? null" [hue]="service.account()?.hue" />
     <span
       class="account-button__name"
       [class.account-button__name--hidden]="compact()"

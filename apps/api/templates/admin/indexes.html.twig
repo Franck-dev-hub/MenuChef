@@ -1,0 +1,50 @@
+{% extends 'admin/layout.html.twig' %}
+{% import 'admin/macros.html.twig' as ui %}
+
+{% block title 'Search index' %}
+
+{% block body %}
+    {% if states is null %}
+        <div class="notice notice--danger" role="alert">{{ admin_icon('triangle-alert') }}<span class="notice__text">Meilisearch does not answer.</span></div>
+    {% elseif states is empty %}
+        <section class="empty">
+            {{ admin_icon('database') }}
+            <h2 class="empty__title">No index yet</h2>
+            <span class="layout__muted">The app has no content to search.</span>
+        </section>
+    {% else %}
+        <div class="card card--scroll">
+            <table class="table table--cards">
+                <thead class="table__heads">
+                    <tr>
+                        <th class="table__head" scope="col">Index</th>
+                        <th class="table__head table__head--number" scope="col">In the index</th>
+                        <th class="table__head table__head--number" scope="col">In the database</th>
+                        {% for head in ['State', 'Last update', 'Actions'] %}<th class="table__head" scope="col">{{ head }}</th>{% endfor %}
+                    </tr>
+                </thead>
+                <tbody class="table__body">
+                    {% for state in states %}
+                        {% set missing = state.stored - state.indexed %}
+                        <tr class="table__row">
+                            <th class="table__cell table__cell--title" scope="row">{{ state.label }}</th>
+                            <td class="table__cell table__cell--number" data-label="In the index">{{ state.indexed|number_format }}</td>
+                            <td class="table__cell table__cell--number" data-label="In the database">{{ state.stored|number_format }}</td>
+                            <td class="table__cell" data-label="State">
+                                {%- if state.busy %}{{ ui.badge('Updating', 'accent') }}
+                                {%- elseif missing == 0 %}{{ ui.badge('Up to date', 'success') }}
+                                {%- else %}{{ ui.badge(missing|abs|number_format ~ (missing > 0 ? ' missing' : ' too many'), 'warning') }}{% endif -%}
+                            </td>
+                            <td class="table__cell table__cell--line" data-label="Last update">{{ ui.date(state.updatedAt) }}</td>
+                            <td class="table__cell table__cell--actions">
+                                <form method="post" action="{{ path('admin_indexes_rebuild', {uid: state.uid}) }}">
+                                    <button class="button button--small" type="submit">{{ admin_icon('rotate-cw') }}Rebuild<span class="layout__hidden"> {{ state.label }}</span></button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

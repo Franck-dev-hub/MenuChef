@@ -3,6 +3,11 @@
   @for (item of toast.toasts(); track item.id) {
     <li class="toasts__item" [class]="'toasts__item--' + item.tone">
       <p class="toasts__message">{{ item.message }}</p>
+      @if (item.action; as action) {
+        <button class="toasts__action" type="button" (click)="run(item.id, action)">
+          {{ action.label }}
+        </button>
+      }
       <button
         class="toasts__dismiss"
         type="button"

@@ -31,11 +31,12 @@
   "fields": {
     "title": "Fields",
     "name": "Name",
-    "nameHint": "A plain value, echoed below.",
+    "nameHint": "Plain value",
     "email": "Email",
-    "emailHint": "A FormControl: leave it empty or invalid, then move on.",
+    "emailHint": "Form control",
     "emailError": "Enter a valid email address.",
     "password": "Password",
+    "passwordHint": "With an error",
     "passwordError": "11 characters missing.",
     "disabled": "Disabled",
     "disabledValue": "Read only for now"
@@ -46,16 +47,31 @@
     "raised": "Raised card",
     "body": "A heading, a body and a footer for actions.",
     "bare": "A card with a body only.",
+    "teaser": "Teaser",
+    "teaserBody": "The place of a section or a filter not built yet.",
     "action": "Open"
+  },
+  "sections": {
+    "title": "Settings sections",
+    "heading": "Display",
+    "density": "Density",
+    "comfortable": "Comfortable",
+    "compact": "Compact",
+    "export": "Your data",
+    "action": "Export",
+    "note": "A stacked row takes the whole width"
+  },
+  "avatars": {
+    "title": "Avatars"
   },
   "dialog": {
     "title": "Dialog",
     "open": "Open the dialog",
-    "heading": "Delete this recipe?",
-    "body": "Escape, a click on the backdrop or the close button dismisses it.",
+    "heading": "Remove this card?",
+    "body": "Escape, the backdrop or the cross closes it.",
     "cancel": "Cancel",
-    "confirm": "Delete",
-    "done": "The recipe is deleted."
+    "confirm": "Remove",
+    "done": "The card is removed."
   },
   "toasts": {
     "title": "Toasts",

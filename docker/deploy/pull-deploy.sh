@@ -2,8 +2,9 @@
 #######################################
 # Deploys the prod or preprod stack when the api image tagged :prod or :preprod
 # changes on the registry: backs up the database, checks out its git tag, pulls
-# the images, restarts the stack, probes /health and reports to Telegram. Run by
-# launchd every 5 minutes, see docs/base/deployment.md.
+# the images, restarts the stack, probes /health and reports to Telegram. Also
+# refreshes the files of /downloads/ and builds the macOS app. Run by launchd
+# every 5 minutes, see docs/base/deployment.md.
 # Globals:
 #   DEPLOY_TARGET   prod (default) or preprod: the watched tag, the compose project
 #                   and every default path below.
@@ -39,28 +40,16 @@ source "$LIB/registry.sh"
 source "$LIB/notify.sh"
 # shellcheck source=lib/release.sh
 source "$LIB/release.sh"
+# shellcheck source=lib/downloads.sh
+source "$LIB/downloads.sh"
+# shellcheck source=lib/macos.sh
+source "$LIB/macos.sh"
 
-readonly SLUG=menuchef
 readonly DEPLOY_TARGET="${DEPLOY_TARGET:-prod}"
-case "$DEPLOY_TARGET" in
-    prod)
-        readonly NAME=$SLUG
-        readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD"
-        ;;
-    preprod)
-        readonly NAME=$SLUG-preprod
-        readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD PREPROD_AUTH_USER PREPROD_AUTH_HASH"
-        ;;
-    *)
-        err "DEPLOY_TARGET must be prod or preprod, not ${DEPLOY_TARGET}"
-        exit 1
-        ;;
-esac
-readonly SECRETS_FILE=".env.${DEPLOY_TARGET}.local"
+set_target
 readonly WATCHED_TAG=$DEPLOY_TARGET
 readonly DEPLOY_DIR="${DEPLOY_DIR:-$HOME/Server/$NAME}"
 readonly BACKUP_DIR="${BACKUP_DIR:-$HOME/Server/backups/$NAME}"
-readonly DEPLOY_ENV_FILE="${DEPLOY_ENV_FILE:-$HOME/.config/$SLUG-deploy/env}"
 readonly DRY_RUN="${DRY_RUN:-0}"
 readonly STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/$NAME-deploy"
 readonly SERVICES="api frontend"
@@ -81,12 +70,7 @@ main() {
     REGISTRY_HOST=$(env_value .env DOCKER_REGISTRY)
     REGISTRY_NAMESPACE=${REGISTRY_HOST#*/}
     REGISTRY_HOST=${REGISTRY_HOST%%/*}
-    TELEGRAM_BOT_TOKEN="${TELEGRAM_BOT_TOKEN:-}"
-    TELEGRAM_CHAT_ID="${TELEGRAM_CHAT_ID:-}"
-    if [[ -f "$DEPLOY_ENV_FILE" ]]; then
-        [[ -n "$TELEGRAM_BOT_TOKEN" ]] || TELEGRAM_BOT_TOKEN=$(env_value "$DEPLOY_ENV_FILE" TELEGRAM_BOT_TOKEN)
-        [[ -n "$TELEGRAM_CHAT_ID" ]] || TELEGRAM_CHAT_ID=$(env_value "$DEPLOY_ENV_FILE" TELEGRAM_CHAT_ID)
-    fi
+    read_telegram
     DEPLOYED_REF=""
 
     if [[ "${DEMO:-0}" == 1 ]]; then
@@ -106,6 +90,9 @@ main() {
         return 1
     fi
     rm -f "$STATE_DIR/registry-error"
+    # .env.prod leaves the image tag empty for deploy() to pin: these two never start the app.
+    PROJECT_IMAGE_TAG=unpinned refresh_downloads
+    PROJECT_IMAGE_TAG=unpinned build_macos
 
     deployed=$(cat "$STATE_DIR/deployed" 2>/dev/null || true)
     failed=$(cat "$STATE_DIR/failed" 2>/dev/null || true)

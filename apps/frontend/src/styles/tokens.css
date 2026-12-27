@@ -12,6 +12,8 @@
   --line: #7d8796;
   --line-soft: #dde1e6;
   --hover: rgb(27 34 48 / 0.07);
+  /* Hover draws an edge, never a fill: a filled hover reads as a selection. */
+  --hover-edge: var(--accent);
   --action: #1b2230;
   --on-action: #ffffff;
   --action-hover: #2e3747;
@@ -27,6 +29,8 @@
   --warning: #a3480b;
   --warning-soft: #fbeadb;
   --danger: #b0262d;
+  /* GitHub's danger zone red: the edge of what cannot be undone. */
+  --danger-edge: #d1242f;
   --danger-soft: #fae3e4;
   --scrim: rgb(27 34 48 / 0.48);
   --shadow-overlay: 0 12px 32px rgb(17 19 24 / 0.16);
@@ -94,6 +98,7 @@
   --warning: #f5a35c;
   --warning-soft: #3a2818;
   --danger: #ff7a7f;
+  --danger-edge: #da3633;
   --danger-soft: #3d1f24;
   --scrim: rgb(5 7 10 / 0.72);
   --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);

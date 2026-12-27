@@ -8,10 +8,20 @@ import { StyleguidePage } from './styleguide-page';
 describe('StyleguidePage', () => {
   beforeEach(() => {
     localStorage.clear();
+    // jsdom has none, and the teaser waits to be on screen.
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
     TestBed.configureTestingModule({
       imports: translocoTesting({ 'en-GB': {}, 'styleguide/en-GB': styleguide, 'ui/en-GB': ui }),
     });
   });
+
+  afterEach(() => vi.unstubAllGlobals());
 
   async function render() {
     const fixture = TestBed.createComponent(StyleguidePage);
@@ -34,6 +44,8 @@ describe('StyleguidePage', () => {
       styleguide.buttons.title,
       styleguide.fields.title,
       styleguide.cards.title,
+      styleguide.sections.title,
+      styleguide.avatars.title,
       styleguide.dialog.title,
       styleguide.toasts.title,
     ]);
@@ -42,7 +54,9 @@ describe('StyleguidePage', () => {
 
   it('switches the theme', async () => {
     const fixture = await render();
-    const dark = fixture.nativeElement.querySelector('input[value="dark"]') as HTMLInputElement;
+    const dark = [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')].find(
+      (button) => button.textContent?.trim() === styleguide.theme.dark,
+    )!;
 
     dark.click();
     await fixture.whenStable();

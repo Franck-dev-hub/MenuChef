@@ -1,7 +1,7 @@
 {
   "title": "Log in",
   "email": "Email",
-  "emailExample": "Enter your email",
+  "login": "Email or username",
   "submit": "Log in",
   "remember": "Stay logged in",
   "noAccount": "No account yet?",
@@ -10,35 +10,47 @@
     "example": "••••••••••••••••",
     "confirmation": "Confirm password"
   },
+  "code": {
+    "label": "Verification code",
+    "hint": "6-digit code or backup code"
+  },
   "failure": {
-    "invalid_credentials": "Wrong email or password.",
-    "too_many_attempts": "Too many attempts. Try again in 15 minutes.",
-    "unknown": "The request failed. Try again."
+    "invalid_credentials": "Wrong login or password",
+    "too_many_attempts": "Too many attempts, try again in 15 minutes",
+    "account_suspended": "Account suspended, contact us",
+    "invalid_code": "Wrong code, wait for the next one or use a backup code",
+    "unknown": "Something went wrong, try again",
+    "account_paused": "Account paused",
+    "account_deleting": "Deletion scheduled"
   },
   "register": {
     "title": "Create an account",
     "username": "Username",
-    "usernameExample": "Enter your username",
     "submit": "Create my account",
-    "hasAccount": "Already have an account?"
+    "hasAccount": "Already have an account?",
+    "usernameExample": "Ado"
   },
   "errors": {
     "username": {
-      "invalid": "3 to 30 characters: unaccented letters, digits, dot, dash or underscore.",
-      "taken": "This username is taken."
+      "invalid": "3 to 30 characters: A-Z a-z 0-9 . - _",
+      "taken": "Username taken",
+      "same": "Username unchanged"
     },
     "email": {
-      "invalid": "This address is incomplete, for example name@example.com.",
-      "taken": "This address already has an account."
+      "invalid": "Incomplete address",
+      "taken": "Address already used",
+      "same": "Address unchanged",
+      "required": "Email required"
     },
     "password": {
       "too_short": "{missing, plural, one {# character} other {# characters}} missing.",
-      "too_long": "100 characters at most. There are {extra} too many.",
-      "contains_identity": "The password must not contain your username or your email.",
-      "compromised": "This password appears in known leaks. Choose another one."
+      "too_long": "{extra} characters too many",
+      "contains_identity": "Without your username or email",
+      "compromised": "Leaked password, pick another",
+      "unsupported_character": "Not supported: {characters}"
     },
     "confirmation": {
-      "mismatch": "The two passwords differ."
+      "mismatch": "Passwords differ"
     }
   },
   "forgot": {
@@ -47,7 +59,8 @@
     "lead": "Enter your email to reset your password.",
     "submit": "Send the link",
     "sent": "If an account exists for {email}, an email is on its way. The link lasts an hour.",
-    "back": "Back to log in"
+    "back": "Back to log in",
+    "backToSettings": "Back to settings"
   },
   "reset": {
     "title": "New password",
@@ -59,9 +72,153 @@
   },
   "checklist": {
     "length": "16 to 100 characters",
+    "characters": "Common characters",
     "identity": "Without your username or email",
     "match": "The same in both fields",
     "met": "(done)",
-    "todo": "(to do)"
-  }
+    "todo": "(to do)",
+    "refused": "Not supported: {characters}"
+  },
+  "twoFactor": {
+    "section": "Security",
+    "title": "Two-factor authentication",
+    "on": "on",
+    "off": "off",
+    "left": "{count, plural, =0 {No backup code left} one {# backup code left} other {# backup codes left}}",
+    "start": "Turn on",
+    "cancel": "Cancel",
+    "setup": {
+      "scan": "Scan this QR code with your authenticator app",
+      "qr": "QR code",
+      "manual": "Enter manually",
+      "byHand": "Enter this key in your app",
+      "code": "2FA code",
+      "submit": "Confirm"
+    },
+    "backup": {
+      "label": "Backup codes",
+      "lead": "Save these backup codes. Each works once.",
+      "saved": "Done"
+    },
+    "renew": {
+      "lead": "Your current codes will be deleted",
+      "submit": "Generate"
+    },
+    "disable": {
+      "title": "Turn off two-factor authentication",
+      "lead": "Your account will only be protected by your password",
+      "submit": "Turn off"
+    },
+    "failure": {
+      "invalid_code": "Wrong code",
+      "invalid_password": "Wrong password",
+      "too_many_attempts": "Too many attempts, try again in 15 minutes",
+      "already_on": "Already on",
+      "unknown": "Something went wrong, try again"
+    }
+  },
+  "account": {
+    "profile": "Profile",
+    "change": "Change"
+  },
+  "changePassword": {
+    "title": "Change password",
+    "current": "Current password",
+    "submit": "Change password",
+    "done": "Password changed"
+  },
+  "changeEmail": {
+    "title": "Change email",
+    "label": "New email",
+    "submit": "Send the link",
+    "sent": "A link is on its way to {email}"
+  },
+  "confirmEmail": {
+    "title": "New email",
+    "pending": "Checking the link…",
+    "done": "Your email has changed. Log in with the new one.",
+    "invalid_link": "This link no longer works: it expired or was already used.",
+    "taken": "This address already has an account.",
+    "unknown": "Something went wrong, try again"
+  },
+  "strength": {
+    "label": "Strength:",
+    "weak": "weak",
+    "fair": "fair",
+    "good": "good",
+    "strong": "strong"
+  },
+  "changeUsername": {
+    "title": "Change username",
+    "label": "New username",
+    "hint": "3 to 30 characters: A-Z a-z 0-9 . - _",
+    "free": "This username is free",
+    "lead": "You can log in with your username or your email",
+    "submit": "Save",
+    "done": "Username changed"
+  },
+  "avatar": {
+    "edit": "Change the avatar colour",
+    "title": "Avatar colour",
+    "submit": "Save",
+    "done": "Avatar changed",
+    "hues": {
+      "accent": "Accent",
+      "red": "Red",
+      "orange": "Orange",
+      "amber": "Amber",
+      "green": "Green",
+      "teal": "Teal",
+      "blue": "Blue",
+      "violet": "Violet",
+      "pink": "Pink",
+      "custom": "Your own colour"
+    }
+  },
+  "deleteAccount": {
+    "zone": "Danger zone",
+    "title": "Delete the account",
+    "open": "Delete",
+    "warning": "Logging in before cancels it.",
+    "confirm": "Type {username} to confirm",
+    "submit": "Delete",
+    "done": "Deletion scheduled",
+    "failure": {
+      "confirmation": "The username does not match.",
+      "last_admin": "The last admin cannot leave.\nPass the role on first."
+    },
+    "warningTitle": "Deleted in 30 days",
+    "label": "Account deletion"
+  },
+  "pauseAccount": {
+    "title": "Pause the account",
+    "open": "Pause",
+    "text": "Every device is signed out.\nLog in to resume.",
+    "submit": "Pause the account",
+    "done": "Account paused",
+    "label": "Account pause"
+  },
+  "resume": {
+    "account_paused": "Resume",
+    "account_deleting": "Keep the account"
+  },
+  "devices": {
+    "section": "Devices",
+    "web": "Browser",
+    "app": "App",
+    "on": "on {system}",
+    "current": "This device",
+    "seen": "Seen {date}",
+    "signOut": "Sign out",
+    "signOutDevice": "Sign out {device}"
+  },
+  "exportData": {
+    "section": "Your data",
+    "title": "Export your data",
+    "label": "JSON file",
+    "open": "Export",
+    "submit": "Download"
+  },
+  "loginLabel": "Account",
+  "emailExample": "name@example.com"
 }

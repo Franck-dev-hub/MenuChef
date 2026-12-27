@@ -1,35 +1,4 @@
-<header class="landing__masthead">
-  <div class="landing__bar">
-    <a class="landing__brand" [routerLink]="root()"><app-logo />{{ 'app.name' | transloco }}</a>
-    <app-language-menu
-      class="landing__tools"
-      [languages]="languages"
-      [value]="language.language()"
-      [label]="'ui.settings.language' | transloco"
-      (valueChange)="switchLanguage($event)"
-    />
-    <app-theme-toggle
-      [dark]="theme.dark()"
-      [label]="(theme.dark() ? 'landing.theme.light' : 'landing.theme.dark') | transloco"
-      (flip)="toggleTheme()"
-    />
-    <span class="landing__divider" aria-hidden="true"></span>
-    @if (signUp(); as signUp) {
-      <a class="landing__action landing__action--ghost" [routerLink]="signIn()">{{
-        'landing.signIn' | transloco
-      }}</a>
-      <a
-        class="landing__action landing__action--primary landing__action--wide"
-        [routerLink]="signUp"
-        >{{ 'landing.signUp' | transloco }}</a
-      >
-    } @else {
-      <a class="landing__action landing__action--primary" [routerLink]="app()">{{
-        'landing.open' | transloco
-      }}</a>
-    }
-  </div>
-</header>
+<app-site-header />
 
 <div class="landing__main">
   <section class="landing__hero" aria-labelledby="landing-title">
@@ -105,76 +74,117 @@
     <h2 class="landing__block-title" id="landing-platforms">
       {{ 'landing.platforms.title' | transloco }}
     </h2>
-    <ul class="landing__cards landing__cards--three">
-      <li class="landing__card landing__card--platform">
-        <span class="landing__tile"
-          ><app-icon class="landing__tile-icon" [icon]="icons.web"
-        /></span>
-        <h3 class="landing__card-title">{{ 'landing.platforms.web.title' | transloco }}</h3>
-        <p class="landing__card-text">{{ 'landing.platforms.web.text' | transloco }}</p>
-        <div class="landing__card-actions">
+    <!-- t(landing.platforms.formats.exe, landing.platforms.formats.appimage, landing.platforms.formats.deb) -->
+    <!-- t(landing.platforms.formats.rpm, landing.platforms.formats.pacman, landing.platforms.formats.apk) -->
+    <!-- t(landing.platforms.formats.dmg) -->
+    @let linuxChoices = downloads.linuxChoices();
+    @if (downloads.best() || linuxChoices.length) {
+      <div class="landing__get">
+        @if (downloads.best(); as best) {
+          @let system = 'landing.platforms.formats.' + best.format | transloco;
           <a
             class="landing__action landing__action--primary landing__action--pill"
-            [routerLink]="signIn()"
+            [href]="best.url"
+            download
           >
-            {{ 'landing.platforms.web.action' | transloco }}
+            {{ 'landing.platforms.download' | transloco: { system } }}
             <app-icon class="landing__chevron" [icon]="icons.chevron" />
           </a>
-        </div>
-      </li>
-      <li class="landing__card landing__card--platform">
-        <span class="landing__tile landing__tile--wide">
-          @for (system of desktop; track system.key) {
-            <svg class="landing__brand-logo" viewBox="0 0 24 24" aria-hidden="true">
-              <path [attr.d]="logos[system.key]" />
-            </svg>
-          }
-        </span>
-        <h3 class="landing__card-title">{{ 'landing.platforms.desktop.title' | transloco }}</h3>
-        <p class="landing__card-text">{{ 'landing.platforms.desktop.text' | transloco }}</p>
-        <div class="landing__card-actions">
-          @if (desktopReady) {
-            @for (system of desktop; track system.key) {
-              @if (system.url) {
+        } @else {
+          @let system = 'landing.platforms.linux.title' | transloco;
+          <ng-container
+            [ngTemplateOutlet]="formats"
+            [ngTemplateOutletContext]="{
+              $implicit: linuxChoices,
+              label: 'landing.platforms.download' | transloco: { system },
+              kind: 'primary',
+            }"
+          />
+        }
+        @if (!allPlatforms()) {
+          <button
+            class="landing__action landing__action--soft landing__action--pill"
+            type="button"
+            (click)="allPlatforms.set(true)"
+          >
+            {{ 'landing.platforms.all' | transloco }}
+          </button>
+        }
+      </div>
+    }
+    @if (allPlatforms() || (!downloads.best() && !linuxChoices.length)) {
+      <ul class="landing__cards landing__cards--platforms">
+        <li class="landing__card landing__card--platform">
+          <div class="landing__card-head">
+            <span class="landing__tile"
+              ><app-icon class="landing__tile-icon" [icon]="icons.web"
+            /></span>
+            <h3 class="landing__card-title">{{ 'landing.platforms.web.title' | transloco }}</h3>
+          </div>
+          <div class="landing__card-actions">
+            <a
+              class="landing__action landing__action--primary landing__action--pill"
+              [routerLink]="signIn()"
+            >
+              {{ 'landing.platforms.web.action' | transloco }}
+              <app-icon class="landing__chevron" [icon]="icons.chevron" />
+            </a>
+          </div>
+        </li>
+        <!-- t(landing.platforms.android.title, landing.platforms.linux.title) -->
+        <!-- t(landing.platforms.macos.title, landing.platforms.windows.title) -->
+        <!-- t(landing.platforms.files.appimage, landing.platforms.files.deb, landing.platforms.files.rpm) -->
+        <!-- t(landing.platforms.files.pacman, landing.platforms.files.dmg, landing.platforms.files.exe) -->
+        <!-- t(landing.platforms.files.apk) -->
+        @for (system of systems(); track system.key) {
+          <li class="landing__card landing__card--platform">
+            <div class="landing__card-head">
+              <span class="landing__tile">
+                <svg class="landing__brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+                  <path [attr.d]="logos[system.logo]" />
+                </svg>
+              </span>
+              <h3 class="landing__card-title">
+                {{ 'landing.platforms.' + system.key + '.title' | transloco }}
+              </h3>
+            </div>
+            <div class="landing__card-actions">
+              @if (system.files.length === 1) {
                 <a
                   class="landing__action landing__action--outline landing__action--pill"
-                  [href]="system.url"
-                  >{{ system.name }}</a
+                  [href]="system.files[0].url"
+                  download
+                  >{{ 'landing.platforms.get' | transloco }}</a
                 >
+              } @else if (system.files.length > 1) {
+                <ng-container
+                  [ngTemplateOutlet]="formats"
+                  [ngTemplateOutletContext]="{
+                    $implicit: system.files,
+                    label: 'landing.platforms.get' | transloco,
+                    kind: 'outline',
+                  }"
+                />
+              } @else if (system.key === 'android' && playStore) {
+                <a
+                  class="landing__action landing__action--outline landing__action--pill"
+                  [href]="playStore"
+                  >{{ 'landing.platforms.android.action' | transloco }}</a
+                >
+              } @else {
+                <span class="landing__soon">{{ 'landing.platforms.soon' | transloco }}</span>
               }
-            }
-          } @else {
-            <span class="landing__soon">{{ 'landing.platforms.soon' | transloco }}</span>
-          }
-        </div>
-      </li>
-      <li class="landing__card landing__card--platform">
-        <span class="landing__tile">
-          <svg class="landing__brand-logo" viewBox="0 0 24 24" aria-hidden="true">
-            <path [attr.d]="logos.android" />
-          </svg>
-        </span>
-        <h3 class="landing__card-title">{{ 'landing.platforms.android.title' | transloco }}</h3>
-        <p class="landing__card-text">{{ 'landing.platforms.android.text' | transloco }}</p>
-        <div class="landing__card-actions">
-          @if (downloads.android) {
-            <a
-              class="landing__action landing__action--outline landing__action--pill"
-              [href]="downloads.android"
-              >{{ 'landing.platforms.android.action' | transloco }}</a
-            >
-          } @else {
-            <span class="landing__soon">{{ 'landing.platforms.soon' | transloco }}</span>
-          }
-        </div>
-      </li>
-    </ul>
+            </div>
+          </li>
+        }
+      </ul>
+    }
   </section>
 </div>
 
 <footer class="landing__footer">
   <!-- t(legal.legal-notice.title, legal.terms.title, legal.privacy.title) -->
-  <!-- t(legal.cookies.title, legal.faq.title, legal.contact.title) -->
+  <!-- t(legal.cookies.title, legal.faq.title, legal.contact.title, legal.accessibility.title) -->
   <nav class="landing__legal" [attr.aria-label]="'landing.footer' | transloco">
     @for (page of legalPages; track page) {
       <a class="landing__legal-link" [routerLink]="[...root(), 'legal', page]">{{
@@ -183,3 +193,22 @@
     }
   </nav>
 </footer>
+
+<!-- The formats of one system, behind a single button. -->
+<ng-template #formats let-files let-label="label" let-kind="kind">
+  <details class="landing__menu" (toggle)="placeMenu($event)">
+    <summary class="landing__action landing__action--{{ kind }} landing__action--pill">
+      {{ label }}
+      <app-icon class="landing__chevron" [icon]="icons.chevron" />
+    </summary>
+    <ul class="landing__menu-list">
+      @for (file of files; track file.format) {
+        <li>
+          <a class="landing__menu-item" [href]="file.url" download>{{
+            'landing.platforms.files.' + file.format | transloco
+          }}</a>
+        </li>
+      }
+    </ul>
+  </details>
+</ng-template>

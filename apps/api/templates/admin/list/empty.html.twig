@@ -1,0 +1,10 @@
+{# nothing: the title of a list with no row at all, noMatch: when a filter hides them. #}
+{% set filtered = list.request.isFiltered %}
+<section class="empty">
+    {{ admin_icon(filtered ? 'search' : 'inbox') }}
+    <h2 class="empty__title">{{ filtered ? noMatch : nothing }}</h2>
+    {% if filtered %}
+        <span class="layout__muted">Change a filter, or clear them all.</span>
+        <a class="button" href="{{ app.request.pathInfo }}">Clear filters</a>
+    {% endif %}
+</section>

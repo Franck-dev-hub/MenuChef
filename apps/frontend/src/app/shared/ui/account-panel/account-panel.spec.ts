@@ -8,7 +8,7 @@ import { AccountPanel, PULL_TO_CLOSE } from './account-panel';
 
 @Component({
   imports: [AccountPanel],
-  template: `<app-account-panel name="Menu Chef" />`,
+  template: `<app-account-panel name="Sample App" />`,
 })
 class Host {
   readonly panel = viewChild.required(AccountPanel);
@@ -72,11 +72,10 @@ describe('AccountPanel', () => {
     grip.dispatchEvent(new MouseEvent('pointermove', { clientY: 100 + distance, bubbles: true }));
   }
 
-  it('shows the settings and the version, and no sign out without an account', async () => {
+  it('shows the settings, and no sign out without an account', async () => {
     const { element } = await opened();
 
     expect(element.textContent).toContain(en.settings.title);
-    expect(element.textContent).toContain(en.account.version.replace('{version}', 'dev'));
     expect(element.textContent).not.toContain(en.account.signOut);
   });
 

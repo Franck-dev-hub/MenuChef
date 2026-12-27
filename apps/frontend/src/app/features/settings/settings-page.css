@@ -1,8 +1,11 @@
+/* As narrow as the rows allow: a label far from its control reads as two unrelated things. */
 .settings {
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  max-width: 32rem;
+  gap: var(--space-4);
 }
 
 .settings__title {
@@ -14,18 +17,4 @@
   line-height: 2.25rem;
   font-weight: 720;
   letter-spacing: -0.01em;
-}
-
-.settings__group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.settings__label {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: var(--text-caption);
-  line-height: 1.125rem;
-  font-weight: 600;
 }

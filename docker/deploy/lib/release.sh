@@ -88,6 +88,8 @@ deploy() {
     compose pull -q || return 1
     log "Starting the stack"
     compose up -d --remove-orphans || return 1
+    # Compose does not see a change inside the mounted Caddyfiles: Caddy would keep its old rules.
+    compose restart -t 5 caddy || return 1
 
     log "Waiting for /health"
     if ! wait_for_health; then

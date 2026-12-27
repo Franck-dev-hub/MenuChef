@@ -49,12 +49,11 @@ function docker(): void
     }
     array_push($args, '--build-arg', 'USER='.$env['PROJECT_NAME']);
 
+    $tree = tree();
     foreach (IMAGES as $name => [$file, $target]) {
         io()->section('Docker build ('.$name.')');
         $command = ['docker', 'build', '-f', $file, ...$args, ...(null === $target ? [] : ['--target', $target]), '-t', $env['PROJECT_NAME'].'/'.$name.':local'];
-        if (is_dir(\root().'/.git') && '' !== trim(capture(['git', 'rev-parse', '--verify', '-q', 'HEAD'], context: \Castor\context()->withAllowFailure()))) {
-            // The CI checkout has no gitignored files, so a local context can hide a broken build.
-            $tree = trim(capture(['git', 'stash', 'create'])) ?: 'HEAD';
+        if (null !== $tree) {
             run(\sprintf('git archive %s | %s -', $tree, implode(' ', array_map(escapeshellarg(...), $command))));
         } else {
             run([...$command, '.']);
@@ -62,6 +61,29 @@ function docker(): void
     }
 
     io()->success('Docker images built.');
+}
+
+// The working tree as the CI would check it out: a local context holds gitignored files, which can hide a broken build.
+function tree(): ?string
+{
+    // A file, not a folder, in a git worktree.
+    if (!file_exists(\root().'/.git')) {
+        return null;
+    }
+    // A scratch index: new files are in the tree, and nothing gets staged.
+    $index = sys_get_temp_dir().'/index-'.bin2hex(random_bytes(6));
+    $current = trim(capture(['git', 'rev-parse', '--path-format=absolute', '--git-path', 'index']));
+    if (is_file($current)) {
+        copy($current, $index);
+    }
+    $context = \Castor\context()->withEnvironment(['GIT_INDEX_FILE' => $index]);
+    try {
+        run(['git', 'add', '--all'], context: $context);
+
+        return trim(capture(['git', 'write-tree'], context: $context));
+    } finally {
+        @unlink($index);
+    }
 }
 
 #[AsTask(name: 'all', description: 'Run every CI check, Docker builds included', aliases: ['ci'])]

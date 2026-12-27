@@ -31,11 +31,12 @@
   "fields": {
     "title": "Champs",
     "name": "Nom",
-    "nameHint": "Une valeur simple, recopiée dessous.",
+    "nameHint": "Valeur simple",
     "email": "E-mail",
-    "emailHint": "Un FormControl : laissez-le vide ou invalide, puis sortez du champ.",
+    "emailHint": "Form control",
     "emailError": "Saisissez une adresse e-mail valide.",
     "password": "Mot de passe",
+    "passwordHint": "Avec une erreur",
     "passwordError": "Il manque 11 caractères.",
     "disabled": "Désactivé",
     "disabledValue": "En lecture seule pour l’instant"
@@ -46,16 +47,31 @@
     "raised": "Carte en relief",
     "body": "Un titre, un corps et un pied pour les actions.",
     "bare": "Une carte avec un corps seulement.",
+    "teaser": "Teasing",
+    "teaserBody": "La place d'une section ou d'un filtre pas encore construit.",
     "action": "Ouvrir"
+  },
+  "sections": {
+    "title": "Sections de réglages",
+    "heading": "Affichage",
+    "density": "Densité",
+    "comfortable": "Confortable",
+    "compact": "Compacte",
+    "export": "Vos données",
+    "action": "Exporter",
+    "note": "Une ligne empilée prend toute la largeur"
+  },
+  "avatars": {
+    "title": "Avatars"
   },
   "dialog": {
     "title": "Boîte de dialogue",
     "open": "Ouvrir la boîte de dialogue",
-    "heading": "Supprimer cette recette ?",
-    "body": "Échap, un clic sur le fond ou le bouton de fermeture la ferme.",
+    "heading": "Retirer cette carte ?",
+    "body": "Échap, le fond ou la croix la ferme.",
     "cancel": "Annuler",
-    "confirm": "Supprimer",
-    "done": "La recette est supprimée."
+    "confirm": "Retirer",
+    "done": "La carte est retirée."
   },
   "toasts": {
     "title": "Notifications",

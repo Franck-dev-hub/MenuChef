@@ -32,12 +32,13 @@ export interface LanguageChoice {
   template: `<button
       class="language-menu__trigger"
       type="button"
-      [attr.aria-label]="label()"
       [attr.aria-expanded]="open()"
       aria-controls="language-menu-list"
       (click)="open.set(!open())"
     >
       <app-icon class="language-menu__icon" [icon]="globe" />
+      <!-- The visible code stays in the name: WCAG 2.5.3. -->
+      <span class="visually-hidden">{{ label() }}</span>
       <span class="language-menu__code">{{ code() }}</span>
       <app-icon class="language-menu__chevron" [icon]="chevron" />
     </button>
@@ -136,7 +137,7 @@ export interface LanguageChoice {
     @media (hover: hover) {
       .language-menu__trigger:hover,
       .language-menu__choice:hover {
-        background: var(--hover);
+        box-shadow: inset 0 0 0 1px var(--hover-edge);
         color: var(--ink);
       }
     }

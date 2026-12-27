@@ -1,0 +1,36 @@
+{% import 'admin/macros.html.twig' as ui %}
+{% set name = user.username %}
+{{ ui.confirm('reset', 'Send a reset link to ' ~ name ~ '?', 'It goes to ' ~ user.email ~ ' and works for one hour.', 'Send the link', path('admin_user_send_reset_link', id)) }}
+{{ ui.confirm('sign-out', 'Sign ' ~ name ~ ' out everywhere?', 'Every browser and app of the account has to log in again.', 'Sign out', path('admin_user_end_sessions', id)) }}
+{{ ui.confirm('suspend', 'Suspend ' ~ name ~ '?', 'The account is signed out at once and cannot log in.', 'Suspend', path('admin_user_suspend', id), 'danger') }}
+{{ ui.confirm('two-factor', 'Turn off the 2FA of ' ~ name ~ '?', 'The account logs in with its password alone, and can turn 2FA on again.', 'Turn off 2FA', path('admin_user_remove_two_factor', id), 'danger') }}
+
+<dialog class="dialog" id="roles" aria-labelledby="roles-title">
+    <form class="dialog__form" method="post" action="{{ path('admin_user_roles', id) }}" name="roles">
+        <h2 class="dialog__title" id="roles-title">Roles of {{ name }}</h2>
+        <label class="check">
+            <input class="check__box" type="checkbox" name="admin" value="1"{% if account.isAdmin %} checked{% endif %}>
+            <span><strong class="layout__strong">Admin</strong><span class="layout__muted">Opens the back office, once 2FA is on</span></span>
+        </label>
+        <p class="dialog__text">Saving signs the account out everywhere.</p>
+        <div class="dialog__actions">
+            <button class="button" type="button" data-dialog-close>Cancel</button>
+            <button class="button button--accent" type="submit">Save roles</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog class="dialog" id="delete" aria-labelledby="delete-title">
+    <form class="dialog__form" method="post" action="{{ path('admin_user_delete', id) }}">
+        <h2 class="dialog__title" id="delete-title">Delete {{ name }}?</h2>
+        <p class="dialog__text">The account and its data go for good. It cannot be undone.</p>
+        <div class="field field--stacked">
+            <label class="field__label" for="delete-username">Type {{ name }} to confirm</label>
+            <input class="field__control" id="delete-username" name="username" autocomplete="off" autocapitalize="off" spellcheck="false" required data-expect="{{ name }}">
+        </div>
+        <div class="dialog__actions">
+            <button class="button" type="button" data-dialog-close>Cancel</button>
+            <button class="button button--danger" type="submit" data-expect-submit>{{ admin_icon('trash') }}Delete</button>
+        </div>
+    </form>
+</dialog>

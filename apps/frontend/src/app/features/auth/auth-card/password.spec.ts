@@ -1,4 +1,4 @@
-import { containsIdentity, passwordError } from './password';
+import { containsIdentity, passwordError, unsupportedCharacters } from './password';
 
 describe('password rules', () => {
   it('refuses the username, the email and its local part, whatever the case', () => {
@@ -9,6 +9,15 @@ describe('password rules', () => {
 
   it('ignores parts under 4 characters, like the API', () => {
     expect(containsIdentity('une phrase avec bob dedans', 'bob', 'bob@x.fr')).toBe(false);
+  });
+
+  it('names each character the API refuses, once', () => {
+    expect(unsupportedCharacters('Éé ç ß ~ \\ {}')).toEqual([]);
+    expect(unsupportedCharacters('un 🙂 et l’autre 🙂')).toEqual(['🙂', '’']);
+    expect(passwordError('une longue phrase 🙂 de passe', [])).toEqual({
+      key: 'auth.errors.password.unsupported_character',
+      params: { characters: '🙂' },
+    });
   });
 
   it('checks the length first, then the identity', () => {

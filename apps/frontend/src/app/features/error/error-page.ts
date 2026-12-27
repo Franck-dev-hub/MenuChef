@@ -5,6 +5,7 @@ import { LucideConstruction } from '@lucide/angular';
 import { AccountService } from '../../core/account/account.service';
 import { ErrorReportService } from '../../core/errors/error-report.service';
 import { LastFailure } from '../../core/http/last-failure.service';
+import { MaintenanceNotice } from '../../core/http/maintenance-notice.service';
 import { LanguageService } from '../../core/i18n/language.service';
 import { AppVersionService } from '../../core/version/app-version.service';
 import { Button } from '../../shared/ui/button/button';
@@ -69,6 +70,17 @@ export class ErrorPage {
   );
   // Maintenance is planned or a restart: nothing to report, only to retry.
   protected readonly reportable = computed(() => this.reports.enabled && this.known() !== '503');
+  protected readonly notice = inject(MaintenanceNotice).notice;
+  protected readonly backAt = computed(() => {
+    const until = this.notice().until;
+
+    return (
+      until &&
+      new Intl.DateTimeFormat(this.language(), { dateStyle: 'long', timeStyle: 'short' }).format(
+        until,
+      )
+    );
+  });
   protected readonly report = signal<ReportState>('idle');
 
   protected reload(): void {

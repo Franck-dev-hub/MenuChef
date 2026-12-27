@@ -1,0 +1,30 @@
+<section class="card{{ mine ? '' : ' card--danger' }}">
+    <div class="card__head"><h2 class="card__title">Danger zone</h2></div>
+    {% if mine %}
+        <p class="card__text">An admin can neither suspend, delete, change the roles nor turn off the 2FA of their own account.</p>
+    {% else %}
+        <div class="zone">
+            {% if user.suspended %}
+                <div><strong class="zone__title">Reactivate the account</strong><span class="layout__muted">It can log in again</span></div>
+                <form method="post" action="{{ path('admin_user_reactivate', id) }}">
+                    <button class="button" type="submit">{{ admin_icon('check') }}Reactivate</button>
+                </form>
+            {% else %}
+                <div><strong class="zone__title">Suspend the account</strong><span class="layout__muted">Signed out at once, cannot log in</span></div>
+                <button class="button button--danger" type="button" data-dialog-open="suspend">{{ admin_icon('ban') }}Suspend</button>
+            {% endif %}
+        </div>
+        <div class="zone">
+            {% if account.twoFactor %}
+                <div><strong class="zone__title">Turn off 2FA</strong><span class="layout__muted">For a lost phone and lost backup codes</span></div>
+                <button class="button button--danger" type="button" data-dialog-open="two-factor">{{ admin_icon('smartphone') }}Turn off 2FA</button>
+            {% else %}
+                <div><strong class="zone__title">Two-factor is off</strong><span class="layout__muted">Nothing to turn off</span></div>
+            {% endif %}
+        </div>
+        <div class="zone">
+            <div><strong class="zone__title">Delete the account</strong><span class="layout__muted">It cannot be undone</span></div>
+            <button class="button button--danger" type="button" data-dialog-open="delete">{{ admin_icon('trash') }}Delete</button>
+        </div>
+    {% endif %}
+</section>

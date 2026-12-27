@@ -3,9 +3,10 @@ import { provideRouter } from '@angular/router';
 import { DEFAULT_LANGUAGE } from '../../core/i18n/languages';
 import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
 import en from '../../../../public/i18n/ui/fr.json';
+import { MaintenanceNotice, Notice } from '../../core/http/maintenance-notice.service';
 import { ErrorPage } from './error-page';
 
-function render(code?: string): HTMLElement {
+function render(code?: string, notice?: Notice): HTMLElement {
   TestBed.configureTestingModule({
     imports: [
       ErrorPage,
@@ -13,6 +14,9 @@ function render(code?: string): HTMLElement {
     ],
     providers: [provideRouter([]), ...translocoTestingProviders],
   });
+  if (notice) {
+    TestBed.inject(MaintenanceNotice).notice.set(notice);
+  }
   const fixture = TestBed.createComponent(ErrorPage);
   if (code) {
     fixture.componentRef.setInput('code', code);
@@ -41,5 +45,16 @@ describe('ErrorPage', () => {
     expect(page.querySelectorAll('button.button')).toHaveLength(1);
     expect(page.querySelector('.status-page__code')).toBeNull();
     expect(page.querySelector('.status-page__glyph')).not.toBeNull();
+    expect(page.querySelector('.error-page__notice')).toBeNull();
+  });
+
+  it('shows the message and the return time of the maintenance, as text', () => {
+    const page = render('503', {
+      message: '<b>New pages</b>',
+      until: new Date(2026, 11, 24, 9, 0),
+    });
+
+    expect(page.querySelector('.status-page__text')?.textContent).toContain('<b>New pages</b>');
+    expect(page.querySelector('.error-page__notice')?.textContent).toContain('2026');
   });
 });

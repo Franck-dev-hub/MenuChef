@@ -1,0 +1,47 @@
+@if (user(); as user) {
+  <div class="settings-section__row">
+    <span class="settings-section__label">{{ 'auth.register.username' | transloco }}</span>
+    <span class="account-dialog__end">
+      <span class="account-dialog__value">{{ user.username }}</span>
+      <app-button variant="secondary" (click)="open()">{{
+        'auth.account.change' | transloco
+      }}</app-button>
+    </span>
+  </div>
+}
+
+<!-- t(auth.errors.username.invalid, auth.errors.username.taken, auth.errors.username.same) -->
+<!-- t(auth.failure.too_many_attempts, auth.failure.unknown) -->
+<app-dialog
+  [heading]="'auth.changeUsername.title' | transloco"
+  [open]="opened()"
+  (openChange)="$event || close()"
+>
+  @if (opened()) {
+    <form class="account-dialog" novalidate (ngSubmit)="submit()">
+      @let errorKey = error();
+      <app-field
+        autocomplete="username"
+        required
+        [icon]="icon"
+        [label]="'auth.changeUsername.label' | transloco"
+        [hint]="
+          verdict() === ''
+            ? ('auth.changeUsername.free' | transloco)
+            : ('auth.changeUsername.hint' | transloco)
+        "
+        [error]="errorKey ? (errorKey | transloco) : undefined"
+        [(value)]="username"
+      />
+      <p class="account-dialog__text">{{ 'auth.changeUsername.lead' | transloco }}</p>
+      <div class="account-dialog__actions">
+        <app-button variant="ghost" (click)="close()">{{
+          'auth.twoFactor.cancel' | transloco
+        }}</app-button>
+        <app-button type="submit" [disabled]="pending() || verdict() !== ''">
+          {{ 'auth.changeUsername.submit' | transloco }}
+        </app-button>
+      </div>
+    </form>
+  }
+</app-dialog>

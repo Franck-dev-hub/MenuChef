@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope, translateObjectSignal } from '@jsverse/transloco';
 import { LucideChevronLeft } from '@lucide/angular';
 import { AccountService } from '../../core/account/account.service';
+import { AudienceSection } from '../../core/legal/audience-section';
 import { LanguageService } from '../../core/i18n/language.service';
 import { Icon } from '../../shared/ui/icon/icon';
 
@@ -17,11 +18,11 @@ interface LegalText {
 
 @Component({
   selector: 'app-legal-page',
-  imports: [RouterLink, TranslocoPipe, Icon],
+  imports: [RouterLink, TranslocoPipe, Icon, AudienceSection],
   providers: [provideTranslocoScope('ui', 'legal')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<!-- Read as objects, which the key check cannot see. -->
-    <!-- t(legal.legal-notice.updated, legal.legal-notice.sections, legal.terms.updated, legal.terms.sections, legal.privacy.updated, legal.privacy.sections, legal.cookies.updated, legal.cookies.sections, legal.faq.sections, legal.contact.sections) -->
+    <!-- t(legal.legal-notice.updated, legal.legal-notice.sections, legal.terms.updated, legal.terms.sections, legal.privacy.updated, legal.privacy.sections, legal.cookies.updated, legal.cookies.sections, legal.accessibility.updated, legal.accessibility.sections, legal.faq.sections, legal.contact.sections) -->
     <article class="legal-page">
       <a
         class="legal-page__back"
@@ -41,10 +42,14 @@ interface LegalText {
           <p class="legal-page__text">{{ paragraph }}</p>
         }
       }
+      @if (page() === 'cookies') {
+        <app-audience-section />
+      }
     </article>`,
   styles: `
     .legal-page {
-      max-width: 40rem;
+      max-width: 48rem;
+      margin-inline: auto;
       padding-top: var(--space-4);
     }
 
@@ -87,6 +92,8 @@ interface LegalText {
     .legal-page__text {
       margin: 0 0 var(--space-3);
       color: var(--ink-soft);
+      /* An email or a URL may be wider than a phone. */
+      overflow-wrap: anywhere;
     }
   `,
 })

@@ -1,0 +1,5 @@
+# Prod and preprod: /admin answers only the addresses of .env.prod.local, none while it is empty.
+services:
+  caddy:
+    environment:
+      ADMIN_ALLOWED_IPS: ${ADMIN_ALLOWED_IPS:-}

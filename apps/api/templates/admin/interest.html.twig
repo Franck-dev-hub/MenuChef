@@ -1,0 +1,48 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title 'Feature interest' %}
+
+{% block body %}
+    {% if features %}
+        <div class="card card--scroll">
+            <table class="table table--cards">
+                <thead class="table__heads">
+                    <tr>
+                        <th class="table__head" scope="col">Feature</th>
+                        <th class="table__head" scope="col">Page</th>
+                        {% for head in ['Views', 'Users', 'Interested', 'Not interested'] %}<th class="table__head table__head--number" scope="col">{{ head }}</th>{% endfor %}
+                        <th class="table__head" scope="col">Interest rate</th>
+                        <th class="table__head table__head--number" scope="col">Yes among answers</th>
+                    </tr>
+                </thead>
+                <tbody class="table__body">
+                    {% for feature, total in features %}
+                        {% for page, counts in total.pages|length > 1 ? {'All pages': total}|merge(total.pages) : total.pages %}
+                            {% set percent = (counts.rate * 100)|round %}
+                            <tr class="table__row{{ loop.first ? ' table__row--total' }}">
+                                <th class="table__cell table__cell--title" scope="row">
+                                    {%- if loop.first %}{{ feature }}{% else %}<span class="layout__muted">{{ feature }}</span>{% endif -%}
+                                </th>
+                                <td class="table__cell" data-label="Page">{{ page }}</td>
+                                <td class="table__cell table__cell--number" data-label="Views">{{ counts.views|number_format }}</td>
+                                <td class="table__cell table__cell--number" data-label="Users">{{ counts.users|number_format }}</td>
+                                <td class="table__cell table__cell--number" data-label="Interested">{{ counts.interested|number_format }}</td>
+                                <td class="table__cell table__cell--number" data-label="Not interested">{{ counts.notInterested|number_format }}</td>
+                                <td class="table__cell" data-label="Interest rate">
+                                    <span class="rate" style="--rate: {{ percent }}%"><span class="rate__bar" aria-hidden="true"></span><span class="rate__value">{{ percent }}%</span></span>
+                                </td>
+                                <td class="table__cell table__cell--number" data-label="Yes among answers">{{ counts.approval is null ? '-' : (counts.approval * 100)|round ~ '%' }}</td>
+                            </tr>
+                        {% endfor %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <section class="empty">
+            {{ admin_icon('heart') }}
+            <h2 class="empty__title">No view yet</h2>
+            <span class="layout__muted">A feature shows up here at its first view in the app.</span>
+        </section>
+    {% endif %}
+{% endblock %}

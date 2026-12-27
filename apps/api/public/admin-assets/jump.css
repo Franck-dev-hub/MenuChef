@@ -1,0 +1,82 @@
+.jump {
+  margin-top: 12vh;
+  padding: 1rem;
+}
+
+.jump__list {
+  max-height: 50vh;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.jump__option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: var(--target);
+  padding: 0 0.75rem;
+  border-radius: var(--radius-control);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.jump__option:hover {
+  background: var(--raised);
+}
+
+.jump__option--on,
+.jump__option--on:hover {
+  background: var(--accent-soft);
+}
+
+.jump__empty {
+  margin: 0;
+  padding: 0 0.75rem;
+  color: var(--muted);
+}
+
+.jump__empty:empty {
+  display: none;
+}
+
+/* In the sidebar, on the line of the menu's links. */
+.jump__open {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: var(--target);
+  padding: 0 0.875rem;
+  overflow: hidden;
+  border: 1px solid var(--side-line);
+  border-radius: 12px;
+  background: none;
+  color: var(--side-muted);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.jump__open:hover {
+  border-color: var(--side-accent);
+}
+
+.jump__label {
+  flex: 1;
+  opacity: var(--side-label, 1);
+}
+
+.jump__keys {
+  font: 500 0.75rem var(--text-family);
+  opacity: var(--side-label, 1);
+}
+
+@media (pointer: coarse) {
+  .jump__keys {
+    display: none;
+  }
+}

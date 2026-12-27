@@ -28,7 +28,7 @@ indent_size = 2
 [apps/api/composer.json]
 indent_size = 4
 
-[apps/frontend/{**.{ts,js,html,css,json},.prettierrc}]
+[apps/frontend/{**.{ts,js,html,css,scss,json},.prettierrc}]
 indent_size = 2
 max_line_length = 100
 

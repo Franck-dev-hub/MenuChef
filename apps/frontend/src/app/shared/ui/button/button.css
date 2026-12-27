@@ -22,7 +22,9 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--duration);
+  transition:
+    box-shadow var(--duration) ease,
+    background-color var(--duration) ease;
 }
 
 .button:disabled {
@@ -58,13 +60,18 @@
 }
 
 @media (hover: hover) {
+  /* A filled button changes its fill: an edge on a solid face looks like a stray line. */
   .button--primary:hover:enabled {
     background: var(--action-hover);
   }
 
   .button--secondary:hover:enabled,
-  .button--ghost:hover:enabled,
+  .button--ghost:hover:enabled {
+    box-shadow: inset 0 0 0 1px var(--hover-edge);
+  }
+
+  /* What cannot be undone keeps its red, even on hover. */
   .button--danger:hover:enabled {
-    background-image: linear-gradient(var(--hover), var(--hover));
+    box-shadow: inset 0 0 0 1px var(--danger-edge);
   }
 }

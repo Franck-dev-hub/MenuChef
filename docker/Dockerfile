@@ -160,6 +160,9 @@ EOF
 
 RUN composer run-script --no-interaction post-install-cmd
 
+# Twig comes with an option: without it the folder is missing, and the copy below would fail.
+RUN mkdir -p templates
+
 RUN find vendor -type d -name ".git" -exec rm -rf {} + 2>/dev/null || true \
     && find vendor -type f \( -name "*.md" -o -name "CHANGELOG*" -o -name "README*" -o -name ".gitignore" -o -name ".gitattributes" -o -name "phpunit.xml*" -o -name "phpstan*" -o -name ".php-cs-fixer*" \) -delete 2>/dev/null || true
 
@@ -174,6 +177,7 @@ COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/config /sources/config
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/public /sources/public
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/src /sources/src
+COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/templates /sources/templates
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/vendor /sources/vendor
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/composer.json /sources/composer.json
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/composer.lock /sources/composer.lock

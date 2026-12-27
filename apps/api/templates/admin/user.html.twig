@@ -1,0 +1,97 @@
+{% extends 'admin/layout.html.twig' %}
+{% import 'admin/macros.html.twig' as ui %}
+
+{% set user = account.user %}
+{% set mine = user.id == app.user.id %}
+{% set id = {id: user.id} %}
+
+{% block title user.username %}
+
+{% block head %}
+    <div class="account">
+        {{ include('admin/avatar.html.twig', {large: true}) }}
+        <div>
+            <h1 class="page-head__title">{{ user.username }} <span class="page-head__id">#{{ user.id }}</span></h1>
+            <span class="layout__badges">{% for badge in account.badges %}{{ ui.badge(badge.label, badge.tone) }}{% endfor %}</span>
+        </div>
+    </div>
+{% endblock %}
+
+{% block actions %}
+    {% if not mine %}<button class="button button--accent" type="button" data-dialog-open="roles">{{ admin_icon('shield') }}Roles</button>{% endif %}
+    <a class="button" href="{{ path('admin_user_export', id) }}" download>{{ admin_icon('download') }}Export data</a>
+    {% if not mine %}
+        {# Disabled, not hidden: no button moves when the account is suspended. #}
+        <button class="button" type="button" data-dialog-open="reset"{% if user.suspended %} disabled title="Not for a suspended account"{% endif %}>{{ admin_icon('mail') }}Send a reset link</button>
+        <button class="button" type="button" data-dialog-open="sign-out">{{ admin_icon('log-out') }}Sign out everywhere</button>
+    {% endif %}
+{% endblock %}
+
+{% block body %}
+    <div class="columns">
+        <div class="layout__stack">
+            <section class="card">
+                <div class="card__head"><h2 class="card__title">Account</h2></div>
+                <dl class="facts">
+                    {{ ui.fact('Username', user.username) }}
+                    {{ ui.fact('Email', user.email) }}
+                    {{ ui.fact('Roles', user.roles|map(role => role|replace({ROLE_: '', _: ' '})|lower|capitalize)|sort|reverse|join(', ')) }}
+                    {{ ui.fact('Two-factor', account.twoFactor ? 'On' : 'Off') }}
+                    {{ ui.fact('Signed up', ui.date(user.createdAt)) }}
+                    {{ ui.fact('Last login', ui.date(user.lastLoginAt)) }}
+                    {% if user.suspendedAt %}{{ ui.fact('Suspended', ui.date(user.suspendedAt)) }}{% endif %}
+                </dl>
+            </section>
+            <section class="card">
+                <div class="card__head"><h2 class="card__title">Devices</h2></div>
+                {% if devices %}
+                    {% for device in devices %}
+                        <div class="zone">
+                            <div><strong class="zone__title">{{ admin_device_name(device) }}</strong><span class="layout__muted">Seen {{ ui.date(device.lastSeenAt) }}</span></div>
+                            {% if not mine %}
+                                <form method="post" action="{{ path('admin_user_sign_out_device', id|merge({device: device.id})) }}">
+                                    <button class="button button--small" type="submit">{{ admin_icon('log-out') }}Sign out<span class="layout__hidden"> of {{ admin_device_name(device) }}</span></button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="card__text">None signed in.</p>
+                {% endif %}
+            </section>
+        </div>
+        <div class="layout__stack">
+            <section class="card">
+                <div class="card__head">
+                    <h2 class="card__title">Security events</h2>
+                    <a class="button" href="{{ path('admin_security', {q: user.email}) }}">See all</a>
+                </div>
+                {% if events %}
+                    <table class="table table--cards table--titled">
+                        <thead class="table__heads">
+                            <tr>{% for head in ['At', 'Event', 'IP'] %}<th class="table__head" scope="col">{{ head }}</th>{% endfor %}</tr>
+                        </thead>
+                        <tbody class="table__body">
+                            {% for event in events %}
+                                {% set label = admin_event(event.type) %}
+                                <tr class="table__row">
+                                    <td class="table__cell" data-label="At">{{ ui.date(event.at) }}</td>
+                                    <td class="table__cell" data-label="Event">{{ ui.badge(label.label, label.tone) }}</td>
+                                    <td class="table__cell" data-label="IP">{{ event.ip }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="card__text">None in the last 90 days.</p>
+                {% endif %}
+            </section>
+            {{ include('admin/account/history.html.twig') }}
+            {{ include('admin/account/danger.html.twig') }}
+        </div>
+    </div>
+{% endblock %}
+
+{% block dialogs %}
+    {% if not mine %}{{ include('admin/account/dialogs.html.twig') }}{% endif %}
+{% endblock %}

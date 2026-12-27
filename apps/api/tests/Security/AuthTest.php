@@ -31,7 +31,7 @@ final class AuthTest extends WebTestCase
 
     public function testLoginOpensASessionAndLogoutClosesIt(): void
     {
-        $this->post('/api/auth/login', ['email' => self::EMAIL, 'password' => self::PASSWORD]);
+        $this->post('/api/auth/login', ['login' => self::EMAIL, 'password' => self::PASSWORD]);
         self::assertResponseIsSuccessful();
 
         $this->client->request('GET', '/api/auth/me');
@@ -48,16 +48,16 @@ final class AuthTest extends WebTestCase
 
     public function testTheEmailIgnoresCase(): void
     {
-        $this->post('/api/auth/login', ['email' => strtoupper(self::EMAIL), 'password' => self::PASSWORD]);
+        $this->post('/api/auth/login', ['login' => strtoupper(self::EMAIL), 'password' => self::PASSWORD]);
 
         self::assertResponseIsSuccessful();
     }
 
     public function testAWrongPasswordGetsTheSameAnswerAsAnUnknownEmail(): void
     {
-        $this->post('/api/auth/login', ['email' => self::EMAIL, 'password' => 'wrong']);
+        $this->post('/api/auth/login', ['login' => self::EMAIL, 'password' => 'wrong']);
         $wrongPassword = $this->client->getResponse()->getContent();
-        $this->post('/api/auth/login', ['email' => 'nobody@example.com', 'password' => 'wrong']);
+        $this->post('/api/auth/login', ['login' => 'nobody@example.com', 'password' => 'wrong']);
 
         self::assertResponseStatusCodeSame(401);
         self::assertSame($wrongPassword, $this->client->getResponse()->getContent());
@@ -65,7 +65,7 @@ final class AuthTest extends WebTestCase
 
     public function testRememberMeSetsACookieThatLogoutClears(): void
     {
-        $this->post('/api/auth/login', ['email' => self::EMAIL, 'password' => self::PASSWORD, '_remember_me' => true]);
+        $this->post('/api/auth/login', ['login' => self::EMAIL, 'password' => self::PASSWORD, '_remember_me' => true]);
         self::assertFalse($this->rememberMe()?->isCleared() ?? true);
 
         $this->post('/api/auth/logout');
@@ -75,14 +75,14 @@ final class AuthTest extends WebTestCase
 
     public function testNoRememberMeCookieUnlessAsked(): void
     {
-        $this->post('/api/auth/login', ['email' => self::EMAIL, 'password' => self::PASSWORD]);
+        $this->post('/api/auth/login', ['login' => self::EMAIL, 'password' => self::PASSWORD]);
 
         self::assertTrue($this->rememberMe()?->isCleared() ?? true);
     }
 
     public function testAWriteFromAnotherSiteIsRefused(): void
     {
-        $this->post('/api/auth/login', ['email' => self::EMAIL, 'password' => self::PASSWORD], ['HTTP_SEC_FETCH_SITE' => 'cross-site']);
+        $this->post('/api/auth/login', ['login' => self::EMAIL, 'password' => self::PASSWORD], ['HTTP_SEC_FETCH_SITE' => 'cross-site']);
 
         self::assertResponseStatusCodeSame(403);
     }

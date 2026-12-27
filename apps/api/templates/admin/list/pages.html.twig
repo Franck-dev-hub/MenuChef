@@ -1,0 +1,14 @@
+<div class="pages">
+    <span class="pages__count" data-live-count>{{ list.total == 0 ? '0 found' : list.first ~ ' to ' ~ list.last ~ ' of ' ~ list.total|number_format }}</span>
+    {% if list.links|length > 1 %}
+        <nav class="pages__links" aria-label="Pages">
+            {% for page in list.links %}
+                {% if page is null %}
+                    <span class="pages__gap" aria-hidden="true">…</span>
+                {% else %}
+                    <a class="button pages__link{{ page == list.page ? ' button--ink' }}" href="?{{ list.request.query|merge({page: page})|url_encode }}" aria-label="Page {{ page }}"{% if page == list.page %} aria-current="page"{% endif %}>{{ page }}</a>
+                {% endif %}
+            {% endfor %}
+        </nav>
+    {% endif %}
+</div>

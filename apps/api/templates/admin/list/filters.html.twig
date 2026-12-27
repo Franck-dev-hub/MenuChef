@@ -1,0 +1,32 @@
+{# search: {label, placeholder}. selects: {name: {label, options: {value: label}}}. sorts: {key: label}. #}
+<form class="filters" method="get" role="search" data-live>
+    <div class="field field--wide">
+        <label class="field__label" for="filter-q">{{ search.label }}</label>
+        <input class="field__control" id="filter-q" type="search" name="q" value="{{ list.request.search }}" placeholder="{{ search.placeholder }}">
+    </div>
+    {% for name, select in selects|default({}) %}
+        <div class="field">
+            <label class="field__label" for="filter-{{ name }}">{{ select.label }}</label>
+            <select class="field__control" id="filter-{{ name }}" name="{{ name }}">
+                <option value="">All</option>
+                {% for value, label in select.options %}
+                    <option value="{{ value }}"{% if list.request.filters[name] == value %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    {% endfor %}
+    {# Shown on a phone only, where the rows become cards and the column heads go. #}
+    <div class="field field--narrow-only">
+        <label class="field__label" for="filter-sort">Sort by</label>
+        <select class="field__control" id="filter-sort" name="sort">
+            {% for key, label in sorts %}
+                {% for value, order in {(key): 'ascending', ('-' ~ key): 'descending'} %}
+                    <option value="{{ value }}"{% if list.request.sortKey == value %} selected{% endif %}>{{ label }}, {{ order }}</option>
+                {% endfor %}
+            {% endfor %}
+        </select>
+    </div>
+    <noscript><button class="button" type="submit">Filter</button></noscript>
+    <a class="button" href="{{ app.request.pathInfo }}">Clear filters</a>
+</form>
+<p class="layout__hidden" role="status" data-live-status></p>

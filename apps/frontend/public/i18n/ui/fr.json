@@ -7,6 +7,7 @@
   },
   "settings": {
     "title": "Réglages",
+    "appearance": "Apparence",
     "language": "Langue",
     "theme": {
       "label": "Thème",
@@ -27,13 +28,20 @@
     "version": "Version {version}"
   },
   "soon": {
-    "text": "Bientôt disponible."
+    "text": "Bientôt disponible.",
+    "interested": "Ça m'intéresse",
+    "notInterested": "Ça ne m'intéresse pas",
+    "saidInterested": "Vous signalez que \"{feature}\" vous intéresse.",
+    "saidNotInterested": "Vous signalez que \"{feature}\" ne vous intéresse pas.",
+    "undo": "Annuler",
+    "failed": "L'envoi a échoué. Réessayez."
   },
   "error": {
     "home": "Retour à l'accueil",
     "retry": "Réessayer",
     "report": "Signaler l'erreur",
     "reported": "Merci, l'erreur est signalée.",
+    "backAt": "Retour prévu : {at}.",
     "reportFailed": "L'envoi a échoué. Réessayez.",
     "400": "Demande invalide",
     "403": "Accès refusé",
@@ -46,6 +54,46 @@
   },
   "about": {
     "title": "À propos",
-    "home": "Accueil"
+    "home": "Accueil",
+    "groups": {
+      "help": "Aide",
+      "legal": "Informations légales"
+    },
+    "pages": {
+      "faq": "Les réponses aux questions courantes",
+      "contact": "Comment nous joindre",
+      "legal-notice": "Qui édite et héberge l'application",
+      "terms": "Les règles d'utilisation",
+      "privacy": "Quelles données sont gardées, et pourquoi",
+      "cookies": "Ce que votre navigateur garde",
+      "accessibility": "Comment l'app reste utilisable par tous"
+    }
+  },
+  "native": {
+    "update": {
+      "ready": "La version {version} est prête.",
+      "available": "La version {version} est disponible.",
+      "later": "Plus tard",
+      "desktop": "Redémarrer",
+      "android": "Installer",
+      "download": "Télécharger"
+    },
+    "changelog": {
+      "title": "Nouveautés",
+      "version": "Version {version}"
+    }
+  },
+  "placeholders": {
+    "lead": "Textes à compléter avant la mise en ligne :",
+    "fold": "Replier le bandeau",
+    "unfold": "Déplier le bandeau"
+  },
+  "skip": "Aller au contenu",
+  "header": {
+    "signIn": "Se connecter",
+    "signUp": "Créer un compte",
+    "open": "Ouvrir l'app",
+    "light": "Passer au thème clair",
+    "dark": "Passer au thème sombre"
   }
 }

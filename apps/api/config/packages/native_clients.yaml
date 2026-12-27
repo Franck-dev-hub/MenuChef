@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../schema.json
+parameters:
+    # The desktop build serves the web app on its own scheme, Capacitor on https://localhost.
+    app.native_origins: ['app://menuchef', 'https://localhost']

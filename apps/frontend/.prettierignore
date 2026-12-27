@@ -3,3 +3,5 @@ dist
 node_modules
 coverage
 pnpm-lock.yaml
+# Filled from the answers to the generator: their length decides the layout Prettier wants.
+public/i18n/legal

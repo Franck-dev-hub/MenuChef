@@ -1,0 +1,134 @@
+/* The forms of the account dialogs: password, email, pause, deletion. */
+.account-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* The fields keep their errors' lines: a tighter gap, so the dialog looks no airier. */
+.account-dialog:has(app-field[reserveError]) {
+  gap: var(--space-2);
+}
+
+.account-dialog__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.account-dialog__link {
+  align-self: flex-start;
+  color: var(--accent);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.account-dialog__text {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.account-dialog__value {
+  overflow: hidden;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+}
+
+.account-dialog__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.account-dialog__lead {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.account-dialog__hint {
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+.account-dialog__warning {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--danger-edge);
+  border-radius: var(--radius-control);
+  background: color-mix(in oklch, var(--danger-edge) 8%, transparent);
+  color: var(--ink);
+}
+
+.account-dialog__warning-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.account-dialog__warning-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.account-dialog__warning-text {
+  margin: 0;
+}
+
+.account-dialog__error {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.account-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* The rows of these components sit straight in the section's list of rows. */
+:host {
+  display: contents;
+}
+
+/* One sentence per line: the texts break with \n. */
+.account-dialog__text,
+.account-dialog__warning-text,
+.account-dialog__error {
+  white-space: pre-line;
+}
+
+/* On a phone, the value goes under its label and the button stays on the right, as the danger zone. */
+@container (max-width: 30rem) {
+  .settings-section__row:has(> .account-dialog__end) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .account-dialog__end {
+    display: contents;
+  }
+
+  .account-dialog__end > .account-dialog__value {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .account-dialog__end > :last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}

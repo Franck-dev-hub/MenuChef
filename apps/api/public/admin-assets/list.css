@@ -1,0 +1,249 @@
+.card {
+  min-width: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.card--scroll {
+  overflow-x: auto;
+}
+
+.card--danger {
+  --title: var(--danger);
+
+  border-color: var(--danger-edge);
+}
+
+.card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.card__title {
+  margin: 0;
+  color: var(--title, var(--ink));
+  font: 600 1.0625rem/1.4 var(--display-family);
+  font-stretch: var(--display-stretch);
+}
+
+.card__text {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  color: var(--muted);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Under a card's title: the title already has the round corners. */
+.table--titled {
+  --head-radius: 0;
+}
+
+.table__head {
+  padding: 0.75rem;
+  background: var(--raised);
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table__head:first-child {
+  border-top-left-radius: var(--head-radius, var(--radius-card));
+}
+
+.table__head:last-child {
+  border-top-right-radius: var(--head-radius, var(--radius-card));
+}
+
+.table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.table__sort:hover {
+  text-decoration: underline;
+}
+
+.table__cell {
+  padding: 0.75rem;
+  border-top: 1px solid var(--line-soft);
+  font-weight: 400;
+  text-align: left;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.table__head--number,
+.table__cell--number {
+  text-align: right;
+}
+
+.table__cell--line {
+  white-space: nowrap;
+}
+
+.table__cell--title {
+  font-weight: 500;
+}
+
+.table__row--total {
+  font-weight: 600;
+}
+
+.table__head:first-child,
+.table__cell:first-child {
+  padding-left: 1.25rem;
+}
+
+.table__head:last-child,
+.table__cell:last-child {
+  padding-right: 1.25rem;
+}
+
+.table__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pages__count {
+  color: var(--muted);
+}
+
+.pages__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pages__link {
+  min-width: var(--target);
+}
+
+.empty {
+  --icon: 2rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3rem 1.5rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  text-align: center;
+}
+
+.empty__title {
+  margin: 0;
+  font: 600 1.0625rem/1.4 var(--display-family);
+  font-stretch: var(--display-stretch);
+}
+
+/* A laptop: the buttons of a row lose their icon before the text wraps. */
+@container (max-width: 66rem) {
+  .table__actions {
+    --icon-display: none;
+  }
+}
+
+/* Too narrow for columns: each row becomes a card, each cell a labelled line. */
+@container (max-width: 56rem) {
+  .field--narrow-only {
+    display: flex;
+  }
+
+  .table--cards,
+  .table--cards .table__body,
+  .table--cards .table__row {
+    display: block;
+  }
+
+  .table--cards .table__heads {
+    display: none;
+  }
+
+  .table--cards .table__row {
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .table--cards .table__row:last-child {
+    border-bottom: 0;
+  }
+
+  .table--cards .table__cell {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem 0;
+    border-top: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .table--cards .table__cell::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+
+  .table--cards .table__cell:empty {
+    display: none;
+  }
+
+  .table--cards .table__cell--title,
+  .table--cards .table__cell--actions {
+    display: block;
+  }
+
+  .table--cards .table__cell--title::before,
+  .table--cards .table__cell--actions::before {
+    content: none;
+  }
+
+  .table__actions {
+    --icon-display: block;
+
+    flex-wrap: wrap;
+    padding-top: 0.375rem;
+  }
+}

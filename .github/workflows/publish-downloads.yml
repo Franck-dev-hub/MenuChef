@@ -1,0 +1,57 @@
+name: Publish downloads
+
+# The files served at /downloads/<name>/ on the prod site: pull-deploy.sh copies this image there.
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: Folder under /downloads/, and the image downloads-<name>
+        required: true
+        type: string
+      artifact:
+        description: Artifact of the calling run that holds the files and their manifest.json
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  versions:
+    name: Versions
+    uses: ./.github/workflows/versions.yml
+
+  image:
+    name: Push downloads-${{ inputs.name }}
+    needs: versions
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ${{ fromJSON(needs.versions.outputs.env).DOCKER_REGISTRY }}/downloads-${{ inputs.name }}
+      CADDY_VERSION: ${{ fromJSON(needs.versions.outputs.env).CADDY_VERSION }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.artifact }}
+          path: files
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GHCR
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # COPY alone needs no emulation: the arm64 image of the Mac mini builds on this runner.
+      - name: Build and push
+        run: |
+          docker buildx build --platform linux/arm64,linux/amd64 --push --build-arg CADDY_VERSION \
+            -t "${IMAGE}:${TAG}" -t "${IMAGE}:prod" -f - files <<'DOCKERFILE'
+          # Caddy for its shell: the prod stack pulls this image anyway.
+          ARG CADDY_VERSION
+          FROM caddy:${CADDY_VERSION}
+          COPY . /downloads/
+          DOCKERFILE

@@ -21,17 +21,27 @@ export class ForgotPasswordPage {
 
   protected readonly language = inject(LanguageService).language;
   protected readonly mailIcon = LucideMail;
-  protected readonly email = signal('');
+  // Reached from the password change in Settings: the account is known, and Settings is the way back.
+  protected readonly signedIn = this.auth.loggedIn;
+  protected readonly email = signal(this.auth.user()?.email ?? '');
   protected readonly pending = signal(false);
   /** The address the link went to: the page says so whether it has an account or not. */
   protected readonly sentTo = signal<string | null>(null);
   protected readonly failure = signal<string | null>(null);
+  protected readonly emailError = signal<string | null>(null);
 
   protected async submit(): Promise<void> {
+    this.failure.set(null);
+    if (this.email().trim() === '') {
+      this.emailError.set('auth.errors.email.required');
+
+      return;
+    }
     this.pending.set(true);
     const outcome = await this.auth.forgot(this.email().trim(), this.language());
     this.pending.set(false);
     this.sentTo.set(outcome.ok ? this.email().trim() : null);
-    this.failure.set(outcome.ok ? null : (outcome.error ?? 'unknown'));
+    this.emailError.set(outcome.ok || !outcome.errors.email ? null : 'auth.errors.email.invalid');
+    this.failure.set(outcome.ok || outcome.errors.email ? null : (outcome.error ?? 'unknown'));
   }
 }

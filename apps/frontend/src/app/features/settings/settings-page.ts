@@ -1,13 +1,17 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { NgComponentOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Type, inject, signal } from '@angular/core';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
+import { AccountService } from '../../core/account/account.service';
 import { LanguageService } from '../../core/i18n/language.service';
 import { LANGUAGES, Language, nativeName } from '../../core/i18n/languages';
+import { PROJECT_SETTINGS } from '../../core/settings/project-settings';
 import { ThemeChoice, ThemeService } from '../../core/theme/theme.service';
 import { SegmentOption, Segments } from '../../shared/ui/segments/segments';
+import { SettingsSection } from '../../shared/ui/settings-section/settings-section';
 
 @Component({
   selector: 'app-settings-page',
-  imports: [TranslocoPipe, Segments],
+  imports: [NgComponentOutlet, TranslocoPipe, Segments, SettingsSection],
   providers: [provideTranslocoScope('ui')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './settings-page.html',
@@ -16,12 +20,21 @@ import { SegmentOption, Segments } from '../../shared/ui/segments/segments';
 export class SettingsPage {
   protected readonly language = inject(LanguageService);
   protected readonly theme = inject(ThemeService);
+  protected readonly account = inject(AccountService);
+  protected readonly projectSection = signal<Type<unknown> | null>(null);
+  protected readonly section = signal<Type<unknown> | null>(null);
 
   // Each language in its own words, so a lost reader still finds theirs.
   protected readonly languages: readonly SegmentOption[] = LANGUAGES.map((code) => ({
     value: code,
     label: nativeName(code),
   }));
+
+  constructor() {
+    const projectSettings = inject(PROJECT_SETTINGS, { optional: true });
+    void projectSettings?.().then((section) => this.projectSection.set(section));
+    void this.account.settingsSection?.().then((section) => this.section.set(section));
+  }
 
   protected switchLanguage(code: string): void {
     void this.language.switchTo(code as Language);

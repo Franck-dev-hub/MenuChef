@@ -6,16 +6,47 @@ security:
         users:
             entity:
                 class: App\Entity\User
+        logins:
+            id: App\Security\LoginUserProvider
     firewalls:
         dev:
             pattern: ^/(_profiler|_wdt|_error)
             security: false
+        # The desktop and Android builds: a bearer token, no session and no cookie.
+        native_login:
+            pattern: ^/api/auth/token$
+            stateless: true
+            provider: users
+            user_checker: App\Security\UserChecker
+            json_login:
+                check_path: auth_token
+                provider: logins
+                username_path: login
+                password_path: password
+                success_handler: App\Security\NativeLoginSuccess
+                failure_handler: App\Security\JsonAuthenticationFailure
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+        native:
+            request_matcher: App\Security\BearerRequest
+            stateless: true
+            provider: users
+            user_checker: App\Security\UserChecker
+            access_token:
+                token_handler: App\Security\NativeTokenHandler
+                failure_handler: App\Security\NativeTokenFailure
+            logout:
+                path: auth_logout
+            entry_point: App\Security\JsonEntryPoint
         main:
             lazy: true
             provider: users
+            user_checker: App\Security\UserChecker
             json_login:
                 check_path: auth_login
-                username_path: email
+                provider: logins
+                username_path: login
                 password_path: password
                 failure_handler: App\Security\JsonAuthenticationFailure
             login_throttling:
@@ -24,16 +55,16 @@ security:
             remember_me:
                 secret: '%kernel.secret%'
                 lifetime: 2592000
-                # A new password ends every remembered browser.
-                signature_properties: ['password']
+                # A new password or session stamp ends every remembered browser.
+                signature_properties: ['password', 'sessionStamp']
                 samesite: lax
             logout:
                 path: auth_logout
             entry_point: App\Security\JsonEntryPoint
     access_control:
-        - { path: ^/api/auth/(login|logout|register|password/forgot|password/reset)$, roles: PUBLIC_ACCESS }
-        # The easyadmin option's CRUD pages skip the dashboard's IsGranted: this rule covers them.
-        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/api/auth/(login|token|logout|register|password/forgot|password/reset|email/confirm)$, roles: PUBLIC_ACCESS }
+        # The only lock of the back office option: its controllers have none of their own.
+        - { path: ^/admin, roles: ADMIN_WITH_TWO_FACTOR }
 
 when@test:
     security:

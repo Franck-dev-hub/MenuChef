@@ -7,7 +7,7 @@ import { Dialog } from './dialog';
 @Component({
   imports: [Dialog],
   template: `<button type="button" (click)="open.set(true)">Open</button>
-    <app-dialog heading="Delete the recipe?" [(open)]="open">
+    <app-dialog heading="Remove the card?" [(open)]="open">
       <p>It cannot be undone.</p>
       <button dialogActions type="button">Delete</button>
     </app-dialog>`,
@@ -59,7 +59,7 @@ describe('Dialog', () => {
 
     expect(dialog.open).toBe(true);
     expect(dialog.getAttribute('aria-labelledby')).toBe(heading.id);
-    expect(heading.textContent).toBe('Delete the recipe?');
+    expect(heading.textContent).toBe('Remove the card?');
     expect(dialog.querySelector('.dialog__actions button')?.textContent).toBe('Delete');
   });
 

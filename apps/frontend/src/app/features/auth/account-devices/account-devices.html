@@ -1,0 +1,32 @@
+<!-- t(auth.devices.web, auth.devices.app) -->
+@for (device of devices.value() ?? []; track device.id) {
+  <div class="settings-section__row">
+    <span class="account-devices__device">
+      <app-icon class="account-devices__icon" [icon]="icons[device.kind]" />
+      <span class="account-dialog__lead">
+        <span class="settings-section__label">
+          {{ device.browser ?? ('auth.devices.' + device.kind | transloco) }}
+          @if (device.system) {
+            {{ 'auth.devices.on' | transloco: { system: device.system } }}
+          }
+        </span>
+        <span class="account-dialog__hint">
+          @if (device.current) {
+            {{ 'auth.devices.current' | transloco }}
+          } @else {
+            {{ 'auth.devices.seen' | transloco: { date: seen(device) } }}
+          }
+        </span>
+      </span>
+    </span>
+    @if (!device.current) {
+      <app-button
+        variant="secondary"
+        [label]="'auth.devices.signOutDevice' | transloco: { device: name(device) }"
+        [disabled]="pending() !== null"
+        (click)="signOut(device)"
+        >{{ 'auth.devices.signOut' | transloco }}</app-button
+      >
+    }
+  </div>
+}

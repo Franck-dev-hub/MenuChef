@@ -1,11 +1,23 @@
 # Prod images come from the registry by a required tag, and migrations run before the api starts.
+# Docker keeps a container's output without limit: 3 files of 50 MB each, then the oldest goes.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 50m
+    max-file: "3"
+
 services:
   caddy:
+    logging: *logging
     # Loopback only: the front proxy of the server terminates TLS and forwards here.
     ports:
       - "127.0.0.1:${HTTP_PORT:?error}:80"
+    environment:
+      # The server's own proxies, when private_ranges is too wide: see docs/base/deployment.md.
+      CADDY_TRUSTED_PROXIES: ${CADDY_TRUSTED_PROXIES:-private_ranges}
 
   api:
+    logging: *logging
     image: ${DOCKER_REGISTRY:?error}/api:${PROJECT_IMAGE_TAG:?error}
     # Diun skips these images: the deploy script already follows their tags.
     labels:
@@ -18,6 +30,7 @@ services:
         condition: service_completed_successfully
 
   frontend:
+    logging: *logging
     image: ${DOCKER_REGISTRY:?error}/frontend:${PROJECT_IMAGE_TAG:?error}
     labels:
       diun.enable: "false"
@@ -25,7 +38,11 @@ services:
     environment:
       APP_VERSION: ${APP_VERSION:-dev}
 
+  database:
+    logging: *logging
+
   migrate:
+    logging: *logging
     image: ${DOCKER_REGISTRY:?error}/api:${PROJECT_IMAGE_TAG:?error}
     labels:
       diun.enable: "false"

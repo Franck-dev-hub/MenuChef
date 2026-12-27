@@ -1,0 +1,49 @@
+{% extends 'admin/layout.html.twig' %}
+{% import 'admin/macros.html.twig' as ui %}
+
+{% block title 'Admin log' %}
+
+{% block body %}
+    {{ include('admin/list/filters.html.twig', {
+        search: {label: 'Search an account or a change', placeholder: 'marion'},
+        selects: {
+            action: {label: 'Action', options: actions|reduce((all, value) => all|merge({(value): value}), {})},
+            entity: {label: 'Entity', options: entities|reduce((all, value) => all|merge({(value): value|split('\\')|last}), {})},
+        },
+        sorts: {at: 'Date'},
+    }) }}
+    <div class="layout__stack" data-live-region>
+        {% if list.items %}
+            {% set ids = admin_account_ids(list.items|map(line => line.log.admin)) %}
+            <div class="card card--scroll">
+                <table class="table table--cards">
+                    <thead class="table__heads">
+                        <tr>
+                            {{ ui.sort(list, 'at', 'At') }}
+                            {% for head in ['Admin', 'Action', 'Entity', 'ID', 'On', 'Change', 'Actions'] %}<th class="table__head" scope="col">{{ head }}</th>{% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody class="table__body">
+                        {% for line in list.items %}
+                            <tr class="table__row">
+                                <td class="table__cell table__cell--line" data-label="At">{{ ui.date(line.log.at) }}</td>
+                                <td class="table__cell" data-label="Admin">{{ ui.account(line.log.admin, ids[line.log.admin|lower] ?? null) }}</td>
+                                <td class="table__cell" data-label="Action">{{ ui.badge(line.log.action, line.tone) }}</td>
+                                <td class="table__cell" data-label="Entity">{{ line.entity }}</td>
+                                <td class="table__cell" data-label="Id">{{ line.log.entityId }}</td>
+                                <td class="table__cell" data-label="On">{{ ui.account(line.on, line.accountId) }}</td>
+                                <td class="table__cell" data-label="Change">{{ line.change }}</td>
+                                <td class="table__cell table__cell--actions">
+                                    <a class="button button--small" href="{{ path('admin_log_show', {id: line.log.id}) }}">{{ admin_icon('eye') }}Details<span class="layout__hidden"> of the change on {{ line.on }}</span></a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            {{ include('admin/list/empty.html.twig', {nothing: 'No change yet', noMatch: 'No change matches'}) }}
+        {% endif %}
+        {{ include('admin/list/pages.html.twig') }}
+    </div>
+{% endblock %}

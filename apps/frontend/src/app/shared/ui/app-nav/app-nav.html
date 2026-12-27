@@ -3,11 +3,14 @@
     class="app-nav__brand"
     type="button"
     [attr.aria-expanded]="!collapsed()"
-    [attr.aria-label]="(collapsed() ? 'ui.nav.expand' : 'ui.nav.collapse') | transloco"
     (click)="toggle()"
   >
     <app-logo class="app-nav__logo" />
+    <!-- The name is read first, as it shows: WCAG 2.5.3. -->
     <span class="app-nav__label">{{ name() }}</span>
+    <span class="visually-hidden">{{
+      (collapsed() ? 'ui.nav.expand' : 'ui.nav.collapse') | transloco
+    }}</span>
   </button>
   @let at = marker();
   <span

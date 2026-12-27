@@ -4,7 +4,7 @@ import { Button } from './button';
 
 @Component({
   imports: [Button],
-  template: `<app-button variant="danger" type="submit" [disabled]="true" label="Delete the recipe">
+  template: `<app-button variant="danger" type="submit" [disabled]="true" label="Remove the card">
     Delete
   </app-button>`,
 })
@@ -31,7 +31,7 @@ describe('Button', () => {
 
     expect(button.type).toBe('submit');
     expect(button.disabled).toBe(true);
-    expect(button.getAttribute('aria-label')).toBe('Delete the recipe');
+    expect(button.getAttribute('aria-label')).toBe('Remove the card');
   });
 
   it('defaults to a primary button that submits nothing', () => {

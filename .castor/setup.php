@@ -13,7 +13,8 @@ use function Castor\run;
 #[AsTask(name: 'env', description: 'Write the gitignored .env.local with random dev secrets, and enable the git hooks')]
 function env(): void
 {
-    if (is_dir(\root().'/.git')) {
+    // A file, not a folder, in a git worktree.
+    if (file_exists(\root().'/.git')) {
         run(['git', 'config', 'core.hooksPath', '.githooks']);
     }
 
@@ -55,12 +56,13 @@ function frontend(): void
     \exec_in(\App::Frontend, ['pnpm', 'install']);
 }
 
-#[AsTask(name: 'all', description: 'Set up the project from a fresh clone: secrets, stack, dependencies, database', aliases: ['setup'])]
+#[AsTask(name: 'all', description: 'Set up the project from a fresh clone: secrets, stack, dependencies, database, dev accounts', aliases: ['setup'])]
 function all(): void
 {
     env();
     \docker\build();
     backend();
     \backend\migrate();
+    \backend\fixtures();
     io()->success('The project is ready.');
 }

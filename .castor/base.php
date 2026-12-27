@@ -25,7 +25,10 @@ function update(
     ?string $source = null,
 ): void {
     [$base, $version] = fetch($tag, $source);
-    $report = (new Generator($base, $version))->update(\root());
+    // A fact the base added since: asked once, then kept in .base.lock.
+    // Without a keyboard they stay unasked: an empty answer would never be asked again.
+    $ask = stream_isatty(\STDIN) ? static fn (string $question): string => trim((string) io()->ask($question, '')) : null;
+    $report = (new Generator($base, $version))->update(\root(), ask: $ask);
     show($report);
     install($report);
     io()->success(\sprintf('Base %s applied: review the git diff.', $version));

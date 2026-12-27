@@ -13,7 +13,9 @@
       },
       {
         "heading": "Host",
-        "paragraphs": ["[To complete: host name, address, phone]."]
+        "paragraphs": [
+          "[To complete: host name, address, phone]."
+        ]
       },
       {
         "heading": "Intellectual property",
@@ -60,23 +62,33 @@
       {
         "heading": "Data collected",
         "paragraphs": [
-          "For an account: the email address, the username and a hash of the password, never the password itself. [To complete: the app's other data.]"
+          "For an account: the email address, the username, the avatar colour and a hash of the password, never the password itself. [To complete: the app's other data.]",
+          "Security logs: the email typed and the IP address of failed logins, password resets and account changes, to stop attacks.",
+          "Access log: the IP address, the page asked for and the date of each request, to trace an attack.",
+          "Use counts: the days each account opened the app, to count active accounts. They are never shared nor used for advertising.",
+          "Features to come: the pages where you saw one and your answer, interested or not, to choose what to build next.",
+          "Devices: browser and system names, last use. Never the IP address."
         ]
       },
       {
         "heading": "Use",
-        "paragraphs": ["This data only serves to run your account. It is neither sold nor shared."]
+        "paragraphs": [
+          "This data only serves to run your account. It is neither sold nor shared.",
+          "A mail warns you of a new device, a new password, two-factor turned off or a deletion."
+        ]
       },
       {
         "heading": "Retention",
         "paragraphs": [
-          "Data is kept while the account exists, then deleted. [To complete: backup retention.]"
+          "Data is kept while the account exists, then deleted. [To complete: backup retention.]",
+          "Access log: 6 months. Security logs: 90 days. Use counts: 13 months. Changes made by admins: 1 year. Then they are deleted.",
+          "Devices: 30 days after their last use. An account unused for 3 years: deleted a month after a mail."
         ]
       },
       {
         "heading": "Your rights",
         "paragraphs": [
-          "You can access, correct, delete or receive your data by writing to contact@menuchef.home.tabularium.fr. You can also complain to your data protection authority."
+          "You can access, correct, export or delete your data. Export and deletion are in Settings: the deletion waits 30 days, a login cancels it. Otherwise, write to contact@menuchef.home.tabularium.fr. You can also complain to your data protection authority."
         ]
       }
     ]
@@ -90,10 +102,6 @@
         "paragraphs": [
           "A session cookie keeps you logged in. A second one, set only if you tick \"Stay logged in\", keeps you logged in for 30 days. They are needed by the service and require no consent."
         ]
-      },
-      {
-        "heading": "Audience measurement",
-        "paragraphs": ["[To complete: audience tool and its settings, or remove this section.]"]
       }
     ]
   },
@@ -108,7 +116,9 @@
       },
       {
         "heading": "How do I delete my account?",
-        "paragraphs": ["Write to contact@menuchef.home.tabularium.fr from your account's address."]
+        "paragraphs": [
+          "Write to contact@menuchef.home.tabularium.fr from your account's address."
+        ]
       }
     ]
   },
@@ -120,6 +130,37 @@
         "paragraphs": [
           "A question, a problem, an idea: contact@menuchef.home.tabularium.fr",
           "[To complete: usual response time.]"
+        ]
+      }
+    ]
+  },
+  "accessibility": {
+    "title": "Accessibility",
+    "updated": "Updated on [To complete: date].",
+    "sections": [
+      {
+        "heading": "Compliance",
+        "paragraphs": [
+          "MenuChef is [To complete: fully, partially or not] compliant with RGAA 4.1.2, the French take on WCAG 2.1 AA."
+        ]
+      },
+      {
+        "heading": "Tests",
+        "paragraphs": [
+          "Each version passes automatic checks: WCAG 2.2 AA rules, 400% zoom and wider text spacing.",
+          "[To complete: date and result of the last manual audit.]"
+        ]
+      },
+      {
+        "heading": "Report a problem",
+        "paragraphs": [
+          "Something you cannot use? Write to contact@menuchef.home.tabularium.fr, we will offer another way."
+        ]
+      },
+      {
+        "heading": "Remedies",
+        "paragraphs": [
+          "Without a fitting answer, you can contact the Défenseur des droits, the French rights ombudsman."
         ]
       }
     ]

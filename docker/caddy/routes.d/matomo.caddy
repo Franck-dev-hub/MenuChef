@@ -1,5 +1,12 @@
 # Matomo builds its URLs from X-Forwarded-Uri once proxy_uri_header = 1 is set in its config.
 handle_path /matomo/* {
+	# Every visitor calls the tracker: only the interface and its install wizard are filtered.
+	@outside {
+		not path /matomo.php /matomo.js
+		# Prod and preprod pass ADMIN_ALLOWED_IPS, empty by default: dev leaves it unset.
+		not client_ip {$ADMIN_ALLOWED_IPS:0.0.0.0/0 ::/0}
+	}
+	respond @outside 403
 	reverse_proxy matomo:80 {
 		header_up X-Forwarded-Uri /matomo
 	}

@@ -43,6 +43,29 @@ describe('AuthService', () => {
     expect(await login).toBe('too_many_attempts');
   });
 
+  it('tells a suspended account apart from a wrong password', async () => {
+    const login = auth.login('ada@example.com', 'right');
+    http
+      .expectOne('/api/auth/login')
+      .flush({ error: 'account_suspended' }, { status: 403, statusText: '' });
+
+    expect(await login).toBe('account_suspended');
+  });
+
+  it('asks to take a paused account back, then sends resume', async () => {
+    const first = auth.login('ada', 'right');
+    http
+      .expectOne('/api/auth/login')
+      .flush({ error: 'account_paused' }, { status: 403, statusText: '' });
+    expect(await first).toBe('account_paused');
+
+    const second = auth.login('ada', 'right', false, undefined, true);
+    const request = http.expectOne('/api/auth/login');
+    expect(request.request.body.resume).toBe(true);
+    request.flush({ id: 1, email: 'ada@example.com', username: 'ada', roles: [] });
+    expect(await second).toBeNull();
+  });
+
   it('signs up and keeps the API codes of the fields it refused', async () => {
     const refused = auth.register({ username: 'ada', email: 'ada@example.com', password: 'short' });
     http

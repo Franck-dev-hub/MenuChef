@@ -1,0 +1,41 @@
+{% set route = app.request.attributes.get('_route', '') %}
+{% set counts = admin_alert_counts() %}
+<aside class="side" data-side>
+    <div class="side__bar">
+        <button class="side__brand" type="button" aria-expanded="true" aria-controls="side-menu" data-side-brand>
+            <img class="side__logo" src="/logo-dark.svg" alt=""><span class="side__name">MenuChef</span><span class="layout__hidden">menu</span>
+        </button>
+        <button class="side__toggle" type="button" aria-expanded="false" aria-controls="side-menu" data-side-toggle>{{ admin_icon('menu') }}Menu</button>
+    </div>
+    <div class="side__menu" id="side-menu">
+        <button class="jump__open" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Go to a page or an account, Ctrl+K" data-jump-open>
+            {{ admin_icon('arrow-right') }}<span class="jump__label">Go to</span><span class="jump__keys" aria-hidden="true">Ctrl K</span>
+        </button>
+        <nav class="menu" aria-label="Back office">
+            {% for group, items in admin_menu() %}
+                <details class="menu__group" open data-menu-group="{{ group }}">
+                    <summary class="menu__title"><span id="menu-{{ loop.index }}">{{ group }}</span><span class="menu__chevron">{{ admin_icon('chevron-down') }}</span></summary>
+                    <ul class="menu__list" aria-labelledby="menu-{{ loop.index }}">
+                        {% for item in items %}
+                            {% set current = item.isCurrent(route) %}
+                            <li>
+                                <a class="menu__link{{ current ? ' menu__link--current' }}" href="{{ item.route ? path(item.route) : item.url }}"{% if current %} aria-current="page"{% endif %} data-side-link>
+                                    {{ admin_icon(item.icon) }}
+                                    <span class="menu__label">{{ item.label }}</span>
+                                    {% if counts[item.route] is defined %}<span class="menu__count">{{ counts[item.route] }}<span class="layout__hidden"> to check</span></span>{% endif %}
+                                    {% if item.url %}<span class="menu__out">{{ admin_icon('external-link') }}</span>{% endif %}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </details>
+            {% endfor %}
+        </nav>
+        <div class="side__foot">
+            <a class="side__me" href="{{ path('admin_user_show', {id: app.user.id}) }}" data-side-link>
+                {{ include('admin/avatar.html.twig', {user: app.user}) }}<span class="menu__label">{{ app.user.username }}</span>
+            </a>
+            <a class="menu__link" href="/" data-side-link>{{ admin_icon('arrow-left') }}<span class="menu__label">Go to the app</span></a>
+        </div>
+    </div>
+</aside>
