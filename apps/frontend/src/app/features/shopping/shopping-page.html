@@ -1,0 +1,47 @@
+<app-screen [heading]="'app.pages.shopping' | transloco">
+  @if (list.error()) {
+    <p class="shopping__note" role="alert">{{ 'kitchen.loadFailed' | transloco }}</p>
+    <app-button variant="secondary" (click)="list.reload()">{{
+      'kitchen.retry' | transloco
+    }}</app-button>
+  } @else if (list.hasValue()) {
+    @if (list.value().items.length) {
+      <p class="shopping__note">
+        {{
+          'shopping.lead'
+            | transloco: { recipes: list.value().recipes, left: list.value().items.length }
+        }}
+      </p>
+      <ul class="shopping__list">
+        @for (item of list.value().items; track $index) {
+          <li class="shopping__item">
+            <button
+              class="shopping__check"
+              type="button"
+              [attr.aria-label]="'shopping.bought' | transloco: { name: item.name }"
+              [disabled]="busy()"
+              (click)="buy(item)"
+            ></button>
+            <span class="shopping__body">
+              <span class="shopping__name">{{ item.name }}</span>
+              @if (item.inFridge; as held) {
+                <span class="shopping__held">{{
+                  'shopping.inFridge' | transloco: { amount: (held.quantity | amount: held.unit) }
+                }}</span>
+              }
+            </span>
+            <span class="shopping__amount">{{ item.quantity | amount: item.unit }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <app-status-page
+        [icon]="icon"
+        [heading]="'shopping.empty.heading' | transloco"
+        [text]="'shopping.empty.text' | transloco"
+      />
+    }
+  } @else {
+    <p class="shopping__note" role="status">{{ 'kitchen.loading' | transloco }}</p>
+  }
+</app-screen>

@@ -1,8 +1,36 @@
-<section class="recipes">
-  <h1 class="recipes__title">{{ 'app.pages.recipes' | transloco }}</h1>
-  <app-status-page
-    [icon]="icon"
-    [heading]="'recipes.empty.heading' | transloco"
-    [text]="'recipes.empty.text' | transloco"
-  />
-</section>
+<app-screen [heading]="'app.pages.recipes' | transloco">
+  <a screenActions class="recipes__new" [routerLink]="['/', language(), 'recipes', 'new']">
+    <app-icon [icon]="icons.add" />{{ 'recipes.new' | transloco }}
+  </a>
+  @if (recipes.isLoading()) {
+    <p class="recipes__note" role="status">{{ 'kitchen.loading' | transloco }}</p>
+  } @else if (recipes.error()) {
+    <p class="recipes__note" role="alert">{{ 'kitchen.loadFailed' | transloco }}</p>
+    <app-button variant="secondary" (click)="recipes.reload()">{{
+      'kitchen.retry' | transloco
+    }}</app-button>
+  } @else if (recipes.value()?.length) {
+    <ul class="recipes__list">
+      @for (recipe of recipes.value(); track recipe.id) {
+        <li>
+          <a class="recipes__card" [routerLink]="['/', language(), 'recipes', recipe.id]">
+            <span class="recipes__thumb"><app-icon [icon]="icons.recipe" /></span>
+            <span class="recipes__body">
+              <span class="recipes__name">{{ recipe.name }}</span>
+              <span class="recipes__meta">{{
+                'recipes.meta'
+                  | transloco: { servings: recipe.servings, count: recipe.ingredientCount }
+              }}</span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  } @else {
+    <app-status-page
+      [icon]="icons.empty"
+      [heading]="'recipes.empty.heading' | transloco"
+      [text]="'recipes.empty.text' | transloco"
+    />
+  }
+</app-screen>

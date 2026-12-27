@@ -26,8 +26,23 @@ export const APP_PAGES: readonly AppPage[] = [
     icon: LucideBookOpen,
     load: () => import('./features/recipes/recipes-page').then((page) => page.RecipesPage),
   },
-  { path: 'week', key: 'week', icon: LucideCalendarDays },
-  { path: 'shopping', key: 'shopping', icon: LucideShoppingCart },
-  { path: 'fridge', key: 'fridge', icon: LucideRefrigerator },
+  {
+    path: 'week',
+    key: 'week',
+    icon: LucideCalendarDays,
+    load: () => import('./features/week/week-page').then((page) => page.WeekPage),
+  },
+  {
+    path: 'shopping',
+    key: 'shopping',
+    icon: LucideShoppingCart,
+    load: () => import('./features/shopping/shopping-page').then((page) => page.ShoppingPage),
+  },
+  {
+    path: 'fridge',
+    key: 'fridge',
+    icon: LucideRefrigerator,
+    load: () => import('./features/fridge/fridge-page').then((page) => page.FridgePage),
+  },
   { path: 'quisto', key: 'quisto', icon: LucideChefHat },
 ];

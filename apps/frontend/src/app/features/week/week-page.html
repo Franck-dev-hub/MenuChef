@@ -1,0 +1,79 @@
+<app-screen [heading]="'app.pages.week' | transloco" [lead]="'week.lead' | transloco">
+  @if (week.error()) {
+    <p class="week__note" role="alert">{{ 'kitchen.loadFailed' | transloco }}</p>
+    <app-button variant="secondary" (click)="week.reload()">{{
+      'kitchen.retry' | transloco
+    }}</app-button>
+  } @else if (week.hasValue()) {
+    @if (week.value().length) {
+      <ul class="week__list">
+        @for (entry of week.value(); track entry.recipe.id) {
+          <li class="week__entry">
+            <a class="week__name" [routerLink]="['/', language(), 'recipes', entry.recipe.id]">{{
+              entry.recipe.name
+            }}</a>
+            <app-stepper
+              [value]="entry.servings"
+              (valueChange)="serve(entry.recipe.id, $event)"
+              [label]="'kitchen.servings' | transloco"
+              [less]="'kitchen.less' | transloco"
+              [more]="'kitchen.more' | transloco"
+            />
+            <button
+              class="week__remove"
+              type="button"
+              [attr.aria-label]="'week.remove' | transloco: { name: entry.recipe.name }"
+              (click)="remove(entry.recipe.id)"
+            >
+              <app-icon [icon]="icons.remove" />
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <app-status-page
+        [icon]="icons.empty"
+        [heading]="'week.empty.heading' | transloco"
+        [text]="'week.empty.text' | transloco"
+      />
+    }
+    @if (choices().length) {
+      <form class="week__picker" (submit)="$event.preventDefault(); add()">
+        <label class="week__label" for="week-choice">{{ 'week.pick' | transloco }}</label>
+        <div class="week__row">
+          <select
+            id="week-choice"
+            class="week__select"
+            [value]="choice()"
+            (change)="choice.set($any($event.target).value)"
+          >
+            <option value="">{{ 'week.choose' | transloco }}</option>
+            @for (recipe of choices(); track recipe.id) {
+              <option [value]="recipe.id">{{ recipe.name }}</option>
+            }
+          </select>
+          <app-button type="submit" variant="secondary" [disabled]="choice() === ''">
+            <app-icon [icon]="icons.add" />{{ 'week.add' | transloco }}
+          </app-button>
+        </div>
+      </form>
+    } @else if (recipes.hasValue() && !recipes.value().length) {
+      <a class="week__link" [routerLink]="['/', language(), 'recipes', 'new']">{{
+        'week.noRecipes' | transloco
+      }}</a>
+    }
+    @if (shopping.value(); as list) {
+      @if (list.recipes) {
+        <section class="week__summary">
+          <p class="week__count">{{ 'week.toBuy' | transloco: { count: list.items.length } }}</p>
+          <p class="week__note">{{ 'week.covered' | transloco: { count: list.covered } }}</p>
+          <a class="week__cta" [routerLink]="['/', language(), 'shopping']">{{
+            'week.seeList' | transloco
+          }}</a>
+        </section>
+      }
+    }
+  } @else {
+    <p class="week__note" role="status">{{ 'kitchen.loading' | transloco }}</p>
+  }
+</app-screen>

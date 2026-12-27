@@ -1,0 +1,73 @@
+.shopping__note {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.shopping__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  list-style: none;
+}
+
+.shopping__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.shopping__item:last-child {
+  border-bottom: 0;
+}
+
+.shopping__check {
+  flex-shrink: 0;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+}
+
+.shopping__check::before {
+  content: '';
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: auto;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-inner);
+}
+
+.shopping__check:hover::before {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.shopping__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shopping__name {
+  font-weight: 600;
+}
+
+.shopping__held {
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+.shopping__amount {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}

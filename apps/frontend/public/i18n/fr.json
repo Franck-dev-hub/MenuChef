@@ -13,7 +13,112 @@
   "recipes": {
     "empty": {
       "heading": "Aucune recette pour l'instant",
-      "text": "Vos recettes, privées ou publiques, apparaîtront ici."
+      "text": "Créez votre première recette pour remplir la semaine."
+    },
+    "new": "Nouvelle recette",
+    "meta": "{{servings}} portions · {{count}} ingrédients",
+    "detail": {
+      "ingredients": "Ingrédients",
+      "steps": "Étapes",
+      "noSteps": "Pas encore d'étape.",
+      "toWeek": "Ajouter à la semaine",
+      "addedToWeek": "Ajoutée à la semaine pour {{servings}} portions.",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "confirmDelete": "Confirmer la suppression",
+      "deleted": "Recette supprimée.",
+      "notFound": "Recette introuvable",
+      "notFoundText": "Elle a peut-être été supprimée.",
+      "back": "Mes recettes"
+    },
+    "edit": {
+      "newTitle": "Nouvelle recette",
+      "title": "Modifier la recette",
+      "name": "Nom",
+      "ingredients": "Ingrédients",
+      "ingredient": "Ingrédient",
+      "quantity": "Quantité",
+      "unit": "Unité",
+      "addIngredient": "Ajouter un ingrédient",
+      "removeIngredient": "Retirer l'ingrédient {{n}}",
+      "steps": "Étapes",
+      "step": "Étape {{n}}",
+      "addStep": "Ajouter une étape",
+      "removeStep": "Retirer l'étape {{n}}",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "quantityHint": "Sans quantité : selon le goût."
     }
+  },
+  "kitchen": {
+    "toTaste": "selon le goût",
+    "servings": "Portions",
+    "less": "Une portion de moins",
+    "more": "Une portion de plus",
+    "loading": "Chargement…",
+    "loadFailed": "Impossible de charger les données.",
+    "retry": "Réessayer",
+    "saveFailed": "L'enregistrement a échoué. Réessayez.",
+    "units": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "cl": "cl",
+      "l": "l",
+      "piece": "pièce",
+      "tbsp": "c. à soupe",
+      "tsp": "c. à café",
+      "bunch": "botte",
+      "pinch": "pincée"
+    },
+    "errors": {
+      "required": "Ce champ est requis.",
+      "too_long": "Ce texte est trop long.",
+      "invalid": "Valeur invalide, de 1 à 50.",
+      "invalid_quantity": "La quantité doit être positive.",
+      "invalid_unit": "Unité inconnue."
+    }
+  },
+  "week": {
+    "lead": "Choisissez les recettes de la semaine et leurs portions. La sélection est gardée.",
+    "empty": {
+      "heading": "Aucune recette cette semaine",
+      "text": "Ajoutez des recettes pour obtenir la liste de courses."
+    },
+    "pick": "Recette à ajouter",
+    "choose": "Choisir une recette",
+    "add": "Ajouter",
+    "remove": "Retirer {{name}} de la semaine",
+    "toBuy": "{{count}} articles à acheter",
+    "covered": "Votre frigo couvre déjà {{count}} ingrédients.",
+    "seeList": "Voir la liste de courses",
+    "noRecipes": "Créez d'abord une recette."
+  },
+  "shopping": {
+    "lead": "Pour {{recipes}} recettes · {{left}} articles restants",
+    "empty": {
+      "heading": "Rien à acheter",
+      "text": "Choisissez des recettes dans la semaine, ou votre frigo couvre déjà tout."
+    },
+    "bought": "Acheté : {{name}}",
+    "inFridge": "{{amount}} déjà au frigo",
+    "added": "{{name}} rangé au frigo."
+  },
+  "fridge": {
+    "lead": "Ce que vous avez déjà : la liste de courses en tient compte.",
+    "empty": {
+      "heading": "Votre frigo est vide",
+      "text": "Ajoutez ce que vous avez pour acheter seulement ce qui manque."
+    },
+    "name": "Produit",
+    "quantity": "Quantité",
+    "unit": "Unité",
+    "quantityHint": "Vide : il y en a, sans compter.",
+    "add": "Ajouter",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "edit": "Modifier {{name}}",
+    "remove": "Retirer {{name}}",
+    "some": "Il y en a"
   }
 }

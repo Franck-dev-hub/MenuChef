@@ -1,0 +1,106 @@
+<app-screen [heading]="(id() ? 'recipes.edit.title' : 'recipes.edit.newTitle') | transloco">
+  <form class="recipe-edit" (ngSubmit)="save()">
+    <app-field
+      required
+      [label]="'recipes.edit.name' | transloco"
+      [error]="error('name')"
+      [value]="name()"
+      (valueChange)="name.set($event)"
+    />
+    <div class="recipe-edit__servings">
+      <span class="recipe-edit__label">{{ 'kitchen.servings' | transloco }}</span>
+      <app-stepper
+        [(value)]="servings"
+        [label]="'kitchen.servings' | transloco"
+        [less]="'kitchen.less' | transloco"
+        [more]="'kitchen.more' | transloco"
+      />
+    </div>
+    <fieldset class="recipe-edit__group">
+      <legend class="recipe-edit__legend">{{ 'recipes.edit.ingredients' | transloco }}</legend>
+      <p class="recipe-edit__hint">{{ 'recipes.edit.quantityHint' | transloco }}</p>
+      @for (row of rows(); track $index; let index = $index) {
+        <div class="recipe-edit__row">
+          <input
+            class="recipe-edit__input recipe-edit__input--name"
+            [attr.aria-label]="('recipes.edit.ingredient' | transloco) + ' ' + (index + 1)"
+            [placeholder]="'recipes.edit.ingredient' | transloco"
+            [value]="row.name"
+            (input)="changeRow(index, { name: $any($event.target).value })"
+          />
+          <input
+            class="recipe-edit__input recipe-edit__input--quantity"
+            inputmode="decimal"
+            [attr.aria-label]="('recipes.edit.quantity' | transloco) + ' ' + (index + 1)"
+            [placeholder]="'recipes.edit.quantity' | transloco"
+            [value]="row.quantity"
+            (input)="changeRow(index, { quantity: $any($event.target).value })"
+          />
+          <select
+            class="recipe-edit__input recipe-edit__input--unit"
+            [attr.aria-label]="('recipes.edit.unit' | transloco) + ' ' + (index + 1)"
+            [value]="row.unit"
+            (change)="changeRow(index, { unit: $any($event.target).value })"
+          >
+            <!-- t(kitchen.units.g, kitchen.units.kg, kitchen.units.ml, kitchen.units.cl, kitchen.units.l, kitchen.units.piece, kitchen.units.tbsp, kitchen.units.tsp, kitchen.units.bunch, kitchen.units.pinch) -->
+            @for (unit of units; track unit) {
+              <option [value]="unit" [selected]="unit === row.unit">
+                {{ 'kitchen.units.' + unit | transloco }}
+              </option>
+            }
+          </select>
+          <button
+            class="recipe-edit__remove"
+            type="button"
+            [attr.aria-label]="'recipes.edit.removeIngredient' | transloco: { n: index + 1 }"
+            (click)="removeRow(index)"
+          >
+            <app-icon [icon]="icons.remove" />
+          </button>
+          @if (error('ingredients.' + index); as message) {
+            <p class="recipe-edit__error" role="alert">{{ message }}</p>
+          }
+        </div>
+      }
+      <app-button variant="secondary" (click)="addRow()">
+        <app-icon [icon]="icons.add" />{{ 'recipes.edit.addIngredient' | transloco }}
+      </app-button>
+    </fieldset>
+    <fieldset class="recipe-edit__group">
+      <legend class="recipe-edit__legend">{{ 'recipes.edit.steps' | transloco }}</legend>
+      @for (step of steps(); track $index; let index = $index) {
+        <div class="recipe-edit__row">
+          <textarea
+            class="recipe-edit__input recipe-edit__input--step"
+            rows="2"
+            [attr.aria-label]="'recipes.edit.step' | transloco: { n: index + 1 }"
+            [placeholder]="'recipes.edit.step' | transloco: { n: index + 1 }"
+            [value]="step"
+            (input)="changeStep(index, $any($event.target).value)"
+          ></textarea>
+          <button
+            class="recipe-edit__remove"
+            type="button"
+            [attr.aria-label]="'recipes.edit.removeStep' | transloco: { n: index + 1 }"
+            (click)="removeStep(index)"
+          >
+            <app-icon [icon]="icons.remove" />
+          </button>
+        </div>
+      }
+      <app-button variant="secondary" (click)="addStep()">
+        <app-icon [icon]="icons.add" />{{ 'recipes.edit.addStep' | transloco }}
+      </app-button>
+    </fieldset>
+    <div class="recipe-edit__actions">
+      <app-button type="submit" [disabled]="busy()">{{
+        'recipes.edit.save' | transloco
+      }}</app-button>
+      <a
+        class="recipe-edit__cancel"
+        [routerLink]="id() ? ['/', language(), 'recipes', id()] : ['/', language(), 'recipes']"
+        >{{ 'recipes.edit.cancel' | transloco }}</a
+      >
+    </div>
+  </form>
+</app-screen>
