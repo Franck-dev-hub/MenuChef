@@ -6,5 +6,6 @@ services:
 
   mailpit:
     image: axllent/mailpit:${MAILPIT_VERSION:?error}
+    restart: unless-stopped
     environment:
       MP_WEBROOT: /_dev/mail/
