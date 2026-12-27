@@ -36,7 +36,9 @@ final class MetricsTest extends TestCase
 
         self::assertCount(24, $metrics->series($now, ['orders' => Period::Day])[0]['bars']);
         self::assertCount(7, $metrics->series($now, ['orders' => Period::Week])[0]['bars']);
-        self::assertCount(12, $metrics->series($now, ['orders' => Period::Year])[0]['bars']);
+        $year = $metrics->series($now, ['orders' => Period::Year])[0]['bars'];
+        self::assertCount(12, $year);
+        self::assertSame('2025-04-01 00:00', $year[0]['at']->format('Y-m-d H:i'));
         $all = $metrics->series($now, ['orders' => Period::All])[0]['bars'];
         self::assertSame(['2025-11', 3], [$all[0]['at']->format('Y-m'), $all[0]['value']]);
         self::assertCount(5, $all);

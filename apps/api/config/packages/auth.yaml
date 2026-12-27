@@ -29,6 +29,9 @@ rate_limiter:
         interval: '1 minute'
 
 when@test:
+    parameters:
+        # GitHub runs the tests without Compose, which sets the key everywhere else.
+        env(TOTP_KEY): test-only-key
     framework:
         validation:
             # The leak check calls an outside API: tests stay offline.

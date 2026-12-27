@@ -37,7 +37,7 @@ final readonly class Metrics
             $counts = $metric->counts($since, $unit);
             $since ??= [] === $counts
                 ? $now->modify('first day of this month')->setTime(0, 0)
-                : new \DateTimeImmutable(min(array_map(strval(...), array_keys($counts))).('month' === $unit ? '-01' : ''));
+                : new \DateTimeImmutable(min(array_keys($counts)));
             $bars = [];
             for ($at = $since; $at <= $now; $at = $at->modify('+1 '.$unit)) {
                 $bars[] = ['at' => $at, 'value' => $counts[$at->format(Period::FORMATS[$unit])] ?? 0];
