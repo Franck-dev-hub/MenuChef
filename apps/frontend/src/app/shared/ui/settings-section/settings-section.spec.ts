@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { Router, provideRouter } from '@angular/router';
 import { SettingsSection } from './settings-section';
 
 @Component({
   imports: [SettingsSection],
-  template: `<app-settings-section heading="Appearance">
+  template: `<app-settings-section heading="Appearance" anchor="appearance">
       <div class="settings-section__row">Theme</div>
     </app-settings-section>
-    <app-settings-section heading="Security" [open]="false">
+    <app-settings-section heading="Security" anchor="security" [open]="false">
       <div class="settings-section__row">2FA</div>
     </app-settings-section>`,
 })
@@ -33,5 +34,29 @@ describe('SettingsSection', () => {
     fixture.detectChanges();
 
     expect(state()).toEqual({ expanded: ['true', 'true'], inert: [false, false] });
+  });
+
+  it('flashes only the section reached last', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    Element.prototype.scrollIntoView = vi.fn();
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    const flashing = () => {
+      fixture.detectChanges();
+
+      return [...page.querySelectorAll('.settings-section--flash h2')].map((title) =>
+        title.textContent?.trim(),
+      );
+    };
+    const router = TestBed.inject(Router);
+
+    await router.navigate([], { fragment: 'appearance' });
+    await vi.waitFor(() => expect(flashing()).toEqual(['Appearance']));
+    await router.navigate([], { fragment: 'security' });
+    await vi.waitFor(() => expect(flashing()).toEqual(['Security']));
+
+    vi.unstubAllGlobals();
   });
 });

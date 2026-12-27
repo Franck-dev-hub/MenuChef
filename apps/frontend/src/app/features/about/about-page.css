@@ -99,20 +99,10 @@
   color: var(--accent);
 }
 
-.about-card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-
 .about-card__title {
+  flex: 1;
+  min-width: 0;
   font-weight: 600;
-}
-
-.about-card__text {
-  color: var(--muted);
-  font-size: var(--text-caption);
 }
 
 .about-card__end {
