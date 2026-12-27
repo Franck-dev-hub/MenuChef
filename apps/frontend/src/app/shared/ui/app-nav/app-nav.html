@@ -43,3 +43,14 @@
     (pressed)="account.emit($event)"
   />
 </nav>
+<!-- The brand button already says all of this to the keyboard and to screen readers. -->
+<button
+  class="app-nav__toggle"
+  type="button"
+  tabindex="-1"
+  aria-hidden="true"
+  [attr.title]="(collapsed() ? 'ui.nav.expand' : 'ui.nav.collapse') | transloco"
+  (click)="toggle()"
+>
+  <span class="app-nav__toggle-bar"></span>
+</button>

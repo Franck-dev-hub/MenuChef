@@ -16,6 +16,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { LucideChevronDown } from '@lucide/angular';
 import { filter } from 'rxjs';
 import { Icon } from '../icon/icon';
+import { ListedSection, SettingsSections } from './settings-sections';
 
 let nextId = 0;
 const FLASH_MS = 1400;
@@ -46,27 +47,46 @@ export class SettingsSection {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly router = inject(Router);
   private timer?: ReturnType<typeof setTimeout>;
+  private frame = 0;
 
   constructor() {
     // A section loaded after the navigation still answers its fragment, and so does a click on the same URL.
     afterNextRender(() => this.answer());
+    this.list();
     this.router.events
       .pipe(
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
       .subscribe(() => this.answer());
-    inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+    inject(DestroyRef).onDestroy(() => this.stopFlash());
   }
 
   protected toggle(): void {
     this.expanded.update((expanded) => !expanded);
   }
 
+  // Once in the page, so the menu can follow its order.
+  private list(): void {
+    const sections = inject(SettingsSections, { optional: true });
+    if (sections === null) {
+      return;
+    }
+    const { heading, anchor } = this;
+    const listed: ListedSection = { heading, anchor, element: this.host.nativeElement };
+    afterNextRender(() => sections.add(listed));
+    inject(DestroyRef).onDestroy(() => sections.remove(listed));
+  }
+
   private answer(): void {
     const anchor = this.anchor();
     const url = this.router.parseUrl(this.router.url);
     if (!anchor || url.fragment !== anchor) {
+      // Another section answers: two edges must not flash at once.
+      if (url.fragment) {
+        this.stopFlash();
+      }
+
       return;
     }
     // Answered once: a later navigation, such as a change of language, keeps the URL and would flash again.
@@ -76,11 +96,16 @@ export class SettingsSection {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.host.nativeElement.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
     // Off then on: a second click must replay the flash.
-    this.flashing.set(false);
-    clearTimeout(this.timer);
-    requestAnimationFrame(() => {
+    this.stopFlash();
+    this.frame = requestAnimationFrame(() => {
       this.flashing.set(true);
       this.timer = setTimeout(() => this.flashing.set(false), FLASH_MS);
     });
+  }
+
+  private stopFlash(): void {
+    cancelAnimationFrame(this.frame);
+    clearTimeout(this.timer);
+    this.flashing.set(false);
   }
 }

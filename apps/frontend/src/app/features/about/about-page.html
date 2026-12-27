@@ -15,12 +15,8 @@
         <li>
           <a class="about-card" [routerLink]="['/', language(), 'legal', page]">
             <span class="about-card__icon"><app-icon [icon]="icons[page]" /></span>
-            <span class="about-card__body">
-              <!-- t(legal.legal-notice.title, legal.terms.title, legal.privacy.title, legal.cookies.title, legal.faq.title, legal.contact.title, legal.accessibility.title) -->
-              <span class="about-card__title">{{ 'legal.' + page + '.title' | transloco }}</span>
-              <!-- t(ui.about.pages.legal-notice, ui.about.pages.terms, ui.about.pages.privacy, ui.about.pages.cookies, ui.about.pages.faq, ui.about.pages.contact, ui.about.pages.accessibility) -->
-              <span class="about-card__text">{{ 'ui.about.pages.' + page | transloco }}</span>
-            </span>
+            <!-- t(legal.legal-notice.title, legal.terms.title, legal.privacy.title, legal.cookies.title, legal.faq.title, legal.contact.title, legal.accessibility.title) -->
+            <span class="about-card__title">{{ 'legal.' + page + '.title' | transloco }}</span>
             <app-icon class="about-card__end" [icon]="chevron" />
           </a>
         </li>

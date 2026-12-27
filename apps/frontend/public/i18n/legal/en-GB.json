@@ -66,7 +66,6 @@
           "Security logs: the email typed and the IP address of failed logins, password resets and account changes, to stop attacks.",
           "Access log: the IP address, the page asked for and the date of each request, to trace an attack.",
           "Use counts: the days each account opened the app, to count active accounts. They are never shared nor used for advertising.",
-          "Features to come: the pages where you saw one and your answer, interested or not, to choose what to build next.",
           "Devices: browser and system names, last use. Never the IP address."
         ]
       },

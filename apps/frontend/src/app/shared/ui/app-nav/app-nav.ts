@@ -3,10 +3,12 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  afterRenderEffect,
   inject,
   input,
   output,
   signal,
+  untracked,
   ViewEncapsulation,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -64,6 +66,11 @@ export class AppNav {
     const observer = new ResizeObserver(() => this.place(this.current));
     observer.observe(inject(ElementRef<HTMLElement>).nativeElement);
     inject(DestroyRef).onDestroy(() => observer.disconnect());
+    // An app may order its items by width: once moved, the marker must find its item again.
+    afterRenderEffect(() => {
+      this.items();
+      untracked(() => this.place(this.current));
+    });
   }
 
   protected onActive(active: boolean, item: HTMLElement): void {

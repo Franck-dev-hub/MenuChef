@@ -14,7 +14,7 @@ A token of the desktop or Android build never opens it.
 |---|---|
 | Dashboard | What to check, when there is something, counts, a chart per metric with its own span (24 hours to all time), the last changes |
 | Users | A list to search, filter and sort, with its buttons on each row, a CSV export of the accounts filtered, then on each account: what admins changed on it, roles, suspension, sign-out everywhere, a reset link, 2FA off, the data export. A deletion the owner asked shows its date |
-| Feature interest | How many accounts want each feature not built yet, page by page, read only |
+| Feature interest | With the interest option: how many accounts want each feature not built yet, page by page, read only |
 | Admin log | Each change made in `/admin`, with the admin and the fields, read only |
 | Security log | Failed, throttled and suspended logins, resets asked and done, read only |
 | Health | Environment, PHP and Symfony versions, migrations waiting, free disk, last mail sent, maintenance, known vulnerabilities of the PHP packages by severity |
@@ -141,6 +141,7 @@ final readonly class Orders implements Metric
 
 ## Feature interest
 
+The interest option, off by default. Without it, the "coming soon" pages and teasers show no button.\
 Two buttons, "I'm interested" and "I'm not interested", measure the demand for a feature before it is
 built.\
 Each account answers once per feature, wherever the question is.\
@@ -164,7 +165,7 @@ A new `feature` shows up there by itself, at its first view.
 | Interest rate | Interested / Users |
 | Yes among answers | Interested / (Interested + Not interested): silence is left out |
 
-- The auth option collects it, in `feature_interest`; without back-office, read
+- The interest option collects it, in `feature_interest`; without back-office, read
   `App\Audience\FeatureInterests::summary()`.
 - It is personal data: it leaves with the account and is part of the data export.
   Name it in the privacy page, `public/i18n/legal/`: see [processing-register](processing-register.md).
