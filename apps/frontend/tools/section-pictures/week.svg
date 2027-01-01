@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 240 144" width="240" height="144">
+  <g id="week" inkscape:groupmode="layer" inkscape:label="The recipes of the week">
+    <rect x="12" y="10" width="216" height="32" rx="8" style="fill:#dde1e6" />
+    <rect x="24" y="22" width="104" height="8" rx="4" style="fill:#7d8796" />
+    <rect x="180" y="18" width="36" height="16" rx="8" style="fill:#1f6b55" />
+    <rect x="12" y="52" width="216" height="32" rx="8" style="fill:#dde1e6" />
+    <rect x="24" y="64" width="80" height="8" rx="4" style="fill:#7d8796" />
+    <rect x="180" y="60" width="36" height="16" rx="8" style="fill:#1f6b55" />
+    <rect x="12" y="94" width="216" height="32" rx="8" style="fill:#dde1e6" />
+    <rect x="24" y="106" width="120" height="8" rx="4" style="fill:#7d8796" />
+    <rect x="180" y="102" width="36" height="16" rx="8" style="fill:#1f6b55" />
+    <path d="M120 132v10M115 137h10" style="fill:none;stroke:#7d8796;stroke-width:2;stroke-linecap:round" />
+  </g>
+</svg>

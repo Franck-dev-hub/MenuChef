@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 240 144" width="240" height="144">
+  <g id="recipes" inkscape:groupmode="layer" inkscape:label="A recipe and its servings">
+    <rect x="12" y="14" width="120" height="12" rx="6" style="fill:#7d8796" />
+    <circle cx="160" cy="20" r="10" style="fill:#dde1e6" />
+    <rect x="154" y="19" width="12" height="2" rx="1" style="fill:#566070" />
+    <rect x="178" y="12" width="22" height="16" rx="4" style="fill:#1f6b55" />
+    <circle cx="218" cy="20" r="10" style="fill:#dde1e6" />
+    <rect x="212" y="19" width="12" height="2" rx="1" style="fill:#566070" />
+    <rect x="217" y="14" width="2" height="12" rx="1" style="fill:#566070" />
+    <rect x="12" y="50" width="34" height="14" rx="7" style="fill:#1f6b55" />
+    <rect x="56" y="53" width="110" height="8" rx="4" style="fill:#7d8796" />
+    <rect x="12" y="78" width="34" height="14" rx="7" style="fill:#1f6b55" />
+    <rect x="56" y="81" width="84" height="8" rx="4" style="fill:#7d8796" />
+    <rect x="12" y="106" width="34" height="14" rx="7" style="fill:#1f6b55" />
+    <rect x="56" y="109" width="128" height="8" rx="4" style="fill:#7d8796" />
+    <rect x="56" y="124" width="70" height="6" rx="3" style="fill:#dde1e6" />
+  </g>
+</svg>
