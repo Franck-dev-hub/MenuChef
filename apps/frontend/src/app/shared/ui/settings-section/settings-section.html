@@ -12,7 +12,12 @@
       [attr.aria-controls]="panelId"
       (click)="toggle()"
     >
-      {{ heading() }}
+      <span class="settings-section__name">
+        @if (icon(); as icon) {
+          <app-icon class="settings-section__icon" [icon]="icon" />
+        }
+        {{ heading() }}
+      </span>
       <app-icon class="settings-section__chevron" [icon]="chevron" />
     </button>
   </h2>

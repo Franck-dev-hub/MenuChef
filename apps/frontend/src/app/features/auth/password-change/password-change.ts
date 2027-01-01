@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideLock } from '@lucide/angular';
+import { IconLock } from '@tabler/icons-angular';
 import { AuthService } from '../../../core/auth/auth.service';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { Button } from '../../../shared/ui/button/button';
@@ -26,7 +26,8 @@ export class PasswordChange {
   private readonly transloco = inject(TranslocoService);
 
   protected readonly language = inject(LanguageService).language;
-  protected readonly lockIcon = LucideLock;
+  protected readonly lockIcon = IconLock;
+  protected readonly hasPassword = computed(() => this.auth.user()?.hasPassword !== false);
   protected readonly opened = signal(false);
   protected readonly current = signal('');
   protected readonly password = signal('');
@@ -54,6 +55,22 @@ export class PasswordChange {
       ? 'auth.errors.confirmation.mismatch'
       : null,
   );
+
+  // Without a password yet, the reset link is what creates one.
+  protected async create(): Promise<void> {
+    const email = this.auth.user()?.email ?? '';
+    this.pending.set(true);
+    const outcome = await this.auth.forgot(email, this.language());
+    this.pending.set(false);
+    this.toasts.show(
+      this.transloco.translate(
+        outcome.ok ? 'changeEmail.sent' : 'failure.unknown',
+        { email },
+        'auth',
+      ),
+      { tone: outcome.ok ? 'success' : 'danger' },
+    );
+  }
 
   protected open(): void {
     this.opened.set(true);

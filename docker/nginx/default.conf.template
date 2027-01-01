@@ -3,6 +3,8 @@ server {
     server_name _;
     root /usr/share/nginx/html;
     index index.html;
+    # Caddy keeps the access log, with the secrets of the URLs masked: this one would write them whole.
+    access_log off;
 
     # Cache immutable for hashed assets
     location /assets/ {
@@ -14,7 +16,7 @@ server {
     location = /version.json {
         default_type application/json;
         add_header Cache-Control "no-store";
-        return 200 '{"version":"${APP_VERSION}"}';
+        return 200 '{"version":"${APP_VERSION}","commit":"${APP_COMMIT}","environment":"${PROJECT_ENV}"}';
     }
 
     # SPA fallback: everything that is not a file -> index.html

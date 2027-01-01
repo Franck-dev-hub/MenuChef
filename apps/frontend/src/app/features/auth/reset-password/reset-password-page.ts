@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideLock } from '@lucide/angular';
+import { IconLock } from '@tabler/icons-angular';
 import { AuthService } from '../../../core/auth/auth.service';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { Button } from '../../../shared/ui/button/button';
@@ -28,7 +28,7 @@ export class ResetPasswordPage {
   readonly hash = input('');
 
   protected readonly language = inject(LanguageService).language;
-  protected readonly lockIcon = LucideLock;
+  protected readonly lockIcon = IconLock;
   protected readonly password = signal('');
   protected readonly confirmation = signal('');
   protected readonly pending = signal(false);

@@ -9,14 +9,16 @@ import {
   output,
   signal,
   untracked,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideIcon } from '@lucide/angular';
+import { TablerIcon } from '@tabler/icons-angular';
 import { AccountButton } from '../account-button/account-button';
 import { Icon } from '../icon/icon';
 import { Logo } from '../logo/logo';
+import { stretch } from '../marker/stretch';
 
 interface Marker {
   readonly left: number;
@@ -27,7 +29,7 @@ interface Marker {
 export interface NavItem {
   readonly link: readonly string[];
   readonly label: string;
-  readonly icon: LucideIcon;
+  readonly icon: TablerIcon;
   readonly exact?: boolean;
 }
 
@@ -59,7 +61,9 @@ export class AppNav {
   protected readonly marker = signal<Marker | null>(null);
   /** Off for the first placement, so the marker appears in place instead of sliding in. */
   protected readonly gliding = signal(false);
+  private readonly bar = viewChild.required<ElementRef<HTMLElement>>('bar');
   private current: HTMLElement | null = null;
+  private last: HTMLElement | null = null;
 
   constructor() {
     // The bar's width changes with the window: the marker follows its item.
@@ -94,7 +98,10 @@ export class AppNav {
     );
     if (item && !this.gliding()) {
       requestAnimationFrame(() => this.gliding.set(true));
+    } else if (item && item !== this.last) {
+      stretch(this.bar().nativeElement);
     }
+    this.last = item ?? this.last;
   }
 
   protected toggle(): void {

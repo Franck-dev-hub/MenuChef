@@ -52,6 +52,15 @@ describe('AuthService', () => {
     expect(await login).toBe('account_suspended');
   });
 
+  it('tells an address still to confirm', async () => {
+    const login = auth.login('ada', 'right');
+    http
+      .expectOne('/api/auth/login')
+      .flush({ error: 'email_unverified' }, { status: 403, statusText: '' });
+
+    expect(await login).toBe('email_unverified');
+  });
+
   it('asks to take a paused account back, then sends resume', async () => {
     const first = auth.login('ada', 'right');
     http
@@ -67,7 +76,12 @@ describe('AuthService', () => {
   });
 
   it('signs up and keeps the API codes of the fields it refused', async () => {
-    const refused = auth.register({ username: 'ada', email: 'ada@example.com', password: 'short' });
+    const refused = auth.register({
+      username: 'ada',
+      email: 'ada@example.com',
+      password: 'short',
+      language: 'fr',
+    });
     http
       .expectOne('/api/auth/register')
       .flush(
@@ -85,16 +99,26 @@ describe('AuthService', () => {
       username: 'ada',
       email: 'ada@example.com',
       password: 'a long passphrase',
+      language: 'fr',
     });
-    http
-      .expectOne('/api/auth/register')
-      .flush(
-        { email: 'ada@example.com', username: 'ada', roles: ['ROLE_USER'] },
-        { status: 201, statusText: '' },
-      );
+    http.expectOne('/api/auth/register').flush(null, { status: 204, statusText: '' });
 
     expect(await accepted).toEqual({ ok: true });
-    expect(auth.user()?.username).toBe('ada');
+    expect(auth.loggedIn()).toBe(false);
+  });
+
+  it('keeps the account as it was when the language is not saved', async () => {
+    const loading = auth.load();
+    http.expectOne('/api/auth/me').flush({ email: 'ada@example.com', language: null, roles: [] });
+    await loading;
+
+    const saving = auth.changeLanguage('fr');
+    const request = http.expectOne('/api/auth/account/language');
+    expect(request.request.body).toEqual({ language: 'fr' });
+    request.flush(null, { status: 500, statusText: '' });
+
+    expect((await saving).ok).toBe(false);
+    expect(auth.user()?.language).toBeNull();
   });
 
   it('sends the remember me choice with the login', async () => {

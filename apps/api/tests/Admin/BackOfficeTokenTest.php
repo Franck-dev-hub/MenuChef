@@ -8,11 +8,14 @@ use App\Entity\User;
 use App\Security\NativeTokens;
 use App\Security\TwoFactor\TwoFactorCodes;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class BackOfficeTokenTest extends WebTestCase
 {
-    public function testANativeTokenNeverOpensTheBackOffice(): void
+    #[TestWith(['/admin/user'])]
+    #[TestWith(['/%61dmin/user'])]
+    public function testANativeTokenNeverOpensTheBackOffice(string $path): void
     {
         $client = self::createClient();
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
@@ -24,7 +27,7 @@ final class BackOfficeTokenTest extends WebTestCase
         self::getContainer()->get(TwoFactorCodes::class)->enable($admin, 'JBSWY3DPEHPK3PXP');
         $token = self::getContainer()->get(NativeTokens::class)->issue($admin);
 
-        $client->request('GET', '/admin/user', server: ['HTTP_AUTHORIZATION' => 'Bearer '.$token]);
+        $client->request('GET', $path, server: ['HTTP_AUTHORIZATION' => 'Bearer '.$token]);
 
         self::assertResponseStatusCodeSame(401);
     }

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucidePencil, LucidePlus } from '@lucide/angular';
+import { IconPencil, IconPlus } from '@tabler/icons-angular';
 import { AuthService } from '../../../core/auth/auth.service';
 import { AVATAR_HUES, AvatarHue, isCustomHue } from '../../../core/account/avatar-hues';
 import { Avatar } from '../../../shared/ui/avatar/avatar';
@@ -23,7 +23,7 @@ export class AvatarChange {
   private readonly transloco = inject(TranslocoService);
 
   protected readonly user = this.auth.user;
-  protected readonly icons = { pencil: LucidePencil, plus: LucidePlus };
+  protected readonly icons = { pencil: IconPencil, plus: IconPlus };
   /** The app's accent first, as null: the colour every account starts with. */
   protected readonly hues: readonly (AvatarHue | null)[] = [null, ...AVATAR_HUES];
   protected readonly opened = signal(false);

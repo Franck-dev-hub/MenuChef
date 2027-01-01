@@ -1,0 +1,51 @@
+.settings-menu__links {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.settings-menu__link {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.settings-menu__link:hover {
+  box-shadow: inset 0 0 0 1px var(--hover-edge);
+  color: var(--ink);
+}
+
+/* By shape too, as in the main menu: colour alone fails RGAA 3.1. */
+.settings-menu__link--current,
+.settings-menu__link--current:hover {
+  color: var(--accent);
+}
+
+.settings-menu__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  border-radius: 0 var(--radius-tessera) var(--radius-tessera) 0;
+  background: var(--accent);
+  /* Not a transform: the stretch scales the bar alone, never the way it travels. */
+  translate: 0 var(--marker-y, 0);
+  --marker-stretch: 1 1.4;
+}
+
+.settings-menu__marker--gliding {
+  transition: translate 340ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.settings-menu__marker--hidden {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-menu__marker--gliding {
+    transition: none;
+  }
+}

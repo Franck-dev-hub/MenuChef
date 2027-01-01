@@ -6,12 +6,14 @@ namespace App\Security\TwoFactor;
 
 use App\Entity\TwoFactor;
 use App\Entity\User;
+use App\Security\Admins;
+use App\Security\IdentityCheck;
 use App\Security\SecurityLog;
 use App\Security\SecurityMails;
+use App\Security\SessionKeeper;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
@@ -25,9 +27,10 @@ final readonly class TwoFactorController
     public function __construct(
         private TwoFactorCodes $codes,
         private SecurityLog $log,
-        private UserPasswordHasherInterface $hasher,
+        private IdentityCheck $identity,
         private RateLimiterFactoryInterface $twoFactorLimiter,
         private SecurityMails $mails,
+        private SessionKeeper $keeper,
     ) {
     }
 
@@ -40,12 +43,23 @@ final readonly class TwoFactorController
         return new JsonResponse(['on' => $on, 'backupCodes' => $on ? \count($twoFactor->getBackupCodes()) : 0]);
     }
 
+    // The password: a stolen session would otherwise lock the owner out behind its own 2FA.
     #[Route('/start', name: 'two_factor_start', methods: ['POST'])]
-    public function start(#[CurrentUser] User $user): JsonResponse
+    public function start(#[CurrentUser] User $user, Request $request): JsonResponse
     {
-        return $this->codes->isOn($user)
-            ? new JsonResponse(['error' => 'already_on'], Response::HTTP_CONFLICT)
-            : new JsonResponse($this->codes->start($user));
+        if (!$this->allowed($user)) {
+            return self::tooMany();
+        }
+        if ($this->codes->isOn($user)) {
+            return new JsonResponse(['error' => 'already_on'], Response::HTTP_CONFLICT);
+        }
+        $refused = $this->identity->proofRefusal($user, $request->toArray());
+        if ($refused instanceof JsonResponse) {
+            return $refused;
+        }
+        $this->identity->forgetMailCode($user);
+
+        return new JsonResponse($this->codes->start($user));
     }
 
     #[Route('/confirm', name: 'two_factor_confirm', methods: ['POST'])]
@@ -58,9 +72,13 @@ final readonly class TwoFactorController
         if (null === $codes) {
             return new JsonResponse(['error' => CodeRefused::INVALID], Response::HTTP_BAD_REQUEST);
         }
+        // The other sessions gave no code: the back office must not open to them.
+        $user->endSessions();
         $this->log->record(SecurityLog::TWO_FACTOR_ON, $user->getEmail());
+        $this->mails->twoFactorOn($user);
+        $token = $this->keeper->keep($user, $request);
 
-        return new JsonResponse(['backupCodes' => $codes]);
+        return new JsonResponse(['backupCodes' => $codes] + (null === $token ? [] : ['token' => $token]));
     }
 
     #[Route('/backup-codes', name: 'two_factor_backup_codes', methods: ['POST'])]
@@ -85,15 +103,26 @@ final readonly class TwoFactorController
             return self::tooMany();
         }
         $twoFactor = $this->codes->of($user);
-        if (!$this->hasher->isPasswordValid($user, self::field($request, 'password'))) {
-            return new JsonResponse(['error' => 'invalid_password'], Response::HTTP_BAD_REQUEST);
+        $refused = $this->identity->proofRefusal($user, $request->toArray());
+        if ($refused instanceof JsonResponse) {
+            return $refused;
         }
         if (!$twoFactor instanceof TwoFactor || !$twoFactor->isConfirmed() || !$this->codes->check($twoFactor, self::field($request, 'code'))) {
             return new JsonResponse(['error' => CodeRefused::INVALID], Response::HTTP_BAD_REQUEST);
         }
+        $this->identity->forgetMailCode($user);
+        $wasAdmin = Admins::has($user);
         $this->codes->remove($user);
+        if ($wasAdmin) {
+            $user->endSessions();
+        }
         $this->log->record(SecurityLog::TWO_FACTOR_OFF, $user->getEmail());
         $this->mails->twoFactorOff($user);
+        // Losing the admin role signs the account out: this session goes on as an ordinary one.
+        $token = $wasAdmin ? $this->keeper->keep($user, $request) : null;
+        if (null !== $token) {
+            return new JsonResponse(['token' => $token]);
+        }
 
         return new JsonResponse(null, Response::HTTP_NO_CONTENT);
     }

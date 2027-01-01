@@ -18,7 +18,7 @@ function frontend(): void
     \docker\terminal('frontend');
 }
 
-#[AsTask(name: 'database', description: 'Open a shell in the Postgres container')]
+#[AsTask(name: 'database', description: 'Open a shell in the MariaDB container')]
 function database(): void
 {
     \docker\terminal('database');

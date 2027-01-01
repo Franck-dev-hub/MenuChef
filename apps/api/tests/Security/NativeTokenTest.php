@@ -26,6 +26,7 @@ final class NativeTokenTest extends WebTestCase
         $entityManager->createQuery('DELETE FROM '.User::class)->execute();
         $user = new User(self::EMAIL, 'ada');
         $user->setPassword($container->get(UserPasswordHasherInterface::class)->hashPassword($user, self::PASSWORD));
+        $user->verifyEmail();
         $entityManager->persist($user);
         $entityManager->flush();
     }

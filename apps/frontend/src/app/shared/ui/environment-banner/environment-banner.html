@@ -1,0 +1,30 @@
+@if (shown(); as environment) {
+  <div
+    class="environment-banner"
+    [class]="'environment-banner--' + environment"
+    [class.environment-banner--open]="open()"
+  >
+    <div class="environment-banner__bar">
+      <!-- t(ui.environment.dev, ui.environment.preprod, ui.environment.fold, ui.environment.unfold) -->
+      <button
+        class="environment-banner__tab"
+        type="button"
+        aria-controls="environment-toolbar"
+        [attr.aria-label]="open() ? null : ('ui.environment.' + environment | transloco)"
+        [attr.aria-expanded]="open()"
+        [title]="'ui.environment.' + (open() ? 'fold' : 'unfold') | transloco"
+        (click)="toggle(!open())"
+      >
+        @if (open()) {
+          {{ 'ui.environment.' + environment | transloco }}
+        }
+        <app-environment-chevron class="environment-banner__icon" [up]="!open()" />
+      </button>
+      <div class="environment-banner__tools" id="environment-toolbar" [hidden]="!open()">
+        @if (open() && toolbar(); as tools) {
+          <ng-container *ngComponentOutlet="tools" />
+        }
+      </div>
+    </div>
+  </div>
+}

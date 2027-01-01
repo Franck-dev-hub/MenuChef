@@ -10,16 +10,16 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
 import {
-  LucideBookOpen,
-  LucideCalendarDays,
-  LucideChevronRight,
-  LucideGlobe,
-  LucideMapPin,
-  LucideRefrigerator,
-  LucideShieldCheck,
-  LucideShoppingCart,
-  LucideWallet,
-} from '@lucide/angular';
+  IconBook2,
+  IconCalendarWeek,
+  IconChevronRight,
+  IconWorld,
+  IconMapPin,
+  IconFridge,
+  IconShieldCheck,
+  IconShoppingCart,
+  IconWallet,
+} from '@tabler/icons-angular';
 import { APP_PAGES } from '../../app.pages';
 import { AccountService } from '../../core/account/account.service';
 import { DownloadFormat, DownloadsService } from '../../core/downloads/downloads.service';
@@ -77,15 +77,15 @@ export class LandingPage {
   protected readonly allPlatforms = signal(false);
   protected readonly logos = PLATFORM_LOGOS;
   protected readonly icons = {
-    chevron: LucideChevronRight,
-    free: LucideWallet,
-    france: LucideMapPin,
-    privacy: LucideShieldCheck,
-    recipes: LucideBookOpen,
-    week: LucideCalendarDays,
-    shopping: LucideShoppingCart,
-    fridge: LucideRefrigerator,
-    web: LucideGlobe,
+    chevron: IconChevronRight,
+    free: IconWallet,
+    france: IconMapPin,
+    privacy: IconShieldCheck,
+    recipes: IconBook2,
+    week: IconCalendarWeek,
+    shopping: IconShoppingCart,
+    fridge: IconFridge,
+    web: IconWorld,
   };
 
   // Opens upwards when the window has no room below it, as a right-click menu does.

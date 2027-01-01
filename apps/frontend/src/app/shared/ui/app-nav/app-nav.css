@@ -70,12 +70,14 @@
   height: 4px;
   border-radius: 0 0 var(--radius-tessera) var(--radius-tessera);
   background: var(--accent);
-  transform: translateX(calc(var(--marker-x, 0px) - 14px));
+  /* Not a transform: the stretch scales the bar alone, never the way it travels. */
+  translate: calc(var(--marker-x, 0px) - 14px);
+  --marker-stretch: 1.4 1;
 }
 
 .app-nav__marker--gliding {
   transition:
-    transform 340ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 340ms cubic-bezier(0.2, 0.8, 0.2, 1),
     opacity var(--duration) ease;
 }
 
@@ -191,7 +193,8 @@
     width: 4px;
     height: 28px;
     border-radius: 0 var(--radius-tessera) var(--radius-tessera) 0;
-    transform: translate(var(--marker-left, 0px), calc(var(--marker-y, 0px) - 14px));
+    translate: var(--marker-left, 0px) calc(var(--marker-y, 0px) - 14px);
+    --marker-stretch: 1 1.4;
   }
 
   .app-nav__icon {

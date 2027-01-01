@@ -56,8 +56,8 @@
 }
 
 .site-header__action--primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--action);
+  color: var(--on-action);
 }
 
 .site-header__action--ghost {
@@ -70,8 +70,8 @@
   display: none;
 }
 
-/* At 320px the bar keeps the logo and the tools: the name stays for screen readers, the page never scrolls sideways. */
-@media (max-width: 24rem) {
+/* On phones the bar keeps the logo and the tools: the name stays for screen readers, nothing is cut. */
+@media (max-width: 32rem) {
   .site-header__action--spare {
     display: none;
   }
@@ -86,7 +86,7 @@
   }
 }
 
-@media (min-width: 40rem) {
+@media (min-width: 48rem) {
   .site-header__divider {
     display: block;
   }

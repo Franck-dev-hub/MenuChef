@@ -28,14 +28,24 @@ export class LanguageService {
 
   // Same page under the other prefix: the router keeps the components, so nothing reloads.
   switchTo(language: Language): Promise<boolean> {
-    const tree = this.router.parseUrl(this.router.url);
+    return this.router.navigateByUrl(this.under(this.router.url, language));
+  }
+
+  /** The same address under the prefix of another language, unchanged for one the app does not speak. */
+  under(url: string, language: string | null | undefined): string {
+    if (!isLanguage(language)) {
+      return url;
+    }
+    const tree = this.router.parseUrl(url);
     const segments = tree.root.children['primary']?.segments.map((segment) => segment.path) ?? [];
     const rest = isLanguage(segments[0]) ? segments.slice(1) : segments;
 
-    return this.router.navigate(['/', language, ...rest], {
-      queryParams: tree.queryParams,
-      fragment: tree.fragment ?? undefined,
-    });
+    return this.router.serializeUrl(
+      this.router.createUrlTree(['/', language, ...rest], {
+        queryParams: tree.queryParams,
+        fragment: tree.fragment ?? undefined,
+      }),
+    );
   }
 
   preferred(): Language {

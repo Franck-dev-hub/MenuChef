@@ -3,6 +3,8 @@
 	admin off
 	# The isolation of proxy.routes.caddy goes before every route and the basic auth.
 	order error before redir
+	# The basic auth sits in a route, to swap headers around it: before the handle blocks of the API.
+	order route before basic_auth
 	servers {
 		trusted_proxies static {$CADDY_TRUSTED_PROXIES:private_ranges}
 		# Right to left, skipping the proxies: a client cannot pose as another by sending the header.
@@ -11,8 +13,53 @@
 }
 
 :80 {
-	basic_auth {
-		{$PREPROD_AUTH_USER} {$PREPROD_AUTH_HASH}
+	@gated {
+		# The installers are public images already, and an app updates itself from there.
+		not path /downloads/*
+		# An app's external login passes through the system browser, which has no credentials.
+		not path /api/auth/external/*/open /api/auth/external/*/callback
+		# A browser adds no header to a preflight, and the API answers it with no data: see NativeCors.php.
+		not {
+			method OPTIONS
+			path /api/*
+			header Access-Control-Request-Method *
+			header Origin app://menuchef
+			header Origin https://localhost
+		}
+	}
+	# The installed apps send the credentials apart: Authorization carries their bearer token.
+	@app header X-Preprod-Auth *
+	@token {
+		header X-Preprod-Auth *
+		vars_regexp bearer .
+	}
+	# In this order: the API gets the token back, and never the credentials.
+	route @gated {
+		vars bearer {header.Authorization}
+		request_header @app Authorization "Basic {header.X-Preprod-Auth}"
+		basic_auth {
+			{$PREPROD_AUTH_USER} {$PREPROD_AUTH_HASH}
+		}
+		request_header @app -Authorization
+		request_header @token Authorization {vars.bearer}
+		request_header -X-Preprod-Auth
+	}
+
+	# An app reads a refusal only with CORS, and asks for the credentials itself: no browser prompt.
+	handle_errors 401 {
+		@native {
+			header Origin app://menuchef
+			header Origin https://localhost
+		}
+		handle @native {
+			header -WWW-Authenticate
+			header Access-Control-Allow-Origin {header.Origin}
+			header Vary Origin
+			respond `{"error":"preprod_auth"}` 401
+		}
+		handle {
+			respond 401
+		}
 	}
 
 	import access-log.caddy

@@ -1,0 +1,111 @@
+/* Fixed over the page's left edge, so it moves no layout. */
+.environment-banner {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 10;
+  /* Only the bar takes clicks: the strip lets them through to the page. */
+  pointer-events: none;
+}
+
+/* The strip, drawn over the bar: its shadow and edge would cut the colour before the label. */
+.environment-banner::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: var(--environment-colour);
+}
+
+.environment-banner--dev {
+  --environment-colour: var(--environment-dev);
+}
+
+.environment-banner--preprod {
+  --environment-colour: var(--environment-preprod);
+}
+
+/* Closed, a quarter disc in the bottom-left corner. Open, one line across the foot of the page. */
+.environment-banner__bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  pointer-events: auto;
+}
+
+.environment-banner--open .environment-banner__bar {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  background: var(--raised);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--text-caption);
+  animation: environment-banner-unfold var(--duration) ease;
+}
+
+@keyframes environment-banner-unfold {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .environment-banner--open .environment-banner__bar {
+    animation: none;
+  }
+}
+
+.environment-banner__tools {
+  flex: 1;
+  border-block-start: 1px solid var(--line-soft);
+  min-width: 0;
+}
+
+.environment-banner__tab {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.0625rem;
+  border: 0;
+  border-start-end-radius: 100%;
+  background: var(--environment-colour);
+  /* The ground is light in the light theme and dark in the dark one: both read on the colour. */
+  color: var(--ground);
+  font: inherit;
+  cursor: pointer;
+}
+
+.environment-banner--open .environment-banner__tab {
+  align-items: center;
+  gap: var(--space-1);
+  width: auto;
+  height: auto;
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  border-radius: 0;
+  font-weight: 700;
+}
+
+.environment-banner__tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.environment-banner__icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* On a phone the name goes above the tools, which then take the whole width. */
+@media (max-width: 48rem) {
+  .environment-banner--open .environment-banner__bar {
+    flex-direction: column;
+  }
+
+  .environment-banner--open .environment-banner__tab {
+    justify-content: space-between;
+  }
+}

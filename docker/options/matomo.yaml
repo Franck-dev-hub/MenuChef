@@ -1,8 +1,10 @@
-# Matomo needs MySQL or MariaDB: it cannot share the Postgres of the app.
+# A database server of its own: a flaw in Matomo must not open the accounts of the app.
 services:
   matomo:
     image: matomo:${MATOMO_VERSION:?error}-apache
     restart: unless-stopped
+    # Copied, not mounted into config/: the image chowns that folder and fails on a read-only file.
+    command: ["sh", "-c", "cp /etc/matomo/common.config.ini.php config/ && exec apache2-foreground"]
     environment:
       MATOMO_DATABASE_HOST: matomo-db
       MATOMO_DATABASE_ADAPTER: mysql
@@ -12,6 +14,7 @@ services:
       MATOMO_DATABASE_DBNAME: matomo
     volumes:
       - matomo_data:/var/www/html
+      - ./matomo/common.config.ini.php:/etc/matomo/common.config.ini.php:ro
     depends_on:
       matomo-db:
         condition: service_healthy

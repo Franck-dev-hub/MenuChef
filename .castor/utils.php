@@ -53,8 +53,19 @@ function docker_compose(array $arguments, ?Context $context = null): Process
 
     return run(
         ['docker', 'compose', ...$files, '--env-file', '.env', '--env-file', '.env.local', ...$arguments],
-        context: ($context ?? context())->withWorkingDirectory(root()),
+        context: ($context ?? context())->withWorkingDirectory(root())->withEnvironment(['PROJECT_GIT_DIR' => git_dir()]),
     );
+}
+
+// Empty outside a git checkout: Compose then mounts nothing.
+function git_dir(): string
+{
+    $git = run(
+        ['git', 'rev-parse', '--absolute-git-dir'],
+        context: context()->withWorkingDirectory(root())->withQuiet()->withAllowFailure(),
+    );
+
+    return $git->isSuccessful() ? trim($git->getOutput()) : '';
 }
 
 /**
@@ -77,6 +88,16 @@ function exec_in(App $app, array $command, array $environment = [], ?Context $co
     }
 
     return docker_compose(['exec', '-T', ...$envFlags, $app->value, ...$command], $context);
+}
+
+/**
+ * Runs as the owner of the tables: the account of the app cannot change them. The CI has one account for both.
+ *
+ * @param list<string> $command
+ */
+function exec_as_owner(array $command): Process
+{
+    return exec_in(App::Backend, ['sh', '-c', 'DATABASE_URL="${DATABASE_OWNER_URL:-$DATABASE_URL}" exec "$@"', 'sh', ...$command]);
 }
 
 /**

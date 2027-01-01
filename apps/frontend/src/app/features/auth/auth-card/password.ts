@@ -1,11 +1,16 @@
 // Same rule as the API's PasswordRules: length and identity are checked here, leaks by the API.
-export const PASSWORD_MIN = 16;
+export const PASSWORD_MIN = 12;
 export const PASSWORD_MAX = 100;
+export const DIGITS_MIN = 16;
 // KeePassXC's groups, as the API's PasswordRules::CHARACTERS: printable ASCII and extended ASCII.
 const SUPPORTED = /[\u0020-\u007E\u00A0-\u00FF]/u;
 /** Each character the API refuses, once, in the order typed. */
 export function unsupportedCharacters(password: string): string[] {
   return [...new Set([...password].filter((character) => !SUPPORTED.test(character)))];
+}
+
+export function digitsOnly(password: string): boolean {
+  return /^\d+$/.test(password);
 }
 
 export interface PasswordCheck {
@@ -33,6 +38,9 @@ export function passwordError(
   const count = [...password].length;
   if (count < PASSWORD_MIN && (count > 0 || apiCode)) {
     return { key: 'auth.errors.password.too_short', params: { missing: PASSWORD_MIN - count } };
+  }
+  if (count < DIGITS_MIN && digitsOnly(password)) {
+    return { key: 'auth.errors.password.digits_only', params: {} };
   }
   if (count > PASSWORD_MAX) {
     return { key: 'auth.errors.password.too_long', params: { extra: count - PASSWORD_MAX } };

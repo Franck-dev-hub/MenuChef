@@ -3,12 +3,14 @@
   "email": "Email",
   "login": "Email or username",
   "submit": "Log in",
+  "required": "* required",
   "remember": "Stay logged in",
   "noAccount": "No account yet?",
   "password": {
     "label": "Password",
     "example": "••••••••••••••••",
-    "confirmation": "Confirm password"
+    "confirmation": "Confirm password",
+    "create": "Create"
   },
   "code": {
     "label": "Verification code",
@@ -16,21 +18,46 @@
   },
   "failure": {
     "invalid_credentials": "Wrong login or password",
-    "too_many_attempts": "Too many attempts, try again in 15 minutes",
+    "too_many_attempts": "Too many attempts, try again later",
     "account_suspended": "Account suspended, contact us",
     "invalid_code": "Wrong code, wait for the next one or use a backup code",
     "unknown": "Something went wrong, try again",
     "account_paused": "Account paused",
-    "account_deleting": "Deletion scheduled"
+    "account_deleting": "Deletion scheduled",
+    "email_unverified": "Confirm your email with the link we sent",
+    "mail_off": "Sign-up is not possible, this site sends no emails",
+    "mail_failed": "Email not sent, try again",
+    "expired": "Sign-in expired, start again",
+    "cancelled": "Sign-in cancelled",
+    "provider": "Service unavailable, try again",
+    "no_verified_email": "Email not verified by this service",
+    "already_linked": "Your account is already linked to this service",
+    "taken": "Already linked to another account",
+    "last_login": "Create a password first",
+    "invalid_link": "This link no longer works"
   },
   "register": {
     "title": "Create an account",
     "username": "Username",
     "submit": "Create my account",
     "hasAccount": "Already have an account?",
-    "usernameExample": "Ado"
+    "usernameExample": "Ado",
+    "sent": "Open the link sent to {email}, valid 24 hours."
+  },
+  "verifyEmail": {
+    "title": "Confirm your email",
+    "account": "Account to activate:",
+    "warning": "Confirm nothing if you did not create this account.",
+    "submit": "Confirm my email",
+    "done": "Email confirmed. Log in.",
+    "invalid": "This link no longer works."
+  },
+  "resend": {
+    "submit": "Send the link again",
+    "sent": "New link sent if an account awaits it."
   },
   "errors": {
+    "missing": "Fill in this field",
     "username": {
       "invalid": "3 to 30 characters: A-Z a-z 0-9 . - _",
       "taken": "Username taken",
@@ -44,6 +71,7 @@
     },
     "password": {
       "too_short": "{missing, plural, one {# character} other {# characters}} missing.",
+      "digits_only": "Digits only: 16 minimum",
       "too_long": "{extra} characters too many",
       "contains_identity": "Without your username or email",
       "compromised": "Leaked password, pick another",
@@ -71,7 +99,8 @@
     "again": "Ask for a new link"
   },
   "checklist": {
-    "length": "16 to 100 characters",
+    "length": "12 to 100 characters",
+    "digits": "Digits only: 16 minimum",
     "characters": "Common characters",
     "identity": "Without your username or email",
     "match": "The same in both fields",
@@ -107,6 +136,7 @@
     "disable": {
       "title": "Turn off two-factor authentication",
       "lead": "Your account will only be protected by your password",
+      "admin": "You will also lose the admin role",
       "submit": "Turn off"
     },
     "failure": {
@@ -114,7 +144,8 @@
       "invalid_password": "Wrong password",
       "too_many_attempts": "Too many attempts, try again in 15 minutes",
       "already_on": "Already on",
-      "unknown": "Something went wrong, try again"
+      "unknown": "Something went wrong, try again",
+      "invalid_mail_code": "Wrong code from the email"
     }
   },
   "account": {
@@ -210,15 +241,41 @@
     "current": "This device",
     "seen": "Seen {date}",
     "signOut": "Sign out",
-    "signOutDevice": "Sign out {device}"
+    "signOutDevice": "Sign out {device}",
+    "all": "{count, plural, one {See # more device} other {See # more devices}}"
   },
   "exportData": {
     "section": "Your data",
     "title": "Export your data",
-    "label": "JSON file",
+    "label": "The data of your account, as JSON",
     "open": "Export",
     "submit": "Download"
   },
   "loginLabel": "Account",
-  "emailExample": "name@example.com"
+  "emailExample": "name@example.com",
+  "mailCode": {
+    "label": "Code from the email",
+    "send": "Email me a code",
+    "again": "Send again",
+    "sent": "Code sent, valid for 10 minutes.",
+    "off": "This site sends no emails"
+  },
+  "external": {
+    "or": "or",
+    "continue": "Continue with {provider}",
+    "pending": "Signing in…",
+    "taken": "{email} already has an account.\nEnter its password to link it.",
+    "mail": "Email me a link",
+    "mailed": "Link sent to {email}, valid for one hour.",
+    "link": "Link an account",
+    "confirm": "{provider} will open the account {username}.",
+    "done": "Account linked. Log in.",
+    "linked": "Account linked",
+    "removed": "Account removed",
+    "add": "Link",
+    "remove": "Remove",
+    "addLabel": "Link {provider}",
+    "removeLabel": "Remove {provider}",
+    "backToApp": "You can go back to the app."
+  }
 }

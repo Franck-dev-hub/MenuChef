@@ -1,4 +1,4 @@
-// The marks of the stores and systems, from Simple Icons (CC0): Lucide has no brand logos.
+// The marks of the stores and systems, from Simple Icons (CC0).
 export const PLATFORM_LOGOS = {
   windows:
     'M0 0h11.377v11.372H0zm12.623 0H24v11.372H12.623zM0 12.623h11.377V24H0zm12.623 0H24V24H12.623z',

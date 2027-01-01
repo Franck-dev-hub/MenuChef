@@ -6,7 +6,7 @@ import {
   signal,
 } from '@angular/core';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideIcon } from '@lucide/angular';
+import { TablerIcon } from '@tabler/icons-angular';
 import { Icon } from '../icon/icon';
 import { InterestPoll } from '../interest-poll/interest-poll';
 
@@ -74,7 +74,7 @@ export class FeatureTeaser {
   /** The feature's name in the back office, such as "recipes-price-filter". */
   readonly feature = input.required<string>();
   readonly heading = input.required<string>();
-  readonly icon = input<LucideIcon>();
+  readonly icon = input<TablerIcon>();
 
   protected readonly shown = signal(false);
 }

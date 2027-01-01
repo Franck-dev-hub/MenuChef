@@ -9,12 +9,11 @@ use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
-use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
-// For the first admin, or an account made for someone: the password is shown once.
+// For an account made for someone: the password is shown once.
 #[AsCommand(name: 'app:user:create', description: 'Create an account with a random password')]
 final readonly class CreateUserCommand
 {
@@ -32,7 +31,6 @@ final readonly class CreateUserCommand
         SymfonyStyle $io,
         #[Argument(description: 'Email address, the login')] string $email,
         #[Argument(description: 'Username, shown in the account panel')] string $username,
-        #[Option(description: 'Give the ROLE_ADMIN role')] bool $admin = false,
     ): int {
         $email = mb_strtolower(trim($email));
         if ('' === $email || false === filter_var($email, \FILTER_VALIDATE_EMAIL)) {
@@ -59,8 +57,9 @@ final readonly class CreateUserCommand
 
         $password = self::randomPassword();
         $user = new User($email, $username);
-        $user->setRoles($admin ? ['ROLE_ADMIN'] : []);
         $user->setPassword($this->hasher->hashPassword($user, $password));
+        // The admin who runs this answers for the address: no link is mailed.
+        $user->verifyEmail();
         $this->entityManager->persist($user);
         $this->entityManager->flush();
 

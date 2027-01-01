@@ -8,16 +8,23 @@ encode zstd gzip
 }
 error @isolated 503
 
+# The API trusts the address it is given: only the one Caddy worked out, never the header as sent.
 handle /api {
-	reverse_proxy api:8000
+	reverse_proxy api:8000 {
+		header_up X-Forwarded-For {client_ip}
+	}
 }
 
 handle /api/* {
-	reverse_proxy api:8000
+	reverse_proxy api:8000 {
+		header_up X-Forwarded-For {client_ip}
+	}
 }
 
 handle /bundles/* {
-	reverse_proxy api:8000
+	reverse_proxy api:8000 {
+		header_up X-Forwarded-For {client_ip}
+	}
 }
 
 # The installers of the desktop and android options: a folder per option, absent without one.

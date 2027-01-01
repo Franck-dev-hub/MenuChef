@@ -62,7 +62,7 @@
       {
         "heading": "Données collectées",
         "paragraphs": [
-          "Pour un compte : l'adresse e-mail, le pseudo, la couleur d'avatar et une empreinte du mot de passe, jamais le mot de passe lui-même. [À compléter : les autres données de l'app.]",
+          "Pour un compte : l'adresse e-mail, le pseudo, la couleur d'avatar, la langue choisie et une empreinte du mot de passe, jamais le mot de passe lui-même. [À compléter : les autres données de l'app.]",
           "Journaux de sécurité : l'e-mail saisi et l'adresse IP des connexions échouées, des réinitialisations de mot de passe et des changements de compte, pour bloquer les attaques.",
           "Journal d'accès : l'adresse IP, la page demandée et la date de chaque requête, pour retracer une attaque.",
           "Mesure d'usage : les jours où chaque compte a ouvert l'app, pour compter les comptes actifs. Elle n'est jamais partagée ni utilisée pour de la publicité.",
@@ -79,9 +79,9 @@
       {
         "heading": "Durée de conservation",
         "paragraphs": [
-          "Les données sont gardées tant que le compte existe, puis supprimées. [À compléter : durées des sauvegardes.]",
+          "Les données sont gardées tant que le compte existe, puis supprimées. Un compte dont l'adresse n'est jamais confirmée est supprimé après 7 jours. [À compléter : durées des sauvegardes.]",
           "Journal d'accès : 6 mois. Journaux de sécurité : 90 jours. Mesure d'usage : 13 mois. Changements faits par les admins : 1 an. Ensuite, ils sont supprimés.",
-          "Appareils : 30 jours après leur dernière utilisation. Un compte inutilisé 3 ans : supprimé un mois après un mail."
+          "Appareils : 30 jours après leur dernière utilisation. Un compte inutilisé 2 ans : mis en pause, une connexion le réveille. Inutilisé 10 ans : supprimé un mois après un mail."
         ]
       },
       {

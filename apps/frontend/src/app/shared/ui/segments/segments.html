@@ -10,6 +10,7 @@
     <button
       class="segments__item"
       type="button"
+      [attr.lang]="option.lang"
       [class.segments__item--selected]="option.value === value()"
       [attr.aria-pressed]="option.value === value()"
       (click)="value.set(option.value)"

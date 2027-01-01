@@ -2,16 +2,16 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
 import {
-  LucideAccessibility,
-  LucideChevronRight,
-  LucideCircleHelp,
-  LucideCookie,
-  LucideFileText,
-  LucideIcon,
-  LucideMail,
-  LucideScale,
-  LucideShieldCheck,
-} from '@lucide/angular';
+  IconAccessible,
+  IconChevronRight,
+  IconCookie,
+  IconFileText,
+  IconHelpCircle,
+  IconMail,
+  IconScale,
+  IconShieldCheck,
+  TablerIcon,
+} from '@tabler/icons-angular';
 import { LanguageService } from '../../core/i18n/language.service';
 import { LegalPage } from '../../core/legal/legal-pages';
 import { AppVersionService } from '../../core/version/app-version.service';
@@ -29,6 +29,7 @@ const GROUPS: readonly { readonly key: string; readonly pages: readonly LegalPag
   imports: [RouterLink, TranslocoPipe, Icon, Logo],
   providers: [provideTranslocoScope('ui', 'legal')],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'fill-page' },
   templateUrl: './about-page.html',
   styleUrl: './about-page.css',
 })
@@ -36,14 +37,14 @@ export class AboutPage {
   protected readonly language = inject(LanguageService).language;
   protected readonly version = inject(AppVersionService).version;
   protected readonly groups = GROUPS;
-  protected readonly chevron = LucideChevronRight;
-  protected readonly icons: Record<LegalPage, LucideIcon> = {
-    faq: LucideCircleHelp,
-    contact: LucideMail,
-    'legal-notice': LucideScale,
-    terms: LucideFileText,
-    privacy: LucideShieldCheck,
-    cookies: LucideCookie,
-    accessibility: LucideAccessibility,
+  protected readonly chevron = IconChevronRight;
+  protected readonly icons: Record<LegalPage, TablerIcon> = {
+    faq: IconHelpCircle,
+    contact: IconMail,
+    'legal-notice': IconScale,
+    terms: IconFileText,
+    privacy: IconShieldCheck,
+    cookies: IconCookie,
+    accessibility: IconAccessible,
   };
 }

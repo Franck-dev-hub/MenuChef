@@ -45,8 +45,7 @@ final class LogController extends AbstractController
         $asked = ListRequest::of($request, ['type' => $types], ['at', 'email'], '-at');
         $where = $parameters = [];
         if ('' !== $asked->search) {
-            $where[] = '(e.email ILIKE :search OR e.ip ILIKE :search)';
-            $parameters['search'] = $asked->pattern();
+            [$where[], $parameters] = $asked->matches(['e.email', 'e.ip']);
         }
         if ('' !== $asked->filters['type']) {
             $where[] = 'e.type = :type';

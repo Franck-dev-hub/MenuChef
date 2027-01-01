@@ -3,6 +3,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { AvatarHue } from '../account/avatar-hues';
 import { NativeSession } from '../platform/native-session';
+import { IdentityProof } from './identity-proof';
 import { Outcome, refusal } from './outcome';
 
 export interface CurrentUser {
@@ -10,7 +11,11 @@ export interface CurrentUser {
   readonly username: string;
   /** Null keeps the accent. Missing from a native build's account saved before it existed. */
   readonly hue?: AvatarHue | null;
+  /** Null until chosen. Missing from a native build's account saved before it existed. */
+  readonly language?: string | null;
   readonly roles: readonly string[];
+  /** False once opened with an external login only. Missing from an account saved before it existed. */
+  readonly hasPassword?: boolean;
 }
 
 // The codes the login can answer: code_required asks for the 2FA code, then the same login again.
@@ -18,6 +23,7 @@ const LOGIN_FAILURES = [
   'invalid_credentials',
   'too_many_attempts',
   'account_suspended',
+  'email_unverified',
   'account_paused',
   'account_deleting',
   'code_required',
@@ -30,6 +36,7 @@ export interface Registration {
   readonly username: string;
   readonly email: string;
   readonly password: string;
+  readonly language: string;
 }
 
 /** The API's code for each field it refused, such as { email: 'taken' }. */
@@ -84,31 +91,13 @@ export class AuthService {
     resume = false,
   ): Promise<LoginFailure | null> {
     try {
-      if (this.session.native) {
-        const answer = await firstValueFrom(
-          this.http.post<{ token: string; user: CurrentUser }>('/api/auth/token', {
-            login,
-            password,
-            code,
-            ...(resume ? { resume } : {}),
-          }),
-        );
-        await this.session.save(answer.token);
-        this.signIn(answer.user);
-
-        return null;
-      }
-      this.current.set(
-        await firstValueFrom(
-          this.http.post<CurrentUser>('/api/auth/login', {
-            login,
-            password,
-            code,
-            ...(resume ? { resume } : {}),
-            _remember_me: remember,
-          }),
-        ),
-      );
+      await this.enter('/api/auth/login', '/api/auth/token', {
+        login,
+        password,
+        code,
+        ...(resume ? { resume } : {}),
+        ...(this.session.native ? {} : { _remember_me: remember }),
+      });
 
       return null;
     } catch (error) {
@@ -118,15 +107,24 @@ export class AuthService {
     }
   }
 
+  /** Signs in at the address of the site or of the apps, and throws the API's refusal. */
+  async enter(site: string, app: string, body: object): Promise<void> {
+    if (!this.session.native) {
+      this.signIn(await firstValueFrom(this.http.post<CurrentUser>(site, body)));
+
+      return;
+    }
+    const answer = await firstValueFrom(
+      this.http.post<{ token: string; user: CurrentUser }>(app, body),
+    );
+    await this.session.save(answer.token);
+    this.signIn(answer.user);
+  }
+
+  // Signs no one in: the login refuses the account until its mailed link is confirmed.
   async register(registration: Registration): Promise<Outcome> {
     try {
-      this.current.set(
-        await firstValueFrom(this.http.post<CurrentUser>('/api/auth/register', registration)),
-      );
-      // The account exists, but the session the API opened is a cookie the build never sends.
-      if (this.session.native) {
-        await this.login(registration.email, registration.password);
-      }
+      await firstValueFrom(this.http.post('/api/auth/register', registration));
 
       return { ok: true };
     } catch (error) {
@@ -145,17 +143,12 @@ export class AuthService {
     }
   }
 
-  async reset(
+  // A new password ends every session: the one of this browser is forgotten too.
+  reset(
     link: { email: string; expires: number; hash: string },
     password: string,
   ): Promise<Outcome> {
-    try {
-      await firstValueFrom(this.http.post('/api/auth/password/reset', { ...link, password }));
-
-      return { ok: true };
-    } catch (error) {
-      return refusal(error);
-    }
+    return this.leave('/api/auth/password/reset', { ...link, password });
   }
 
   /** Signs this session in again: a new password ends every session, this one included. */
@@ -202,13 +195,23 @@ export class AuthService {
     return this.update('/api/auth/account/avatar', { hue });
   }
 
+  async changeLanguage(language: string): Promise<Outcome> {
+    return this.update('/api/auth/account/language', { language });
+  }
+
+  /** The code an account without a password gives instead. */
+  async mailCode(language: string): Promise<Outcome> {
+    try {
+      await firstValueFrom(this.http.post('/api/auth/account/code', { language }));
+
+      return { ok: true };
+    } catch (error) {
+      return refusal(error);
+    }
+  }
+
   /** Mails a link to the new address: the email changes only once it is opened. */
-  async changeEmail(change: {
-    email: string;
-    password: string;
-    code: string;
-    language: string;
-  }): Promise<Outcome> {
+  async changeEmail(change: IdentityProof & { email: string; language: string }): Promise<Outcome> {
     try {
       await firstValueFrom(this.http.post('/api/auth/account/email', change));
 
@@ -224,15 +227,11 @@ export class AuthService {
   }
 
   // The next login asks to take the account back.
-  pauseAccount(confirm: { password: string; code: string }): Promise<Outcome> {
+  pauseAccount(confirm: IdentityProof): Promise<Outcome> {
     return this.leave('/api/auth/account/pause', confirm);
   }
 
-  deleteAccount(confirm: {
-    confirmation: string;
-    password: string;
-    code: string;
-  }): Promise<Outcome> {
+  deleteAccount(confirm: IdentityProof & { confirmation: string }): Promise<Outcome> {
     return this.leave('/api/auth/account/delete', confirm);
   }
 

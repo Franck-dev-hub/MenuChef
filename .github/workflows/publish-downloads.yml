@@ -1,6 +1,6 @@
 name: Publish downloads
 
-# The files served at /downloads/<name>/ on the prod site: pull-deploy.sh copies this image there.
+# The files served at /downloads/<name>/ on the prod and preprod sites: pull-deploy.sh copies this image there.
 on:
   workflow_call:
     inputs:
@@ -30,6 +30,7 @@ jobs:
       IMAGE: ${{ fromJSON(needs.versions.outputs.env).DOCKER_REGISTRY }}/downloads-${{ inputs.name }}
       CADDY_VERSION: ${{ fromJSON(needs.versions.outputs.env).CADDY_VERSION }}
       TAG: ${{ github.ref_name }}
+      SITE: ${{ contains(github.ref_name, '-rc.') && 'preprod' || 'prod' }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -49,7 +50,7 @@ jobs:
       - name: Build and push
         run: |
           docker buildx build --platform linux/arm64,linux/amd64 --push --build-arg CADDY_VERSION \
-            -t "${IMAGE}:${TAG}" -t "${IMAGE}:prod" -f - files <<'DOCKERFILE'
+            -t "${IMAGE}:${TAG}" -t "${IMAGE}:${SITE}" -f - files <<'DOCKERFILE'
           # Caddy for its shell: the prod stack pulls this image anyway.
           ARG CADDY_VERSION
           FROM caddy:${CADDY_VERSION}

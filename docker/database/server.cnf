@@ -1,0 +1,10 @@
+[mariadb]
+# Exact, as the code expects: the default takes "jose@" and "josé@" for one address, so for one account.
+character-set-server = utf8mb4
+collation-server = utf8mb4_nopad_bin
+# A value that does not fit is refused, never cut or turned into another.
+sql-mode = STRICT_ALL_TABLES,ONLY_FULL_GROUP_BY,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+# No statement reads a file of the client.
+local-infile = 0
+# Fewer locks between the rows two requests touch.
+transaction-isolation = READ-COMMITTED

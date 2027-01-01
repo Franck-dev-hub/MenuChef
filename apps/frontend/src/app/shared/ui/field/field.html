@@ -6,6 +6,9 @@
 >
   <label class="field__label" [for]="id">
     {{ label() }}
+    @if (required()) {
+      <span class="field__required" aria-hidden="true">*</span>
+    }
     @if (optional()) {
       <span class="field__optional">{{ 'ui.field.optional' | transloco }}</span>
     }

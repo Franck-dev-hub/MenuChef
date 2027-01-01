@@ -1,0 +1,42 @@
+<!-- t(auth.failure.invalid_link, auth.failure.already_linked, auth.failure.invalid_code) -->
+<!-- t(auth.failure.too_many_attempts, auth.failure.unknown) -->
+<app-auth-card [heading]="'auth.external.link' | transloco">
+  @if (failure(); as failure) {
+    <p class="auth-card__error" role="alert">{{ 'auth.failure.' + failure | transloco }}</p>
+  }
+  @switch (status()) {
+    @case ('checking') {
+      <p class="auth-card__lead" role="status">{{ 'auth.confirmEmail.pending' | transloco }}</p>
+    }
+    @case ('ready') {
+      @if (account(); as account) {
+        <form class="auth-card__form" novalidate (ngSubmit)="confirm()">
+          <p class="auth-card__lead">{{ 'auth.external.confirm' | transloco: account }}</p>
+          @if (asksCode()) {
+            <app-field
+              autocomplete="one-time-code"
+              required
+              [icon]="codeIcon"
+              [label]="'auth.code.label' | transloco"
+              [hint]="'auth.code.hint' | transloco"
+              [(value)]="code"
+            />
+          }
+          <app-button type="submit" block [disabled]="pending()">
+            {{ 'auth.external.add' | transloco }}
+          </app-button>
+        </form>
+      }
+    }
+    @case ('done') {
+      <p class="auth-card__notice" role="status">{{ 'auth.external.done' | transloco }}</p>
+    }
+  }
+  @if (status() === 'done' || status() === 'over') {
+    <p class="auth-card__foot">
+      <a class="auth-card__link" [routerLink]="['/', language(), 'login']">{{
+        'auth.submit' | transloco
+      }}</a>
+    </p>
+  }
+</app-auth-card>

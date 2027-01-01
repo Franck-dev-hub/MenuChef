@@ -6,9 +6,10 @@ namespace App\Privacy;
 
 use App\Entity\SecurityEvent;
 use App\Entity\User;
+use App\Security\SecurityLog;
 use Doctrine\ORM\EntityManagerInterface;
 
-// The security events under the account's email, as kept for 90 days: IPs included, they are its own.
+// The security events under the account's email, as kept for 90 days, since it holds that email.
 final readonly class SecurityLogData implements PersonalData
 {
     public function __construct(private EntityManagerInterface $entityManager)
@@ -22,12 +23,19 @@ final readonly class SecurityLogData implements PersonalData
 
     public function export(User $user): array
     {
-        $events = $this->entityManager->getRepository(SecurityEvent::class)->findBy(['email' => $user->getEmail()], ['at' => 'ASC']);
+        $repository = $this->entityManager->getRepository(SecurityEvent::class);
+        // The address may have had another owner, whose IPs are not this account's to read.
+        $moved = $repository->findOneBy(['email' => $user->getEmail(), 'type' => SecurityLog::EMAIL_CHANGED], ['id' => 'DESC'])?->getAt();
+        $since = max($user->getCreatedAt(), $moved);
+        $events = array_filter(
+            $repository->findBy(['email' => $user->getEmail()], ['id' => 'ASC']),
+            static fn (SecurityEvent $event): bool => $event->getAt() >= $since,
+        );
 
         return array_map(static fn (SecurityEvent $event): array => [
             'at' => $event->getAt()->format(\DATE_ATOM),
             'type' => $event->getType(),
             'ip' => $event->getIp(),
-        ], $events);
+        ], array_values($events));
     }
 }

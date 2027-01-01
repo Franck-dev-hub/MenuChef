@@ -1,4 +1,4 @@
-@if (pages().length > 0) {
+@if (pages().length > 0 || landingLeft()) {
   <aside
     #banner
     class="placeholder-banner"
@@ -10,6 +10,11 @@
     @if (!folded()) {
       <p class="placeholder-banner__text">
         {{ 'ui.placeholders.lead' | transloco }}
+        @if (landingLeft()) {
+          <a class="placeholder-banner__link" [routerLink]="['/', language()]">{{
+            'ui.placeholders.landing' | transloco
+          }}</a>
+        }
         @for (item of pages(); track item.page) {
           <a
             class="placeholder-banner__link"

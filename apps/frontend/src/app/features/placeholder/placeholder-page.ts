@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideIcon } from '@lucide/angular';
+import { TablerIcon } from '@tabler/icons-angular';
 import { InterestPoll } from '../../shared/ui/interest-poll/interest-poll';
 import { StatusPage } from '../../shared/ui/status-page/status-page';
 
@@ -22,7 +22,7 @@ import { StatusPage } from '../../shared/ui/status-page/status-page';
 export class PlaceholderPage {
   /** A translation key, from the route data. */
   readonly title = input.required<string>();
-  readonly icon = input.required<LucideIcon>();
+  readonly icon = input.required<TablerIcon>();
 
   // The page's key in app.pages.ts, the end of "app.pages.<key>": the back office shows it.
   protected readonly feature = computed(() => this.title().split('.').at(-1) ?? '');

@@ -33,6 +33,7 @@ final class TwoFactorTest extends WebTestCase
         $this->entityManager->createQuery('DELETE FROM '.User::class)->execute();
         $this->user = new User(self::EMAIL, 'ada');
         $this->user->setPassword($container->get(UserPasswordHasherInterface::class)->hashPassword($this->user, self::PASSWORD));
+        $this->user->verifyEmail();
         $this->entityManager->persist($this->user);
         $this->entityManager->flush();
     }
@@ -40,7 +41,7 @@ final class TwoFactorTest extends WebTestCase
     public function testTheScannedSecretTurnsItOnWithTenBackupCodes(): void
     {
         $this->client->loginUser($this->user);
-        $setup = $this->json('POST', '/api/auth/two-factor/start');
+        $setup = $this->json('POST', '/api/auth/two-factor/start', ['password' => self::PASSWORD]);
         self::assertStringStartsWith('otpauth://totp/', $setup['uri']);
         self::assertStringStartsWith('data:image/svg+xml;base64,', $setup['qr']);
 
@@ -55,7 +56,7 @@ final class TwoFactorTest extends WebTestCase
     public function testNeitherTheSecretNorTheBackupCodesAreStoredInClear(): void
     {
         $this->client->loginUser($this->user);
-        $setup = $this->json('POST', '/api/auth/two-factor/start');
+        $setup = $this->json('POST', '/api/auth/two-factor/start', ['password' => self::PASSWORD]);
         $codes = $this->json('POST', '/api/auth/two-factor/confirm', ['code' => self::code($setup['secret'])])['backupCodes'];
 
         $row = $this->entityManager->getConnection()->fetchAssociative('SELECT secret, backup_codes FROM two_factor');

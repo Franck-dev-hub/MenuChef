@@ -25,6 +25,8 @@ describe('AuthService in a native build', () => {
 
         return Promise.resolve();
       },
+      readEntry: () => Promise.resolve(null),
+      saveEntry: () => Promise.resolve(),
     };
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
@@ -50,15 +52,18 @@ describe('AuthService in a native build', () => {
     expect(auth.user()?.username).toBe('ada');
   });
 
-  it('asks for a token right after a sign-up', async () => {
-    const registration = { username: 'ada', email: ADA.email, password: 'a long passphrase' };
-    const registered = auth.register(registration);
-    http.expectOne('/api/auth/register').flush(ADA, { status: 201, statusText: '' });
-    await Promise.resolve();
-    http.expectOne('/api/auth/token').flush({ token: TOKEN, user: ADA });
+  it('asks for no token after a sign-up: the address is not confirmed yet', async () => {
+    const registered = auth.register({
+      username: 'ada',
+      email: ADA.email,
+      password: 'a long passphrase',
+      language: 'fr',
+    });
+    http.expectOne('/api/auth/register').flush(null, { status: 204, statusText: '' });
 
     expect(await registered).toEqual({ ok: true });
-    expect(saved).toBe(TOKEN);
+    http.expectNone('/api/auth/token');
+    expect(saved).toBeNull();
   });
 
   it('forgets a token the API no longer knows', async () => {

@@ -32,6 +32,7 @@ final class AccountStateTest extends WebTestCase
         $this->entityManager->createQuery('DELETE FROM '.User::class)->execute();
         $user = new User(self::EMAIL, 'ada');
         $user->setPassword($container->get(UserPasswordHasherInterface::class)->hashPassword($user, self::PASSWORD));
+        $user->verifyEmail();
         $this->entityManager->persist($user);
         $this->entityManager->flush();
     }

@@ -1,5 +1,5 @@
 <!-- t(auth.devices.web, auth.devices.app) -->
-@for (device of devices.value() ?? []; track device.id) {
+@for (device of shown(); track device.id) {
   <div class="settings-section__row">
     <span class="account-devices__device">
       <app-icon class="account-devices__icon" [icon]="icons[device.kind]" />
@@ -28,5 +28,12 @@
         >{{ 'auth.devices.signOut' | transloco }}</app-button
       >
     }
+  </div>
+}
+@if (hidden() > 0) {
+  <div class="settings-section__row account-devices__more">
+    <app-button variant="ghost" (click)="all.set(true)">{{
+      'auth.devices.all' | transloco: { count: hidden() }
+    }}</app-button>
   </div>
 }

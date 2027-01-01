@@ -32,6 +32,8 @@ describe('ChangelogService', () => {
       version,
       readToken: () => Promise.resolve(null),
       saveToken: () => Promise.resolve(),
+      readEntry: () => Promise.resolve(null),
+      saveEntry: () => Promise.resolve(),
     };
     TestBed.configureTestingModule({
       providers: [{ provide: LanguageService, useValue: { language: signal('en-GB') } }],

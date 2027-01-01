@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideAtSign } from '@lucide/angular';
+import { IconAt } from '@tabler/icons-angular';
 import { debounceTime, distinctUntilChanged, from, map, of, switchMap } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
 import { Button } from '../../../shared/ui/button/button';
@@ -27,7 +27,7 @@ export class UsernameChange {
   private readonly transloco = inject(TranslocoService);
 
   protected readonly user = this.auth.user;
-  protected readonly icon = LucideAtSign;
+  protected readonly icon = IconAt;
   protected readonly opened = signal(false);
   protected readonly username = signal('');
   protected readonly pending = signal(false);

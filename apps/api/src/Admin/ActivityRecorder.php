@@ -45,7 +45,7 @@ final readonly class ActivityRecorder
             return;
         }
         $this->connection->executeStatement(
-            'INSERT INTO account_activity (day, user_id, first_at) VALUES (?, ?, ?) ON CONFLICT DO NOTHING',
+            'INSERT INTO account_activity (day, user_id, first_at) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE first_at = first_at',
             [$now->format('Y-m-d'), $user->getId(), $now->format('Y-m-d H:i:s')],
         );
         // Once a day at most, with the first write of the day.

@@ -1,6 +1,7 @@
 import { HttpClient, HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { IdentityProof } from './identity-proof';
 import { Outcome, refusal } from './outcome';
 
 export interface Device {
@@ -19,7 +20,7 @@ export class AccountDataService {
   private readonly document = inject(DOCUMENT);
 
   // The API names the file: the browser saves it as it would a link to it.
-  async exportData(confirm: { password: string; code: string }): Promise<Outcome> {
+  async exportData(confirm: IdentityProof): Promise<Outcome> {
     try {
       const answer = await firstValueFrom(
         this.http.post('/api/auth/account/export', confirm, {

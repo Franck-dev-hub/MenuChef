@@ -48,6 +48,19 @@ describe('LanguageService', () => {
     expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBe(other);
   });
 
+  it('puts an address under the prefix of a language the app speaks only', () => {
+    const languages = TestBed.inject(LanguageService);
+    const address = (url: string, language: string | null): string =>
+      languages.under(url, language);
+
+    expect(address(`/${first}/items/12?tab=steps#top`, other)).toBe(
+      `/${other}/items/12?tab=steps#top`,
+    );
+    expect(address('/items', other)).toBe(`/${other}/items`);
+    expect(address(`/${first}/items`, 'xx-XX')).toBe(`/${first}/items`);
+    expect(address(`/${first}/items`, null)).toBe(`/${first}/items`);
+  });
+
   it('switches language on the same page, keeping the query', async () => {
     const router = TestBed.inject(Router);
     await router.navigateByUrl(`/${first}/items/12?tab=steps`);

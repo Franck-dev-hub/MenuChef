@@ -22,6 +22,10 @@ describe('password rules', () => {
 
   it('checks the length first, then the identity', () => {
     expect(passwordError('court', [])?.key).toBe('auth.errors.password.too_short');
+    expect(passwordError('a'.repeat(11), [])?.params).toEqual({ missing: 1 });
+    expect(passwordError('a'.repeat(12), [])).toBeNull();
+    expect(passwordError('123456789012345', [])?.key).toBe('auth.errors.password.digits_only');
+    expect(passwordError('1234567890123456', [])).toBeNull();
     expect(passwordError('a'.repeat(101), [])?.key).toBe('auth.errors.password.too_long');
     expect(passwordError('une longue phrase avec sacha', ['sacha'])?.key).toBe(
       'auth.errors.password.contains_identity',

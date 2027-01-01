@@ -5,10 +5,16 @@ cache:
         native_tokens.cache:
             adapter: cache.adapter.redis
             provider: '%env(REDIS_SESSION_URL)%'
+        # The external logins under way and the mailed codes, a few minutes each.
+        sign_in.cache:
+            adapter: cache.adapter.redis
+            provider: '%env(REDIS_SESSION_URL)%'
 
 # An array pool is emptied after each request: the token of a test would not reach the next one.
 when@test:
     cache:
         pools:
             native_tokens.cache:
+                adapter: cache.adapter.filesystem
+            sign_in.cache:
                 adapter: cache.adapter.filesystem

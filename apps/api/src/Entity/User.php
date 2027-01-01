@@ -44,9 +44,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $pausedAt = null;
 
+    // While null, the login refuses the account and the purge ends up deleting it.
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $emailVerifiedAt = null;
+
     // Null keeps the accent: the front end holds the list of hues.
     #[ORM\Column(length: 16, nullable: true)]
     private ?string $avatarHue = null;
+
+    // Null keeps the language of the page: an account made before it was kept has none.
+    #[ORM\Column(length: 12, nullable: true)]
+    private ?string $language = null;
 
     // Sessions, remember-me cookies and app tokens are signed on it: a new stamp ends them all.
     #[ORM\Column(length: 32)]
@@ -75,6 +83,21 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
         $this->endSessions();
     }
 
+    public function getEmailVerifiedAt(): ?\DateTimeImmutable
+    {
+        return $this->emailVerifiedAt;
+    }
+
+    public function isEmailVerified(): bool
+    {
+        return $this->emailVerifiedAt instanceof \DateTimeImmutable;
+    }
+
+    public function verifyEmail(): void
+    {
+        $this->emailVerifiedAt ??= new \DateTimeImmutable();
+    }
+
     public function getUsername(): string
     {
         return $this->username;
@@ -96,6 +119,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     public function setAvatarHue(?string $hue): void
     {
         $this->avatarHue = $hue;
+    }
+
+    public function getLanguage(): ?string
+    {
+        return $this->language;
+    }
+
+    public function setLanguage(?string $language): void
+    {
+        $this->language = $language;
     }
 
     public function getId(): ?int

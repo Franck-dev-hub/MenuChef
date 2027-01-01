@@ -11,7 +11,6 @@
 }
 
 <!-- t(auth.errors.email.invalid, auth.errors.email.taken, auth.errors.email.same) -->
-<!-- t(auth.failure.too_many_attempts, auth.failure.unknown) -->
 <app-dialog
   [heading]="'auth.changeEmail.title' | transloco"
   [open]="opened()"
@@ -28,6 +27,7 @@
     </div>
   } @else if (opened()) {
     <form class="account-dialog" novalidate (ngSubmit)="submit()">
+      <p class="account-dialog__required">{{ 'auth.required' | transloco }}</p>
       <app-field
         type="email"
         autocomplete="email"
@@ -37,38 +37,7 @@
         [error]="errors().email ? ('auth.errors.email.' + errors().email | transloco) : undefined"
         [(value)]="email"
       />
-      <app-field
-        type="password"
-        autocomplete="current-password"
-        required
-        [icon]="icons.lock"
-        [label]="'auth.password.label' | transloco"
-        [error]="
-          failure() === 'invalid_password'
-            ? ('auth.twoFactor.failure.invalid_password' | transloco)
-            : undefined
-        "
-        [(value)]="password"
-      />
-      @if (needsCode()) {
-        <app-field
-          autocomplete="one-time-code"
-          required
-          [icon]="icons.code"
-          [label]="'auth.twoFactor.setup.code' | transloco"
-          [error]="
-            failure() === 'invalid_code'
-              ? ('auth.twoFactor.failure.invalid_code' | transloco)
-              : undefined
-          "
-          [(value)]="code"
-        />
-      }
-      @if (failure() === 'too_many_attempts' || failure() === 'unknown') {
-        <p class="account-dialog__error" role="alert">
-          {{ 'auth.failure.' + failure() | transloco }}
-        </p>
-      }
+      <app-identity-fields [failure]="failure()" [(proof)]="proof" />
       <div class="account-dialog__actions">
         <app-button variant="ghost" (click)="close()">{{
           'auth.twoFactor.cancel' | transloco

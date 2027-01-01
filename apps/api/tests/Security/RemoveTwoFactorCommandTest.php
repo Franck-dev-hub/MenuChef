@@ -16,13 +16,14 @@ use Symfony\Component\Console\Tester\CommandTester;
 
 final class RemoveTwoFactorCommandTest extends KernelTestCase
 {
-    public function testItTurnsOffTheCodeSignsOutAndLogs(): void
+    public function testItTurnsOffTheCodeAndTheAdminRoleSignsOutAndLogs(): void
     {
         $kernel = self::bootKernel();
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $entityManager->createQuery('DELETE FROM '.SecurityEvent::class)->execute();
         $entityManager->createQuery('DELETE FROM '.User::class)->execute();
         $user = new User('ada@example.com', 'ada');
+        $user->setRoles(['ROLE_ADMIN']);
         $entityManager->persist($user);
         $entityManager->flush();
         $codes = self::getContainer()->get(TwoFactorCodes::class);
@@ -36,6 +37,8 @@ final class RemoveTwoFactorCommandTest extends KernelTestCase
         $user = self::getContainer()->get(UserRepository::class)->findOneByEmail('ada@example.com');
         self::assertInstanceOf(User::class, $user);
         self::assertFalse($codes->isOn($user));
+        self::assertSame(['ROLE_USER'], $user->getRoles());
+        self::assertStringContainsString('app:user:promote', $tester->getDisplay());
         self::assertNotSame($stamp, $user->getSessionStamp());
         self::assertSame(1, $entityManager->getRepository(SecurityEvent::class)->count(['type' => SecurityLog::TWO_FACTOR_OFF]));
     }

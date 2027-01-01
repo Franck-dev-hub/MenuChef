@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace ci;
 
+use Castor\Attribute\AsOption;
 use Castor\Attribute\AsTask;
 
 use function Castor\capture;
 use function Castor\io;
 use function Castor\run;
+
+// In seconds. A slower CI ends up bypassed.
+const TIME_LIMIT = 120;
 
 const IMAGES = [
     'api' => ['docker/Dockerfile', 'frankenphp_release'],
@@ -86,11 +90,48 @@ function tree(): ?string
     }
 }
 
-#[AsTask(name: 'all', description: 'Run every CI check, Docker builds included', aliases: ['ci'])]
-function all(): void
+#[AsTask(name: 'light', description: 'Run the checks of a push: lint, security, unit tests and the main browser tests, in 2 minutes at most', aliases: ['ci'])]
+function light(
+    #[AsOption(description: 'Accept a run over the time limit, on a stack that just started')]
+    bool $noLimit = false,
+): void {
+    $start = microtime(true);
+    $steps = ['project' => \lint\project(...), 'frontend' => frontend(...), 'backend' => backend(...)];
+    // The playwright option brings it.
+    if (\function_exists('tests\main_e2e')) {
+        $steps['browser'] = \tests\main_e2e(...);
+    }
+    // The preprod option brings it.
+    if (\function_exists('tests\preprod_gate')) {
+        $steps['preprod'] = \tests\preprod_gate(...);
+    }
+    $rows = [];
+    foreach ($steps as $name => $step) {
+        $stepStart = microtime(true);
+        $step();
+        $rows[] = [$name, \sprintf('%d s', microtime(true) - $stepStart)];
+    }
+
+    $seconds = (int) (microtime(true) - $start);
+    io()->table(['Step', 'Time'], $rows);
+    if (!$noLimit && $seconds > TIME_LIMIT) {
+        throw new \RuntimeException(\sprintf('The checks pass but took %d s, over the limit of %d s: speed up the slowest step, or leave its test to "castor ci:full".', $seconds, TIME_LIMIT));
+    }
+    io()->success(\sprintf('CI checks passed in %d s.', $seconds));
+}
+
+#[AsTask(name: 'full', description: 'Run every check, before a release: the light ones, the image builds and every browser test')]
+function full(): void
 {
     \lint\project();
     frontend();
     backend();
     docker();
+    if (\function_exists('tests\preprod_gate')) {
+        \tests\preprod_gate();
+    }
+    if (\function_exists('tests\e2e')) {
+        \tests\e2e();
+    }
+    io()->success('Every check passed.');
 }

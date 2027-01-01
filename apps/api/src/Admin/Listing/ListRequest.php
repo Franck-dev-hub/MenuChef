@@ -46,10 +46,26 @@ final readonly class ListRequest
         return '' !== $this->search || [] !== array_filter($this->filters, static fn (string $value): bool => '' !== $value);
     }
 
-    // For LIKE: a typed % or _ is a character, not a wildcard.
-    public function pattern(): string
+    /**
+     * The typed text anywhere in one of the columns, whatever its case and accents.
+     *
+     * @param list<string> $columns
+     * @param string       $name    another one for a second search in the same query
+     *
+     * @return array{string, array<string, string>} the condition and its parameters: each one serves once
+     */
+    public function matches(array $columns, string $name = 'search'): array
     {
-        return '%'.addcslashes($this->search, '%_\\').'%';
+        // A typed % or _ is a character, not a wildcard.
+        $pattern = '%'.addcslashes($this->search, '%_\\').'%';
+        $conditions = $parameters = [];
+        foreach ($columns as $rank => $column) {
+            // The tables compare exactly: a search does not.
+            $conditions[] = $column.' LIKE :'.$name.$rank.' COLLATE utf8mb4_unicode_ci';
+            $parameters[$name.$rank] = $pattern;
+        }
+
+        return ['('.implode(' OR ', $conditions).')', $parameters];
     }
 
     public function sortKey(): string

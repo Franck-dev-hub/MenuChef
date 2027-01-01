@@ -7,7 +7,7 @@ ARG NODEJS_VERSION
 ARG PHP_EXTENSION_INSTALLER_VERSION
 ARG CASTOR_VERSION
 ARG PNPM_VERSION
-ARG PHP_EXTENSIONS="intl opcache apcu pdo_pgsql sodium"
+ARG PHP_EXTENSIONS="intl opcache apcu pdo_mysql sodium"
 ARG USER=app
 ARG USER_ID=1000
 ARG GROUP_ID=1000
@@ -23,6 +23,18 @@ FROM scratch AS castor
 ARG CASTOR_VERSION
 
 ADD https://github.com/jolicode/castor/releases/download/v${CASTOR_VERSION}/castor.linux-amd64.phar /castor
+
+# Mail clients show no SVG: the account mails join this PNG of the light logo.
+# The dark one holds a color-mix() the converter cannot read.
+FROM php:${PHP_VERSION}-cli AS mail_logo
+
+# hadolint ignore=DL3008
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends librsvg2-bin \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY apps/frontend/public/logo-light.svg /logo.svg
+RUN rsvg-convert --width 56 --height 56 --keep-aspect-ratio --output /logo.png /logo.svg
 
 # FrankenPHP base (web server with embedded Caddy for the Symfony/API Platform app)
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION} AS frankenphp_base
@@ -99,6 +111,7 @@ RUN echo 'alias ll="ls -alFh"' >> /home/${USER}/.bashrc \
     && echo 'alias sf="bin/console"' >> /home/${USER}/.bashrc
 
 COPY --link docker/php/php.dev.ini $PHP_INI_DIR/conf.d/dev.ini
+COPY --link --from=mail_logo /logo.png /usr/local/share/mail/logo.png
 
 USER ${USER}
 WORKDIR /home/${USER}/sources/api
@@ -206,11 +219,12 @@ LABEL org.opencontainers.image.version=${RELEASE_VERSION}
 COPY --from=app_sources --chown=${USER_ID}:${GROUP_ID} /sources /home/${USER}/sources/api
 COPY --from=app_sources /share/docker-entrypoint-share.sh /usr/local/lib/docker-entrypoint-share.sh
 
-# Pre-chown var/ for the api_var volume, dev/CI use the `user:` override instead.
-RUN mkdir -p /home/${USER}/sources/api/var/cache /home/${USER}/sources/api/var/log \
+# Pre-chown var/ for the api_state volume, dev/CI use the `user:` override instead.
+RUN mkdir -p /home/${USER}/sources/api/var/cache /home/${USER}/sources/api/var/log /home/${USER}/sources/api/var/state \
     && chown -R ${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/var
 
 COPY --link docker/php/php.prod.ini $PHP_INI_DIR/conf.d/prod.ini
+COPY --link --from=mail_logo /logo.png /usr/local/share/mail/logo.png
 RUN sed -i "s/__USER__/${USER}/" "$PHP_INI_DIR/conf.d/prod.ini"
 COPY --link docker/caddy/api.Caddyfile /etc/frankenphp/Caddyfile
 COPY --link --chmod=755 docker/frankenphp/docker-entrypoint.sh /usr/local/bin/docker-entrypoint

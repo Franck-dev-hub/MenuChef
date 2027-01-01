@@ -10,8 +10,23 @@ export interface NativeShell {
   readonly version: string;
   readToken(): Promise<string | null>;
   saveToken(token: string | null): Promise<void>;
+  /** The entry login of the preprod, as base64 of user:password, kept in the OS vault too. */
+  readEntry(): Promise<string | null>;
+  saveEntry(entry: string | null): Promise<void>;
   /** Absent from a build that never updates itself, such as the Play Store's. */
   readonly updates?: NativeUpdates;
+  /** Absent from a build older than it: the web app then offers no external login. */
+  readonly externalLogin?: NativeExternalLogin;
+}
+
+// Google refuses its sign-in inside an app's window: it opens in the browser instead.
+export interface NativeExternalLogin {
+  /** Where the browser gives the hand back, ready for one login. Its page there shows message. */
+  returnUri(message: string): Promise<string>;
+  /** Opens a page of the API in the browser. */
+  open(url: string): Promise<void>;
+  /** Called with the address the browser came back to, one that started the app included. */
+  onReturn(listener: (url: string) => void): void;
 }
 
 export interface NativeUpdates {

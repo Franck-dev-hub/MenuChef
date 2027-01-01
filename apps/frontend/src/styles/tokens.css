@@ -14,15 +14,25 @@
   --hover: rgb(27 34 48 / 0.07);
   /* Hover draws an edge, never a fill: a filled hover reads as a selection. */
   --hover-edge: var(--accent);
-  --action: #1b2230;
-  --on-action: #ffffff;
-  --action-hover: #2e3747;
+  /* The main button of a page wears the accent, in every app. */
+  --action: var(--accent);
+  --on-action: var(--on-accent);
+  --action-hover: color-mix(in oklch, var(--accent) 85%, var(--ink));
   --accent: #2361d1;
   --on-accent: #ffffff;
   /* Mixed from the accent, so an app that changes only --accent keeps matching tints. */
   --accent-soft: color-mix(in oklch, var(--accent) 12%, var(--surface));
   --on-accent-soft: color-mix(in oklch, var(--accent) 75%, var(--ink));
+  /* The chosen option of a group of segments. */
+  --selected: var(--surface);
+  --on-selected: var(--ink);
+  /* What sits behind an icon: in a row of cards, then alone on an empty screen. */
+  --tile: var(--accent-soft);
+  --tile-size: 2.5rem;
+  --tile-lone: var(--raised);
   --focus: var(--accent);
+  /* The tint behind the sign-in card and the landing: transparent turns it off. */
+  --glow: color-mix(in oklch, var(--accent) 16%, transparent);
   --knob: #ffffff;
   --success: #0f7a43;
   --success-soft: #e2f2e9;
@@ -32,6 +42,9 @@
   /* GitHub's danger zone red: the edge of what cannot be undone. */
   --danger-edge: #d1242f;
   --danger-soft: #fae3e4;
+  /* Violet, apart from the accent on purpose: the dev strip must never pass for the brand. */
+  --environment-dev: #734dac;
+  --environment-preprod: var(--warning);
   --scrim: rgb(27 34 48 / 0.48);
   --shadow-overlay: 0 12px 32px rgb(17 19 24 / 0.16);
 
@@ -67,11 +80,33 @@
   /* 44px: WCAG 2.5.5 (AAA), above the 24px of 2.5.8. */
   --target-min: 2.75rem;
   --control-height: 3rem;
+  /* The rows of a ledger: airy, the panel reads as a few calm choices. */
+  --row-height: 5.25rem;
+  /* The rows of the settings: their least height, their inset, then the buttons and segments in them. */
+  --setting-height: 4rem;
+  --setting-inset: var(--space-3);
+  --setting-control: var(--control-height);
+  --setting-segment: var(--target-min);
   --tab-bar-height: 4rem;
   --rail-width: 4.5rem;
   --sidebar-width: 14.5rem;
+  /* The frame of every page: its widest, its sides, the room above its title. */
   --content-max: 75rem;
+  --page-gutter: 1rem;
+  --page-top: 1rem;
   --duration: 200ms;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --page-gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  :root {
+    --page-gutter: 2.5rem;
+  }
 }
 
 :root[data-theme='dark'] {
@@ -87,9 +122,6 @@
   --line: #6f7a8a;
   --line-soft: #2c3542;
   --hover: rgb(233 237 242 / 0.08);
-  --action: #e9edf2;
-  --on-action: #151a22;
-  --action-hover: #c3cad4;
   --accent: #6898f0;
   --on-accent: #151a22;
   --knob: #e9edf2;
@@ -100,6 +132,7 @@
   --danger: #ff7a7f;
   --danger-edge: #da3633;
   --danger-soft: #3d1f24;
+  --environment-dev: #a082d5;
   --scrim: rgb(5 7 10 / 0.72);
   --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
 }

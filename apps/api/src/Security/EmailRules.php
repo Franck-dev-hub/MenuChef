@@ -28,7 +28,8 @@ final readonly class EmailRules
      */
     public function check(string $email): ?string
     {
-        if (mb_strlen($email) > 180 || false === filter_var($email, \FILTER_VALIDATE_EMAIL)) {
+        // A quoted local part may hold a separator, which hides a formula in the CSV export of the accounts.
+        if (mb_strlen($email) > 180 || str_contains($email, '"') || false === filter_var($email, \FILTER_VALIDATE_EMAIL)) {
             return 'invalid';
         }
 

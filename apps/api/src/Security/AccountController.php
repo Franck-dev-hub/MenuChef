@@ -17,7 +17,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// One's own account: password, email, username and avatar.
+// One's own account: password, email, username, avatar and language.
 final readonly class AccountController
 {
     // The same list as AVATAR_HUES in the front end's core/account/avatar-hues.ts.
@@ -35,6 +35,7 @@ final readonly class AccountController
         private SessionKeeper $keeper,
         private SecurityMails $mails,
         private SecurityLog $log,
+        private AccountLanguage $languages,
         private RateLimiterFactoryInterface $usernameCheckLimiter,
     ) {
     }
@@ -91,6 +92,22 @@ final readonly class AccountController
         return new JsonResponse(AuthController::describe($user));
     }
 
+    // No password asked, as for the avatar: the language changes nothing about the account's safety.
+    #[Route('/api/auth/account/language', name: 'account_language', methods: ['POST'])]
+    #[IsGranted('IS_AUTHENTICATED')]
+    public function language(#[CurrentUser] User $user, Request $request): JsonResponse
+    {
+        $language = $this->languages->known($request->toArray()['language'] ?? null);
+        if (null === $language) {
+            return new JsonResponse(['error' => 'invalid_language'], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        $user->setLanguage($language);
+        $this->entityManager->flush();
+
+        return new JsonResponse(AuthController::describe($user));
+    }
+
     // A new password ends every other session: this one is signed in again, or gets a new token.
     #[Route('/api/auth/account/password', name: 'account_password', methods: ['POST'])]
     #[IsGranted('IS_AUTHENTICATED')]
@@ -114,7 +131,9 @@ final readonly class AccountController
         $this->log->record(SecurityLog::PASSWORD_CHANGED, $user->getEmail());
         $this->mails->passwordChanged($user);
 
-        return $this->keeper->keep($user, $request);
+        $token = $this->keeper->keep($user, $request);
+
+        return null === $token ? new JsonResponse(null, Response::HTTP_NO_CONTENT) : new JsonResponse(['token' => $token]);
     }
 
     // The password, and the code once 2FA is on: a session left open cannot move the account.
@@ -133,8 +152,7 @@ final readonly class AccountController
             return new JsonResponse(['errors' => ['email' => $error]], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        $language = IdentityCheck::text($body, 'language');
-        $this->links->send($user, $email, 1 === preg_match('/^[a-z]{2}(-[A-Z]{2})?$/', $language) ? $language : 'en-GB');
+        $this->links->send($user, $email, MailLanguage::of($body));
         $this->log->record(SecurityLog::EMAIL_CHANGE_ASKED, $user->getEmail());
 
         return new JsonResponse(null, Response::HTTP_ACCEPTED);
@@ -149,7 +167,7 @@ final readonly class AccountController
         $email = EmailRules::normalise($body['email'] ?? null);
         $expires = \is_int($body['expires'] ?? null) ? $body['expires'] : 0;
         $user = $this->users->findOneByEmail($current);
-        if ('' === $email || !$user instanceof User || !$this->links->isValid($current, $email, $expires, IdentityCheck::text($body, 'hash'))) {
+        if ('' === $email || !$user instanceof User || !$this->links->isValid($user, $email, $expires, IdentityCheck::text($body, 'hash'))) {
             return new JsonResponse(['error' => 'invalid_link'], Response::HTTP_BAD_REQUEST);
         }
         if (null !== $this->emails->check($email)) {

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideBookOpen } from '@lucide/angular';
+import { IconBook2 } from '@tabler/icons-angular';
 import { StatusPage } from '../../shared/ui/status-page/status-page';
 
 @Component({
@@ -26,5 +26,5 @@ import { StatusPage } from '../../shared/ui/status-page/status-page';
   `,
 })
 export class RecipesPage {
-  protected readonly icon = LucideBookOpen;
+  protected readonly icon = IconBook2;
 }

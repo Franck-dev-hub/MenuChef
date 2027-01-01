@@ -1,14 +1,8 @@
-/* Out of the shell's side padding, so the header and the tint reach the edges of the content area. */
 .auth-card {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  margin: 0 calc(var(--space-4) * -1) calc(var(--space-6) * -1);
-  background: radial-gradient(
-    ellipse 90% 70% at 50% 0%,
-    color-mix(in oklch, var(--accent) 16%, transparent),
-    transparent 70%
-  );
+  background: radial-gradient(ellipse 90% 70% at 50% 0%, var(--glow), transparent 70%);
 }
 
 /* Pinned from the top, never centred: a card that grows as errors show would move every field up,
@@ -50,6 +44,12 @@
   gap: var(--space-4);
 }
 
+.auth-card__required {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-caption);
+}
+
 /* Each field already keeps its error's line: a tighter gap, so the form looks no airier. */
 .auth-card__form:has(.field--reserve) {
   gap: var(--space-2);
@@ -68,6 +68,8 @@
   margin: 0;
   color: var(--ink-soft);
   text-align: center;
+  /* One sentence per line: the texts break with \n. */
+  white-space: pre-line;
 }
 
 .auth-card__link {
@@ -98,11 +100,6 @@
 }
 
 @media (min-width: 56rem) {
-  .auth-card {
-    min-height: 100dvh;
-    margin: 0 calc(var(--space-8) * -1) calc(var(--space-8) * -1);
-  }
-
   .auth-card__panel {
     padding: var(--space-8) var(--space-8);
   }

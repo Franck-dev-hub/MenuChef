@@ -1,11 +1,13 @@
 <section class="about-page" aria-labelledby="about-title">
   <header class="about-page__hero">
     <app-logo class="about-page__logo" />
-    <p class="about-page__eyebrow">{{ 'ui.about.title' | transloco }}</p>
-    <h1 class="about-page__name" id="about-title">{{ 'app.name' | transloco }}</h1>
-    <p class="about-page__version">
-      {{ 'ui.account.version' | transloco: { version: version() } }}
-    </p>
+    <h1
+      class="about-page__name"
+      id="about-title"
+      [attr.data-page-title]="'ui.about.title' | transloco"
+    >
+      {{ 'app.name' | transloco }}
+    </h1>
   </header>
   @for (group of groups; track group.key) {
     <!-- t(ui.about.groups.help, ui.about.groups.legal) -->
@@ -23,4 +25,7 @@
       }
     </ul>
   }
+  <p class="about-page__version">
+    {{ 'ui.account.version' | transloco: { version: version() } }}
+  </p>
 </section>
