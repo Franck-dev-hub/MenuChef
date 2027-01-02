@@ -22,7 +22,7 @@ enum Unit: string
     {
         return match ($this) {
             self::Gram, self::Kilogram => 'mass',
-            self::Millilitre, self::Centilitre, self::Litre => 'volume',
+            self::Millilitre, self::Centilitre, self::Litre, self::Tablespoon, self::Teaspoon => 'volume',
             default => $this->value,
         };
     }
@@ -31,7 +31,10 @@ enum Unit: string
     {
         return $quantity * match ($this) {
             self::Kilogram, self::Litre => 1000,
+            // The measuring spoons of recipes, as the metric cooking standard sets them.
+            self::Tablespoon => 15,
             self::Centilitre => 10,
+            self::Teaspoon => 5,
             default => 1,
         };
     }

@@ -48,6 +48,18 @@ final class ShoppingListTest extends TestCase
             [['name' => 'Courgettes', 'quantity' => 1.2, 'unit' => 'kg', 'inFridge' => null]],
             0,
         ];
+        yield 'spoons add up in millilitres' => [
+            [new Line('Cumin', 1, Unit::Tablespoon), new Line('cumin', 1, Unit::Teaspoon)],
+            [],
+            [['name' => 'Cumin', 'quantity' => 20.0, 'unit' => 'ml', 'inFridge' => null]],
+            0,
+        ];
+        yield 'a bottle in the fridge covers spoons' => [
+            [new Line("Huile d'olive", 4, Unit::Tablespoon)],
+            [new Line("huile d'olive", 1, Unit::Litre)],
+            [],
+            1,
+        ];
         yield 'the fridge covers part of a need' => [
             [new Line('Épinards frais', 200, Unit::Gram)],
             [new Line('épinards frais', 150, Unit::Gram)],
