@@ -37,8 +37,8 @@ final class UnitTest extends TestCase
         yield 'centilitre' => [Unit::Centilitre, 'volume', 20.0];
         yield 'litre' => [Unit::Litre, 'volume', 2000.0];
         yield 'piece' => [Unit::Piece, 'piece', 2.0];
-        yield 'tablespoon' => [Unit::Tablespoon, 'tbsp', 2.0];
-        yield 'teaspoon' => [Unit::Teaspoon, 'tsp', 2.0];
+        yield 'tablespoon' => [Unit::Tablespoon, 'volume', 30.0];
+        yield 'teaspoon' => [Unit::Teaspoon, 'volume', 10.0];
         yield 'bunch' => [Unit::Bunch, 'bunch', 2.0];
         yield 'pinch' => [Unit::Pinch, 'pinch', 2.0];
     }
