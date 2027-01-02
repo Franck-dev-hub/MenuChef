@@ -76,7 +76,7 @@ final class ShoppingList
     {
         [$quantity, $unit] = Unit::display($family, $base);
 
-        return ['quantity' => round($quantity, 2), 'unit' => $unit->value];
+        return ['quantity' => $unit->readable($quantity), 'unit' => $unit->value];
     }
 
     /**
