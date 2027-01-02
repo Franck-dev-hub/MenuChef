@@ -76,7 +76,8 @@
       "too_long": "Ce texte est trop long.",
       "invalid": "Valeur invalide, de 1 à 50.",
       "invalid_quantity": "La quantité doit être positive.",
-      "invalid_unit": "Unité inconnue."
+      "invalid_unit": "Unité inconnue.",
+      "too_many": "Trop pour une recette : 60 ingrédients et 40 étapes au plus."
     }
   },
   "week": {

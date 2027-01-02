@@ -76,7 +76,8 @@
       "too_long": "This text is too long.",
       "invalid": "Invalid value, from 1 to 50.",
       "invalid_quantity": "The quantity must be positive.",
-      "invalid_unit": "Unknown unit."
+      "invalid_unit": "Unknown unit.",
+      "too_many": "Too many for one recipe: 60 ingredients and 40 steps at most."
     }
   },
   "week": {

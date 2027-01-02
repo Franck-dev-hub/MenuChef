@@ -65,6 +65,9 @@
       <app-button variant="secondary" (click)="addRow()">
         <app-icon [icon]="icons.add" />{{ 'recipes.edit.addIngredient' | transloco }}
       </app-button>
+      @if (error('ingredients'); as message) {
+        <p class="recipe-edit__error" role="alert">{{ message }}</p>
+      }
     </fieldset>
     <fieldset class="recipe-edit__group">
       <legend class="recipe-edit__legend">{{ 'recipes.edit.steps' | transloco }}</legend>
@@ -91,6 +94,9 @@
       <app-button variant="secondary" (click)="addStep()">
         <app-icon [icon]="icons.add" />{{ 'recipes.edit.addStep' | transloco }}
       </app-button>
+      @if (error('steps'); as message) {
+        <p class="recipe-edit__error" role="alert">{{ message }}</p>
+      }
     </fieldset>
     <div class="recipe-edit__actions">
       <app-button type="submit" [disabled]="busy()">{{

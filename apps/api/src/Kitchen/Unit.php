@@ -22,7 +22,7 @@ enum Unit: string
     {
         return match ($this) {
             self::Gram, self::Kilogram => 'mass',
-            self::Millilitre, self::Centilitre, self::Litre => 'volume',
+            self::Millilitre, self::Centilitre, self::Litre, self::Tablespoon, self::Teaspoon => 'volume',
             default => $this->value,
         };
     }
@@ -31,8 +31,23 @@ enum Unit: string
     {
         return $quantity * match ($this) {
             self::Kilogram, self::Litre => 1000,
+            // The measuring spoons of recipes, as the metric cooking standard sets them.
+            self::Tablespoon => 15,
             self::Centilitre => 10,
+            self::Teaspoon => 5,
             default => 1,
+        };
+    }
+
+    // A cook reads whole grams, quarter spoons and half eggs: the screen rounds the same way, in apps/frontend/src/app/core/kitchen/kitchen.ts.
+    public function readable(float $quantity): float
+    {
+        return match ($this) {
+            self::Gram, self::Millilitre => $quantity < 100 ? max(1.0, round($quantity)) : round($quantity / 5) * 5,
+            self::Kilogram, self::Centilitre, self::Litre => round($quantity, 2),
+            self::Tablespoon, self::Teaspoon => max(0.25, round($quantity * 4) / 4),
+            self::Pinch => ceil($quantity),
+            self::Piece, self::Bunch => max(0.5, round($quantity * 2) / 2),
         };
     }
 

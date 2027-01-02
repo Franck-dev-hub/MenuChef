@@ -1,8 +1,8 @@
 import { Pipe, PipeTransform, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { Unit } from './kitchen';
+import { Unit, formatQuantity } from './kitchen';
 
-/** "400 g", "1,5 l", "2 c. à soupe": the number in the page's language, the unit translated. */
+/** "400 g", "1,5 l", "1 ½ c. à soupe": the number rounded and in the page's language, the unit translated. */
 @Pipe({ name: 'amount', pure: false })
 export class AmountPipe implements PipeTransform {
   private readonly transloco = inject(TranslocoService);
@@ -11,10 +11,7 @@ export class AmountPipe implements PipeTransform {
     if (quantity === null) {
       return this.transloco.translate('kitchen.toTaste');
     }
-    const language = this.transloco.getActiveLang();
-    const number = new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(
-      quantity * scale,
-    );
+    const number = formatQuantity(quantity * scale, unit, this.transloco.getActiveLang());
 
     return unit === null || unit === 'piece'
       ? number
