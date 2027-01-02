@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideCalendarPlus, LucidePencil, LucideSearchX, LucideTrash2 } from '@lucide/angular';
+import { IconCalendarPlus, IconPencil, IconSearchOff, IconTrash } from '@tabler/icons-angular';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { AmountPipe } from '../../../core/kitchen/amount.pipe';
 import { KitchenApi } from '../../../core/kitchen/kitchen-api.service';
@@ -37,10 +37,10 @@ export class RecipePage {
   readonly id = input.required<string>();
   protected readonly language = inject(LanguageService).language;
   protected readonly icons = {
-    week: LucideCalendarPlus,
-    edit: LucidePencil,
-    delete: LucideTrash2,
-    missing: LucideSearchX,
+    week: IconCalendarPlus,
+    edit: IconPencil,
+    delete: IconTrash,
+    missing: IconSearchOff,
   };
   protected readonly recipe = resource({
     params: () => Number(this.id()),

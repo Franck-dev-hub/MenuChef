@@ -29,13 +29,15 @@ jobs:
       options: --user root
     services:
       database:
-        image: postgres:${{ fromJSON(needs.versions.outputs.env).POSTGRES_VERSION }}-alpine
+        image: mariadb:${{ fromJSON(needs.versions.outputs.env).MARIADB_VERSION }}
         env:
-          POSTGRES_DB: app
-          POSTGRES_USER: app
-          POSTGRES_PASSWORD: app
+          # A service cannot mount server.cnf nor accounts.sh: one account, on the database of the tests.
+          MARIADB_DATABASE: app_test
+          MARIADB_USER: app
+          MARIADB_PASSWORD: app
+          MARIADB_RANDOM_ROOT_PASSWORD: 1
         options: >-
-          --health-cmd "pg_isready -U app -d app"
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -43,7 +45,7 @@ jobs:
       APP_ENV: test
       APP_DEBUG: 1
       DEFAULT_URI: http://localhost
-      DATABASE_URL: postgresql://app:app@database:5432/app?serverVersion=${{ fromJSON(needs.versions.outputs.env).POSTGRES_VERSION }}&charset=utf8
+      DATABASE_URL: mysql://app:app@database:3306/app?serverVersion=${{ fromJSON(needs.versions.outputs.env).MARIADB_VERSION }}.0-MariaDB&charset=utf8mb4
       COMPOSER_ALLOW_SUPERUSER: 1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -136,11 +138,31 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
 
+  preprod:
+    name: Preprod gate
+    needs: versions
+    # Docker on the runner itself: the test starts the preprod Caddy.
+    runs-on: ubuntu-latest
+    env:
+      CASTOR_RUNTIME: host
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Only with the preprod option: a job condition cannot read the files.
+      - uses: castor-php/setup-castor@2a495b8c91f00be6768ad8a040ba8634c797d386 # v1.1.0
+        if: hashFiles('docker/caddy/proxy.preprod.Caddyfile') != ''
+        with:
+          version: v${{ fromJSON(needs.versions.outputs.env).CASTOR_VERSION }}
+
+      - name: Check the preprod gate
+        if: hashFiles('docker/caddy/proxy.preprod.Caddyfile') != ''
+        run: castor tests:preprod-gate
+
   e2e:
     name: E2E (Playwright)
     needs: versions
-    # On an rc tag only, so the publication waits for it. Only with the playwright option.
-    if: github.event_name != 'pull_request' && fromJSON(needs.versions.outputs.env).PLAYWRIGHT_VERSION
+    # Only with the playwright option.
+    if: fromJSON(needs.versions.outputs.env).PLAYWRIGHT_VERSION
     runs-on: ubuntu-latest
     env:
       # The suite drives the dev stack.
@@ -155,5 +177,5 @@ jobs:
       - name: Start the dev stack
         run: castor setup
 
-      - name: Run E2E
-        run: castor tests:e2e
+      - name: Run the main E2E tests
+        run: castor tests:e2e:main

@@ -6,6 +6,7 @@ namespace App\Command;
 
 use App\Entity\User;
 use App\Repository\UserRepository;
+use App\Security\Admins;
 use App\Security\SecurityLog;
 use App\Security\TwoFactor\TwoFactorCodes;
 use Doctrine\ORM\EntityManagerInterface;
@@ -40,11 +41,15 @@ final readonly class RemoveTwoFactorCommand
 
             return Command::SUCCESS;
         }
+        $wasAdmin = Admins::has($user);
         $this->codes->remove($user);
         $user->endSessions();
         $this->entityManager->flush();
         $this->log->record(SecurityLog::TWO_FACTOR_OFF, $user->getEmail());
         $io->success('2FA off for '.$user->getEmail().': it logs in with its password, then turns 2FA on again.');
+        if ($wasAdmin) {
+            $io->note('The admin role is gone too. Once 2FA is on again: bin/console app:user:promote '.$user->getEmail());
+        }
 
         return Command::SUCCESS;
     }

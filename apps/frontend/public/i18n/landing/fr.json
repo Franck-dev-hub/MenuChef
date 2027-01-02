@@ -4,52 +4,42 @@
   "hero": {
     "title": "Cuisinez avec ce que vous avez,",
     "accent": "sans rien gaspiller.",
-    "lead": "Recettes, menus de la semaine, liste de courses et frigo, au même endroit."
+    "lead": "Vos recettes, les repas de la semaine, la liste de courses et le frigo, au même endroit."
   },
-  "promises": {
-    "label": "Nos engagements",
-    "free": {
-      "title": "Gratuit",
-      "text": "Sans carte bancaire, sans publicité."
+  "preview": {
+    "title": "Cette semaine",
+    "meals": {
+      "curry": "Curry de lentilles",
+      "gratin": "Gratin de courgettes",
+      "soup": "Soupe de potiron"
     },
-    "france": {
-      "title": "Hébergé en France",
-      "text": "Vos données restent sur des serveurs en France."
-    },
-    "privacy": {
-      "title": "Respect du RGPD",
-      "text": "Jamais revendues, exportables et supprimables à tout moment."
-    }
+    "servings": "{count, plural, one {# portion} other {# portions}}",
+    "toBuy": "12 articles à acheter",
+    "covered": "Votre frigo couvre déjà 5 ingrédients."
   },
   "features": {
-    "title": "Ce que MenuChef fait pour vous",
     "recipes": {
-      "title": "Recettes",
-      "text": "Vos recettes, privées ou partagées, aux portions qui s'adaptent."
+      "title": "Des recettes à vos portions",
+      "text": "Notez vos recettes, leurs ingrédients et leurs étapes. Changez le nombre de portions : les quantités suivent."
     },
     "week": {
-      "title": "Semaine",
-      "text": "Les repas de la semaine, prévus en quelques touches."
+      "title": "Les repas de la semaine",
+      "text": "Choisissez les recettes de la semaine et leurs portions. Votre choix reste d'une visite à l'autre."
     },
     "shopping": {
-      "title": "Courses",
-      "text": "Une liste qui se calcule seule, sans ce que vous avez déjà."
+      "title": "Une liste de courses qui se fait seule",
+      "text": "Elle additionne les ingrédients de la semaine et retire ce que vous avez déjà. Ce que vous achetez rejoint le frigo."
     },
     "fridge": {
-      "title": "Frigo",
-      "text": "Ce qu'il vous reste, et ce qui périme bientôt."
+      "title": "Ce que vous avez déjà",
+      "text": "Notez ce qu'il y a dans le frigo, avec ou sans quantité : la liste de courses en tient compte."
     }
   },
   "platforms": {
-    "title": "Pour commencer",
-    "soon": "Bientôt disponible",
-    "download": "Télécharger pour {system}",
+    "download": "{system}",
     "all": "Toutes les plateformes",
     "get": "Télécharger",
-    "web": {
-      "title": "Web",
-      "action": "Ouvrir"
-    },
+    "web": "Web",
     "linux": {
       "title": "Linux"
     },
@@ -76,11 +66,9 @@
       "appimage": "AppImage",
       "deb": "Debian (.deb)",
       "rpm": "Fedora (.rpm)",
-      "pacman": "Arch (.pacman)",
-      "dmg": "Image disque (.dmg)",
-      "exe": "Installateur (.exe)",
-      "apk": "APK"
-    }
+      "pacman": "Arch (.pacman)"
+    },
+    "later": "Bientôt aussi sur"
   },
   "footer": "Informations"
 }

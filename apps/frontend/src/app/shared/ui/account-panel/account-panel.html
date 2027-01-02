@@ -60,15 +60,6 @@
           </span>
           <app-icon class="ledger__end" [icon]="icons.chevron" />
         </a>
-        @if (dev) {
-          <a class="ledger__row" [routerLink]="[...root(), '_styleguide']" (click)="close()">
-            <app-icon class="ledger__icon" [icon]="icons.styleguide" />
-            <span class="ledger__body">
-              <span class="ledger__title">{{ 'ui.devRows.styleguide' | transloco }}</span>
-            </span>
-            <app-icon class="ledger__end" [icon]="icons.chevron" />
-          </a>
-        }
       </nav>
       <ng-content />
       @if (service.account()) {

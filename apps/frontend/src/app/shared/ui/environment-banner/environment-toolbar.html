@@ -1,0 +1,137 @@
+<app-environment-menu [label]="'ui.environment.version' | transloco">
+  <dl class="environment-toolbar__facts">
+    <dt class="environment-toolbar__term" [title]="'ui.environment.version' | transloco">
+      <app-icon class="environment-toolbar__icon" [icon]="icons.version" />
+      <span class="visually-hidden">{{ 'ui.environment.version' | transloco }}</span>
+    </dt>
+    <dd class="environment-toolbar__value">{{ app.version() }}</dd>
+    @if (dev(); as checkout) {
+      <dt class="environment-toolbar__term" [title]="'ui.environment.branch' | transloco">
+        <app-icon class="environment-toolbar__icon" [icon]="icons.branch" />
+        <span class="visually-hidden">{{ 'ui.environment.branch' | transloco }}</span>
+      </dt>
+      <dd class="environment-toolbar__value">
+        {{ checkout.branch ?? ('ui.environment.detached' | transloco) }}
+      </dd>
+    }
+    @if (commit(); as commit) {
+      <dt class="environment-toolbar__term" title="Commit">
+        <app-icon class="environment-toolbar__icon" [icon]="icons.commit" />
+        <span class="visually-hidden">Commit</span>
+      </dt>
+      <dd class="environment-toolbar__value">{{ commit }}</dd>
+    }
+  </dl>
+</app-environment-menu>
+@if (app.environment() === 'dev') {
+  <app-environment-menu [label]="'ui.environment.links' | transloco">
+    @for (link of dev()?.links; track link.path) {
+      <a class="environment-toolbar__item" [href]="link.path" target="_blank">
+        <app-icon class="environment-toolbar__icon" [icon]="linkIcon(link.icon)" />
+        {{ link.label }}
+      </a>
+    }
+    <a class="environment-toolbar__item" [routerLink]="['/', language.language(), '_styleguide']">
+      <app-icon class="environment-toolbar__icon" [icon]="icons.styleguide" />
+      {{ 'ui.environment.styleguide' | transloco }}
+    </a>
+  </app-environment-menu>
+}
+@if (accounts().length > 0) {
+  <app-environment-menu [label]="'ui.environment.account' | transloco">
+    <button
+      class="environment-toolbar__item"
+      type="button"
+      [attr.aria-pressed]="current() === null"
+      (click)="signInAs(null)"
+    >
+      <app-icon class="environment-toolbar__icon" [icon]="icons.visitor" />
+      {{ 'ui.environment.visitor' | transloco }}
+      @if (current() === null) {
+        <app-icon class="environment-toolbar__check" [icon]="check" />
+      }
+    </button>
+    @for (account of accounts(); track account.username) {
+      <button
+        class="environment-toolbar__item"
+        type="button"
+        [attr.aria-pressed]="current() === account.username"
+        [title]="(account.admin ? 'ui.environment.admin' : 'ui.environment.user') | transloco"
+        (click)="signInAs(account.username)"
+      >
+        <!-- t(ui.environment.admin, ui.environment.user) -->
+        <app-icon
+          class="environment-toolbar__icon"
+          [icon]="account.admin ? icons.admin : icons.user"
+        />
+        {{ account.username }}
+        @if (current() === account.username) {
+          <app-icon class="environment-toolbar__check" [icon]="check" />
+        }
+      </button>
+    }
+  </app-environment-menu>
+}
+<app-environment-menu [label]="'ui.settings.theme.label' | transloco">
+  <!-- t(ui.settings.theme.system, ui.settings.theme.light, ui.settings.theme.dark) -->
+  @for (choice of themes; track choice) {
+    <button
+      class="environment-toolbar__item"
+      type="button"
+      [attr.aria-pressed]="theme.choice() === choice"
+      (click)="theme.choice.set(choice)"
+    >
+      <app-icon class="environment-toolbar__icon" [icon]="themeIcons[choice]" />
+      {{ 'ui.settings.theme.' + choice | transloco }}
+      @if (theme.choice() === choice) {
+        <app-icon class="environment-toolbar__check" [icon]="check" />
+      }
+    </button>
+  }
+</app-environment-menu>
+@if (languages.length > 1) {
+  <app-environment-menu [label]="'ui.settings.language' | transloco">
+    @for (choice of languages; track choice.code) {
+      <button
+        class="environment-toolbar__item"
+        type="button"
+        [attr.lang]="choice.code"
+        [attr.aria-pressed]="language.language() === choice.code"
+        (click)="language.switchTo(choice.code)"
+      >
+        <span class="environment-toolbar__code" aria-hidden="true">{{ choice.short }}</span>
+        {{ choice.name }}
+        @if (language.language() === choice.code) {
+          <app-icon class="environment-toolbar__check" [icon]="check" />
+        }
+      </button>
+    }
+  </app-environment-menu>
+}
+@if (tools.length > 0 || app.environment() === 'preprod') {
+  <app-environment-menu [label]="'ui.environment.actions' | transloco">
+    @for (tool of tools; track tool.label) {
+      <button class="environment-toolbar__item" type="button" (click)="tool.run()">
+        <app-icon class="environment-toolbar__icon" [icon]="icons.tool" />
+        {{ tool.label }}
+      </button>
+    }
+    @if (app.environment() === 'preprod') {
+      <button class="environment-toolbar__item" type="button" (click)="copyReport()">
+        <app-icon class="environment-toolbar__icon" [icon]="icons.report" />
+        {{ 'ui.environment.report' | transloco }}
+      </button>
+    }
+  </app-environment-menu>
+}
+@if (failure(); as last) {
+  <app-environment-menu [label]="'ui.environment.lastError' | transloco" [error]="true">
+    <p class="environment-toolbar__error">{{ last.status }} {{ last.method }} {{ last.path }}</p>
+    @if (last.profiler; as profiler) {
+      <a class="environment-toolbar__item" [href]="profiler" target="_blank">
+        <app-icon class="environment-toolbar__icon" [icon]="icons.profiler" />
+        {{ 'ui.environment.profiler' | transloco }}
+      </a>
+    }
+  </app-environment-menu>
+}

@@ -28,6 +28,9 @@ COPY docker/nginx/default.conf.template /etc/nginx/templates/default.conf.templa
 COPY --from=build /app/dist/frontend/browser /usr/share/nginx/html
 
 ENV APP_VERSION=dev
+# The last layer: a new commit rebuilds nothing before it.
+ARG APP_COMMIT=
+ENV APP_COMMIT=${APP_COMMIT}
 
 EXPOSE 80
 

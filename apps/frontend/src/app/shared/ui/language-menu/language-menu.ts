@@ -9,7 +9,7 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
-import { LucideCheck, LucideChevronDown, LucideGlobe } from '@lucide/angular';
+import { IconCheck, IconChevronDown, IconWorld } from '@tabler/icons-angular';
 import { Icon } from '../icon/icon';
 
 export interface LanguageChoice {
@@ -154,9 +154,9 @@ export class LanguageMenu {
 
   protected readonly open = signal(false);
   protected readonly code = computed(() => this.value().split('-')[0].toUpperCase());
-  protected readonly globe = LucideGlobe;
-  protected readonly chevron = LucideChevronDown;
-  protected readonly check = LucideCheck;
+  protected readonly globe = IconWorld;
+  protected readonly chevron = IconChevronDown;
+  protected readonly check = IconCheck;
 
   protected pick(value: string): void {
     this.open.set(false);

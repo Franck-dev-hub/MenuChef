@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } fro
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucidePlus, LucideX } from '@lucide/angular';
+import { IconPlus, IconX } from '@tabler/icons-angular';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { KitchenErrors, UNITS, Unit } from '../../../core/kitchen/kitchen';
 import { KitchenApi } from '../../../core/kitchen/kitchen-api.service';
@@ -36,7 +36,7 @@ export class RecipeEditPage implements OnInit {
   readonly id = input<string>();
   protected readonly language = inject(LanguageService).language;
   protected readonly units = UNITS;
-  protected readonly icons = { add: LucidePlus, remove: LucideX };
+  protected readonly icons = { add: IconPlus, remove: IconX };
   protected readonly name = signal('');
   protected readonly servings = signal(4);
   protected readonly rows = signal<Row[]>([{ name: '', quantity: '', unit: 'g' }]);

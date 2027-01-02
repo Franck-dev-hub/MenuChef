@@ -10,10 +10,7 @@ use Castor\Attribute\AsTask;
 #[AsTask(name: 'migrate', description: 'Apply pending Doctrine migrations')]
 function migrate(): void
 {
-    \exec_in(\App::Backend, [
-        'bin/console', 'doctrine:migrations:migrate',
-        '--no-interaction', '--all-or-nothing', '--allow-no-migration',
-    ]);
+    \exec_as_owner(['bin/console', 'doctrine:migrations:migrate', '--no-interaction', '--allow-no-migration']);
 }
 
 #[AsTask(name: 'fixtures', description: 'Load the dev fixtures, the dev accounts among them, keeping the data')]
@@ -30,7 +27,7 @@ function fixtures(): void
 #[AsTask(name: 'migrate-diff', description: 'Generate a migration from entity changes')]
 function migrate_diff(): void
 {
-    \exec_in(\App::Backend, ['bin/console', 'doctrine:migrations:diff']);
+    \exec_as_owner(['bin/console', 'doctrine:migrations:diff']);
 }
 
 /**

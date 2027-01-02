@@ -8,9 +8,16 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideCircle, LucideCircleCheck } from '@lucide/angular';
+import { IconCircle, IconCircleCheck } from '@tabler/icons-angular';
 import { Icon } from '../../../shared/ui/icon/icon';
-import { containsIdentity, PASSWORD_MAX, PASSWORD_MIN, unsupportedCharacters } from './password';
+import {
+  containsIdentity,
+  DIGITS_MIN,
+  digitsOnly,
+  PASSWORD_MAX,
+  PASSWORD_MIN,
+  unsupportedCharacters,
+} from './password';
 
 type Estimator = (typeof import('./password-estimator'))['estimator'];
 // zxcvbn's score, 0 to 4, read as four steps: 0 and 1 are both too easy to guess.
@@ -43,9 +50,13 @@ const STRENGTHS = ['weak', 'weak', 'fair', 'good', 'strong'] as const;
     }
     <ul class="password-checklist__list">
       @for (rule of rules(); track rule.key) {
-        <li class="password-checklist__item" [class.password-checklist__item--met]="rule.met">
+        <li
+          class="password-checklist__item"
+          [class.password-checklist__item--met]="rule.met"
+          [class.password-checklist__item--missed]="checked() && !rule.met"
+        >
           <app-icon class="password-checklist__icon" [icon]="rule.met ? icons.met : icons.todo" />
-          <!-- t(auth.checklist.length, auth.checklist.characters, auth.checklist.identity, auth.checklist.match) -->
+          <!-- t(auth.checklist.length, auth.checklist.digits, auth.checklist.characters, auth.checklist.identity, auth.checklist.match) -->
           {{ 'auth.checklist.' + rule.key | transloco }}
           <!-- Only what was typed and is refused: the accepted set reads as a wall of symbols. -->
           @if (rule.key === 'characters' && unsupported().length > 0) {
@@ -127,6 +138,10 @@ const STRENGTHS = ['weak', 'weak', 'fair', 'good', 'strong'] as const;
       color: var(--ink);
     }
 
+    .password-checklist__item--missed {
+      color: var(--danger);
+    }
+
     .password-checklist__icon {
       flex: none;
       width: 1rem;
@@ -150,7 +165,10 @@ export class PasswordChecklist {
   /** The username and email the password must not contain. */
   readonly identity = input<readonly string[]>([]);
 
-  protected readonly icons = { met: LucideCircleCheck, todo: LucideCircle };
+  /** Set once the form was sent: the rules still unmet turn red. */
+  readonly checked = input(false);
+
+  protected readonly icons = { met: IconCircleCheck, todo: IconCircle };
   protected readonly steps = [1, 2, 3, 4];
   protected readonly unsupported = computed(() => unsupportedCharacters(this.password()));
   private readonly estimator = signal<Estimator | null>(null);
@@ -178,6 +196,8 @@ export class PasswordChecklist {
 
     return [
       { key: 'length', met: count >= PASSWORD_MIN && count <= PASSWORD_MAX },
+      // A rare case, shown only to who is in it.
+      ...(digitsOnly(password) ? [{ key: 'digits', met: count >= DIGITS_MIN }] : []),
       { key: 'characters', met: count > 0 && this.unsupported().length === 0 },
       { key: 'identity', met: count > 0 && !containsIdentity(password, ...this.identity()) },
       { key: 'match', met: count > 0 && password === this.confirmation() },

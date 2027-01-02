@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, resource, signal } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideShoppingCart } from '@lucide/angular';
+import { IconShoppingCart } from '@tabler/icons-angular';
 import { AmountPipe } from '../../core/kitchen/amount.pipe';
 import { ShoppingItem } from '../../core/kitchen/kitchen';
 import { KitchenApi } from '../../core/kitchen/kitchen-api.service';
@@ -21,7 +21,7 @@ export class ShoppingPage {
   private readonly toasts = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
 
-  protected readonly icon = LucideShoppingCart;
+  protected readonly icon = IconShoppingCart;
   protected readonly list = resource({ loader: () => this.api.shopping() });
   protected readonly busy = signal(false);
 

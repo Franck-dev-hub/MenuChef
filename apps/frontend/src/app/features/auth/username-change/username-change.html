@@ -19,6 +19,7 @@
 >
   @if (opened()) {
     <form class="account-dialog" novalidate (ngSubmit)="submit()">
+      <p class="account-dialog__required">{{ 'auth.required' | transloco }}</p>
       @let errorKey = error();
       <app-field
         autocomplete="username"

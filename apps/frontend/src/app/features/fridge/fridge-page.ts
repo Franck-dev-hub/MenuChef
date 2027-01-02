@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, resource, signal } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucidePencil, LucideRefrigerator, LucideX } from '@lucide/angular';
+import { IconPencil, IconFridge, IconX } from '@tabler/icons-angular';
 import { AmountPipe } from '../../core/kitchen/amount.pipe';
 import { FridgeItem, KitchenErrors, UNITS, Unit } from '../../core/kitchen/kitchen';
 import { KitchenApi } from '../../core/kitchen/kitchen-api.service';
@@ -23,7 +23,7 @@ export class FridgePage {
   private readonly transloco = inject(TranslocoService);
 
   protected readonly units = UNITS;
-  protected readonly icons = { empty: LucideRefrigerator, edit: LucidePencil, remove: LucideX };
+  protected readonly icons = { empty: IconFridge, edit: IconPencil, remove: IconX };
   protected readonly items = resource({ loader: () => this.api.fridge() });
   /** The item the form edits, or null to add one. */
   protected readonly editing = signal<number | null>(null);

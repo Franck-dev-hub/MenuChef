@@ -7,7 +7,7 @@ const TEXT_SPACING = `* { line-height: 1.5 !important; letter-spacing: 0.12em !i
   word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }`;
 // The dev account of the auth option, loaded by "castor setup".
 const ACCOUNT = { login: 'user', password: 'tabula-dev-password' };
-const SIGN_IN = ['/login', '/register', '/forgot-password'];
+const SIGN_IN = ['/login', '/register', '/forgot-password', '/verify-email', '/external-login', '/link-login'];
 
 // From the page, not page.request: only Chrome maps the dev host to the caddy service.
 async function call(
@@ -41,15 +41,18 @@ async function publicPages(page: Page): Promise<string[]> {
   const sitemap = (await call(page, '/sitemap.xml')).text;
   const signIn = (await call(page, '/api/auth/me')).status === 404 ? [] : SIGN_IN;
 
-  return [
-    ...[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname),
-    ...signIn,
-  ];
+  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
+  // One language: the others show the same pages, and all of them took minutes in the CI.
+  const language = paths[0].split('/')[1];
+
+  return [...paths.filter((path) => path.split('/')[1] === language), ...signIn];
 }
 
 async function open(page: Page, path: string): Promise<void> {
   await page.goto(path);
   await expect(page.locator('main h1').first()).toBeVisible();
+  // The account's texts and devices load after the title: before them, its buttons have no name.
+  await page.waitForLoadState('networkidle');
 }
 
 async function violations(page: Page): Promise<string[]> {
@@ -57,7 +60,17 @@ async function violations(page: Page): Promise<string[]> {
   await page.waitForFunction(() =>
     document.getAnimations().every((animation) => animation.playState !== 'running'),
   );
+  // The page in view with room to spare, as it grows while it loads: a button halfway under the
+  // phone's tab bar would count as too small.
+  const size = page.viewportSize();
+  if (size) {
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.setViewportSize({ width: size.width, height: height + 1000 });
+  }
   const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+  if (size) {
+    await page.setViewportSize(size);
+  }
 
   return violations.map(
     ({ id, nodes }) =>
@@ -79,7 +92,8 @@ async function unfold(page: Page): Promise<void> {
 }
 
 for (const scheme of ['light', 'dark'] as const) {
-  test(`the public pages pass the WCAG rules in the ${scheme} theme`, async ({ page }) => {
+  const tag = scheme === 'light' ? '@main' : [];
+  test(`the public pages pass the WCAG rules in the ${scheme} theme`, { tag }, async ({ page }) => {
     // Every public page in one test: the default 30 seconds are just short of it.
     test.slow();
     await page.emulateMedia({ colorScheme: scheme });
@@ -91,6 +105,18 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(failures).toEqual([]);
   });
 }
+
+test('no public page scrolls sideways on a wide screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const failures: string[] = [];
+  for (const path of await publicPages(page)) {
+    await open(page, path);
+    if (await overflows(page)) {
+      failures.push(path);
+    }
+  }
+  expect(failures).toEqual([]);
+});
 
 test('the public pages reflow at 320px, with wider text spacing too', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
@@ -106,6 +132,19 @@ test('the public pages reflow at 320px, with wider text spacing too', async ({ p
     }
   }
   expect(failures).toEqual([]);
+});
+
+test('the skip link of a visitor page moves the focus past its header', async ({ page }) => {
+  for (const path of (await publicPages(page)).filter((path) => !/about|legal/.test(path))) {
+    await open(page, path);
+    if ((await page.locator('app-site-header').count()) === 0) {
+      continue;
+    }
+    await page.keyboard.press('Tab');
+    await expect(page.locator(':focus')).toHaveAttribute('href', '#main');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main h1')).toBeFocused();
+  }
 });
 
 test.describe('signed in', () => {

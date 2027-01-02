@@ -1,0 +1,63 @@
+<!-- t(auth.failure.invalid_credentials, auth.failure.invalid_code, auth.failure.too_many_attempts) -->
+<!-- t(auth.failure.account_paused, auth.failure.account_deleting, auth.failure.account_suspended) -->
+<!-- t(auth.failure.expired, auth.failure.cancelled, auth.failure.provider, auth.failure.taken) -->
+<!-- t(auth.failure.no_verified_email, auth.failure.already_linked, auth.failure.mail_off) -->
+<!-- t(auth.failure.mail_failed, auth.failure.unknown) -->
+<app-auth-card [heading]="(linking ? 'auth.external.link' : 'auth.title') | transloco">
+  @if (mailedTo(); as email) {
+    <p class="auth-card__notice" role="status">
+      {{ 'auth.external.mailed' | transloco: { email } }}
+    </p>
+  } @else {
+    @if (failure(); as failure) {
+      <p class="auth-card__error" role="alert">{{ 'auth.failure.' + failure | transloco }}</p>
+    }
+    @if (taken() || asksCode() || resume()) {
+      <form class="auth-card__form" novalidate (ngSubmit)="submit()">
+        @if (taken(); as email) {
+          <p class="auth-card__lead">{{ 'auth.external.taken' | transloco: { email } }}</p>
+          <app-field
+            type="password"
+            autocomplete="current-password"
+            required
+            [icon]="icons.lock"
+            [label]="'auth.password.label' | transloco"
+            [(value)]="password"
+          />
+        }
+        @if (asksCode()) {
+          <app-field
+            autocomplete="one-time-code"
+            required
+            [icon]="icons.code"
+            [label]="'auth.code.label' | transloco"
+            [hint]="'auth.code.hint' | transloco"
+            [(value)]="code"
+          />
+        }
+        <app-button type="submit" block [disabled]="pending()">
+          <!-- t(auth.resume.account_paused, auth.resume.account_deleting) -->
+          {{ (resume() ? 'auth.resume.' + resume() : 'auth.submit') | transloco }}
+        </app-button>
+      </form>
+      @if (taken()) {
+        <app-button variant="secondary" block [disabled]="pending()" (click)="mail()">
+          {{ 'auth.external.mail' | transloco }}
+        </app-button>
+      }
+    } @else if (!over() && (failure() === 'unknown' || failure() === 'too_many_attempts')) {
+      <app-button block [disabled]="pending()" (click)="submit()">
+        {{ 'auth.submit' | transloco }}
+      </app-button>
+    } @else if (pending()) {
+      <p class="auth-card__lead" role="status">{{ 'auth.external.pending' | transloco }}</p>
+    }
+  }
+  @if (over() || mailedTo()) {
+    <p class="auth-card__foot">
+      <a class="auth-card__link" [routerLink]="['/', language(), linking ? 'settings' : 'login']">{{
+        (linking ? 'auth.forgot.backToSettings' : 'auth.forgot.back') | transloco
+      }}</a>
+    </p>
+  }
+</app-auth-card>

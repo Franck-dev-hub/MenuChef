@@ -11,7 +11,7 @@
     {{ include('admin/list/filters.html.twig', {
         search: {label: 'Search a name or an email', placeholder: 'marion@example.com'},
         selects: {
-            status: {label: 'Status', options: {active: 'Active', admin: 'Admin', suspended: 'Suspended', paused: 'Paused', deletion: 'Deletion asked'}},
+            status: {label: 'Status', options: {active: 'Active', admin: 'Admin', unverified: 'Unverified', suspended: 'Suspended', paused: 'Paused', deletion: 'Deletion asked'}},
             two_factor: {label: '2FA', options: {on: 'On', off: 'Off'}},
         },
         sorts: {id: 'ID', name: 'Account', last: 'Last login', created: 'Signed up'},

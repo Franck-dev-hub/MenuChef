@@ -7,14 +7,11 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
 
-minimumReleaseAgeExclude:
-  - glob@15.0.9
-  - minimatch@11.0.19
-
 # transloco-keys-manager, a lint-time tool, pins versions with known advisories: drop once it updates.
 overrides:
-  glob: ^15.0.9
+  '@isaacs/nonrecursive-glob-match': ^1.1.11
+  glob: ^15.0.14
   css-what: ^8.1.0
   domutils: ^4.1.2
-  minimatch: ^11.0.19
+  minimatch: ^11.0.25
   parse5: ^8.1.1

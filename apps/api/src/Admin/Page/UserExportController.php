@@ -19,8 +19,8 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class UserExportController extends AbstractController
 {
-    // A spreadsheet runs a cell that starts with = + - @: a quote keeps it text.
-    private const string FORMULA = "/^[=+\\-@\t\r]/";
+    // A spreadsheet runs a cell that starts with = + - @, and may split a value at a ; or a tab: a quote keeps it text.
+    private const string FORMULA = '/(^|[;,\t\r\n])(?=[=+\-@\t\r])/';
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
@@ -93,6 +93,6 @@ final class UserExportController extends AbstractController
 
     private static function cell(string $value): string
     {
-        return 1 === preg_match(self::FORMULA, $value) ? "'".$value : $value;
+        return (string) preg_replace(self::FORMULA, "$1'", $value);
     }
 }

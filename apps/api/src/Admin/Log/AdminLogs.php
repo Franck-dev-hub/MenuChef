@@ -35,9 +35,11 @@ final readonly class AdminLogs
         $asked = ListRequest::of($request, ['action' => $this->actions(), 'entity' => $this->entities()], ['at'], '-at');
         $where = $parameters = [];
         if ('' !== $asked->search) {
-            $where[] = '(l.admin ILIKE :search OR l.changes::text ILIKE :search OR l.entity_id = :exact OR (l.entity IN (:user, :two_factor)
-                AND l.entity_id IN (SELECT u.id::text FROM app_user u WHERE u.username ILIKE :search OR u.email ILIKE :search)))';
-            $parameters = ['search' => $asked->pattern(), 'exact' => $asked->search, 'user' => User::class, 'two_factor' => TwoFactor::class];
+            [$log, $parameters] = $asked->matches(['l.admin', 'l.changes']);
+            [$account, $names] = $asked->matches(['u.username', 'u.email'], 'account');
+            $where[] = '('.$log.' OR l.entity_id = :exact OR (l.entity IN (:user, :two_factor)
+                AND l.entity_id IN (SELECT CAST(u.id AS CHAR) FROM app_user u WHERE '.$account.')))';
+            $parameters += $names + ['exact' => $asked->search, 'user' => User::class, 'two_factor' => TwoFactor::class];
         }
         foreach (['action', 'entity'] as $filter) {
             if ('' !== $asked->filters[$filter]) {

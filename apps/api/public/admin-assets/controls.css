@@ -168,6 +168,11 @@
   display: none;
 }
 
+.field__required {
+  margin: 0;
+  color: var(--danger);
+}
+
 .field__label {
   font-size: 0.875rem;
   font-weight: 500;

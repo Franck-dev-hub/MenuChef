@@ -3,16 +3,22 @@ doctrine:
     dbal:
         url: '%env(resolve:DATABASE_URL)%'
 
-        # IMPORTANT: You MUST configure your server version,
-        # either here or in the DATABASE_URL env var (see .env file)
-        #server_version: '16'
+        options:
+            # The values travel apart from the SQL, and one call runs one statement: both limit an injection.
+            # So a named parameter may appear only once in a query written by hand.
+            !php/const PDO::ATTR_EMULATE_PREPARES: false
+            !php/const Pdo\Mysql::ATTR_MULTI_STATEMENTS: false
+            # An UPDATE counts the rows it matched, even those it left the same.
+            !php/const Pdo\Mysql::ATTR_FOUND_ROWS: true
+        # As docker/database/server.cnf, which the CI has not.
+        default_table_options:
+            charset: utf8mb4
+            collation: utf8mb4_nopad_bin
 
         profiling_collect_backtrace: '%kernel.debug%'
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore
-        identity_generation_preferences:
-            Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
         auto_mapping: true
         mappings:
             App:

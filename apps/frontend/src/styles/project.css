@@ -1,9 +1,64 @@
-/* This app's edition: its accent in both themes and its own roles. The base never rewrites this file. */
+/* This app's edition: its colours in both themes and its own roles. The base never rewrites this file. */
 :root {
   --accent: #1f6b55;
+  --glow: transparent;
+  /* Icons stand on their own: a tinted square behind each one looks machine-made. */
+  --tile: transparent;
+  --tile-size: 1.5rem;
+  --tile-lone: transparent;
+  --selected: var(--accent-soft);
+  --on-selected: var(--on-accent-soft);
+  --row-height: 3.5rem;
+  --setting-height: 3.5rem;
+  --setting-inset: var(--space-2);
+  --setting-control: 2.5rem;
+  --setting-segment: 2rem;
+
+  /* The marks of the systems, close to their own colours but readable on each ground. */
+  --brand-linux: var(--ink);
+  --brand-debian: #a81d33;
+  --brand-fedora: #3c6eb4;
+  --brand-arch: #1180ba;
+  --brand-android: #1f8a4c;
+  --brand-windows: #0078d4;
+  --brand-apple: var(--ink);
+}
+
+/* A finger needs more room than a mouse. */
+@media (pointer: coarse) {
+  :root {
+    --setting-control: var(--control-height);
+    --setting-segment: var(--target-min);
+  }
 }
 
 :root[data-theme='dark'] {
-  /* Lighter than the light accent, so text in it keeps 4.5:1 on the dark ground. */
-  --accent: #4fb892;
+  --ground: #12161b;
+  --surface: #1c232b;
+  --raised: #28323c;
+  --track: #0c0f13;
+  --ink: #e3e8ec;
+  --ink-soft: #c0cad3;
+  --muted: #93a1ae;
+  --line: #6b7a88;
+  --line-soft: #34404c;
+  --action: #4fb892;
+  --on-action: #12161b;
+  /* Lighter than the buttons, so text in it keeps 4.5:1 on every dark surface. */
+  --accent: color-mix(in oklab, var(--action) 60%, #ffffff);
+  --on-accent: #12161b;
+  /* Written out: a tint mixed on so dark a surface turns grey. */
+  --accent-soft: #19392d;
+  --on-accent-soft: #b5d9c9;
+  --action-hover: var(--accent);
+  --success: #7cc8a4;
+  --warning: #d9b65c;
+  --danger: #ff8a80;
+
+  --brand-linux: #fcc624;
+  --brand-debian: #f2607a;
+  --brand-fedora: #51a2da;
+  --brand-arch: #1793d1;
+  --brand-android: #3ddc84;
+  --brand-windows: #4ca6ee;
 }

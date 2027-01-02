@@ -15,15 +15,19 @@ services:
     environment:
       APP_ENV: dev
       APP_DEBUG: 1
+      # For Castor alone, see exec_as_owner() in .castor/utils.php. The prod api never holds it.
+      DATABASE_OWNER_URL: mysql://${DATABASE_OWNER:?error}:${DATABASE_OWNER_PASSWORD:?error}@database:3306/${DATABASE_NAME:?error}?serverVersion=${MARIADB_VERSION:?error}.0-MariaDB&charset=utf8mb4
       XDEBUG_MODE: ${XDEBUG_MODE:-off}
       XDEBUG_CONFIG: >-
         client_host=host.docker.internal
         client_port=9003
       PHP_IDE_CONFIG: serverName=${PROJECT_NAME:?error}
-    # !override drops the api_var volume: root-owned, it would hide the bind-mounted var/.
+    # !override drops the api_state volume: root-owned, it would hide the bind-mounted var/state/.
     volumes: !override
       - ../apps:/home/${PROJECT_NAME:?error}/sources
       - ./caddy/api.Caddyfile:/etc/frankenphp/Caddyfile:ro
+      # The branch the environment toolbar shows. Castor names the folder: a worktree has its own.
+      - ${PROJECT_GIT_DIR:-/dev/null}:/run/project-git:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -51,3 +55,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  database:
+    environment:
+      DATABASE_FOR_TESTS: 1

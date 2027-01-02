@@ -10,3 +10,7 @@
   height: 1.25rem;
   color: var(--muted);
 }
+
+.account-devices__more {
+  justify-content: center;
+}

@@ -24,12 +24,15 @@ final readonly class SecurityLog
     public const string PASSWORD_CHANGED = 'password_changed';
     public const string EMAIL_CHANGE_ASKED = 'email_change_asked';
     public const string EMAIL_CHANGED = 'email_changed';
+    public const string EMAIL_VERIFIED = 'email_verified';
     public const string ACCOUNT_DELETED = 'account_deleted';
     public const string ACCOUNT_PAUSED = 'account_paused';
     public const string DELETION_ASKED = 'account_deletion_asked';
     public const string DELETION_CANCELLED = 'account_deletion_cancelled';
     public const string DATA_EXPORTED = 'data_exported';
     public const string DEVICE_SIGNED_OUT = 'device_signed_out';
+    public const string EXTERNAL_LOGIN_ADDED = 'external_login_added';
+    public const string EXTERNAL_LOGIN_REMOVED = 'external_login_removed';
     private const string RETENTION = '-90 days';
 
     public function __construct(

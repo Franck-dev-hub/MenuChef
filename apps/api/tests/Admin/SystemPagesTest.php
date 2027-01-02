@@ -131,10 +131,19 @@ final class SystemPagesTest extends AdminTestCase
             $this->client->getCookieJar()->clear();
             $this->client->request('GET', '/api');
             self::assertResponseStatusCodeSame(503);
-            $this->client->request('GET', '/api/auth/me');
-            self::assertResponseStatusCodeSame(503);
+            foreach (['/api/auth/me', '/%61pi/auth/me', '/api/auth/external/accounts'] as $path) {
+                $this->client->request('GET', $path);
+                self::assertResponseStatusCodeSame(503);
+            }
             $this->client->request('POST', '/api/auth/login', server: ['CONTENT_TYPE' => 'application/json'], content: '{"login":"x@example.com","password":"wrong-password"}');
             self::assertResponseStatusCodeSame(401);
+            // An admin without a password signs in through an outside account.
+            $this->client->request('GET', '/api/auth/external');
+            self::assertResponseIsSuccessful();
+            $this->client->request('GET', '/api/auth/external/google/callback');
+            self::assertResponseRedirects();
+            $this->client->request('POST', '/api/auth/external/login', server: ['CONTENT_TYPE' => 'application/json'], content: '{}');
+            self::assertResponseStatusCodeSame(409);
         } finally {
             $this->client->loginUser($this->admin);
             $this->client->request('POST', '/admin/maintenance', ['maintenance' => 'off']);

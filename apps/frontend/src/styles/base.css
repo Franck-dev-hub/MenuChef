@@ -48,6 +48,18 @@ main::after {
   height: var(--placeholder-space, 0px);
 }
 
+/* On a page's host: it takes the whole height, so its last line can sit at the foot of the screen. */
+main:has(> .fill-page) {
+  display: flex;
+  flex-direction: column;
+}
+
+.fill-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;

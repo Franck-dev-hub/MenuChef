@@ -16,8 +16,8 @@ log {
 		# And what an admin searches in the back office: often a name or an email.
 		request>uri multi_regexp {
 			regexp "(?i)([?&]q=)[^&]*" "${1}REDACTED"
-			regexp "(?i)([?&][^=&]*(?:hash|token|passw|secret|code|sign|email|current)[^=&]*=)[^&]*" "${1}REDACTED"
-			regexp "(?i)((?:%3F|%26)[^=&%]*(?:hash|token|passw|secret|code|sign|email|current)[^=&%]*%3D)(?:[^&%]|%[013-9a-f][0-9a-f]|%2[0-57-9a-f])*" "${1}REDACTED"
+			regexp "(?i)([?&][^=&]*(?:hash|token|passw|secret|code|sign|email|current|state)[^=&]*=)[^&]*" "${1}REDACTED"
+			regexp "(?i)((?:%3F|%26)[^=&%]*(?:hash|token|passw|secret|code|sign|email|current|state)[^=&%]*%3D)(?:[^&%]|%[013-9a-f][0-9a-f]|%2[0-57-9a-f])*" "${1}REDACTED"
 		}
 		wrap json {
 			time_format rfc3339

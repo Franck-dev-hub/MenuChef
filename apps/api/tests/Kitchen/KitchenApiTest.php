@@ -131,6 +131,7 @@ final class KitchenApiTest extends WebTestCase
     {
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
         $user = new User($name.'@example.com', $name);
+        $user->verifyEmail();
         $entityManager->persist($user);
         $entityManager->flush();
 

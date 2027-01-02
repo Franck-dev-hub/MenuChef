@@ -7,13 +7,14 @@ import { Dialog } from './dialog';
 @Component({
   imports: [Dialog],
   template: `<button type="button" (click)="open.set(true)">Open</button>
-    <app-dialog heading="Remove the card?" [(open)]="open">
+    <app-dialog heading="Remove the card?" [dismissible]="dismissible()" [(open)]="open">
       <p>It cannot be undone.</p>
       <button dialogActions type="button">Delete</button>
     </app-dialog>`,
 })
 class Host {
   readonly open = signal(false);
+  readonly dismissible = signal(true);
 }
 
 describe('Dialog', () => {
@@ -39,8 +40,9 @@ describe('Dialog', () => {
     TestBed.configureTestingModule({ imports: translocoTesting({ 'en-GB': {}, 'ui/en-GB': en }) });
   });
 
-  async function render() {
+  async function render(dismissible = true) {
     const fixture = TestBed.createComponent(Host);
+    fixture.componentInstance.dismissible.set(dismissible);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     const opener = element.querySelector('button') as HTMLButtonElement;
@@ -101,5 +103,20 @@ describe('Dialog', () => {
     await fixture.whenStable();
 
     expect(fixture.componentInstance.open()).toBe(false);
+  });
+
+  it('stays open until answered when it is not dismissible', async () => {
+    const { fixture, dialog } = await render(false);
+    const escape = new Event('cancel', { cancelable: true });
+
+    dialog.dispatchEvent(escape);
+    dialog.close();
+    dialog.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }));
+    dialog.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await fixture.whenStable();
+
+    expect(escape.defaultPrevented).toBe(true);
+    expect(dialog.open).toBe(true);
+    expect(fixture.componentInstance.open()).toBe(true);
   });
 });

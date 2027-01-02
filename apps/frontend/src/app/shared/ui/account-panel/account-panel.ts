@@ -5,20 +5,18 @@ import {
   computed,
   inject,
   input,
-  isDevMode,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
 import {
-  LucideChevronRight,
-  LucideInfo,
-  LucideLogOut,
-  LucidePalette,
-  LucideSlidersHorizontal,
-  LucideX,
-} from '@lucide/angular';
+  IconAdjustmentsHorizontal,
+  IconChevronRight,
+  IconInfoCircle,
+  IconLogout,
+  IconX,
+} from '@tabler/icons-angular';
 import { AccountService } from '../../../core/account/account.service';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { Avatar } from '../avatar/avatar';
@@ -52,14 +50,12 @@ export class AccountPanel {
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   protected readonly icons = {
-    chevron: LucideChevronRight,
-    close: LucideX,
-    settings: LucideSlidersHorizontal,
-    about: LucideInfo,
-    styleguide: LucidePalette,
-    signOut: LucideLogOut,
+    chevron: IconChevronRight,
+    close: IconX,
+    settings: IconAdjustmentsHorizontal,
+    about: IconInfoCircle,
+    signOut: IconLogout,
   };
-  protected readonly dev = isDevMode();
   protected readonly root = computed(() => ['/', this.language.language()]);
   // The auth option's settings open their Profile section on this fragment.
   private readonly profile = computed(() =>

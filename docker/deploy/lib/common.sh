@@ -14,11 +14,11 @@ set_target() {
     case "$DEPLOY_TARGET" in
         prod)
             readonly NAME=$SLUG
-            readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD"
+            readonly SECRET_KEYS="APP_SECRET DATABASE_PASSWORD DATABASE_OWNER_PASSWORD"
             ;;
         preprod)
             readonly NAME=$SLUG-preprod
-            readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD PREPROD_AUTH_USER PREPROD_AUTH_HASH"
+            readonly SECRET_KEYS="APP_SECRET DATABASE_PASSWORD DATABASE_OWNER_PASSWORD PREPROD_AUTH_USER PREPROD_AUTH_HASH"
             ;;
         *)
             err "DEPLOY_TARGET must be prod or preprod, not ${DEPLOY_TARGET}"
@@ -79,17 +79,26 @@ tag_at() {
     [[ -n "$tag" ]] && echo "$tag"
 }
 
+# Prints the release tag of a commit. The image label chooses the code this server runs: without a
+# tag, which only an admin can push, any commit of any branch would do.
+release_tag() {
+    tag_at "$1" "$FINAL_TAG" && return 0
+    [[ "$DEPLOY_TARGET" == preprod ]] && tag_at "$1" "$RC_TAG"
+}
+
 # A missing or placeholder secret would run the stack on a value published in the repository.
+# $1 is the release about to start: the checkout still holds the one before, without its new options.
 check_secrets() {
-    local key value
+    local env key value
 
     if [[ ! -f "$SECRETS_FILE" ]]; then
         err "${SECRETS_FILE} is missing in ${DEPLOY_DIR}"
         return 1
     fi
+    env=$(git show "$1:.env") || return 1
     # Every change-me of .env is a secret too: options add their own.
-    for key in $SECRET_KEYS $(sed -n -E 's/^([A-Z0-9_]+)=change-me$/\1/p' .env); do
-        value=$(layered_value "$key")
+    for key in $SECRET_KEYS $(sed -n -E 's/^([A-Z0-9_]+)=change-me$/\1/p' <<< "$env"); do
+        value=$(env_value "$SECRETS_FILE" "$key")
         if [[ -z "$value" || "$value" == change-me ]]; then
             err "${key} is missing, empty or still a placeholder in ${SECRETS_FILE}"
             return 1

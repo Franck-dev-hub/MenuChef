@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideConstruction } from '@lucide/angular';
+import { IconBarrierBlock } from '@tabler/icons-angular';
 import { AccountService } from '../../core/account/account.service';
 import { ErrorReportService } from '../../core/errors/error-report.service';
 import { LastFailure } from '../../core/http/last-failure.service';
@@ -64,7 +64,7 @@ export class ErrorPage {
   readonly code = input<string>('404');
 
   protected readonly language = inject(LanguageService).language;
-  protected readonly works = LucideConstruction;
+  protected readonly works = IconBarrierBlock;
   protected readonly known = computed<ErrorCode>(
     () => ERROR_CODES.find((code) => code === this.code()) ?? '404',
   );

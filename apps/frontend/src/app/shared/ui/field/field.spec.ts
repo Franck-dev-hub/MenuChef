@@ -47,6 +47,7 @@ describe('Field', () => {
 
     expect(element.querySelector('label')?.htmlFor).toBe(input.id);
     expect(input.required).toBe(true);
+    expect(element.querySelector('.field__required')?.textContent).toBe('*');
   });
 
   it('binds a plain value both ways', async () => {
@@ -88,6 +89,7 @@ describe('Field', () => {
 
     expect(input.value).toBe('ada@example.com');
     expect(input.type).toBe('email');
+    expect(fixture.nativeElement.querySelector('.field__required')).toBeNull();
 
     type(input, 'grace@example.com');
     input.dispatchEvent(new Event('blur'));

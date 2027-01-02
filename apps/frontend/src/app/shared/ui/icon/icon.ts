@@ -1,26 +1,30 @@
 import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
-import { LucideDynamicIcon, LucideIcon } from '@lucide/angular';
+import { TablerIcon, TablerIconComponent } from '@tabler/icons-angular';
 
-// The Lucide library, as Card Vault uses it: import an icon by its component, e.g. LucideHouse.
+// Tabler Icons: import an icon by its name, e.g. IconHome.
 // Decorative: the label next to it carries the meaning.
 @Component({
   selector: 'app-icon',
-  imports: [LucideDynamicIcon],
+  imports: [TablerIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'icon' },
-  template: `<svg
-    class="icon__svg"
-    [lucideIcon]="icon()"
+  template: `<tabler-icon
+    class="icon__frame"
+    svgClass="icon__svg"
+    [icon]="icon()"
     aria-hidden="true"
-    focusable="false"
-  ></svg>`,
+  />`,
   styles: `
     .icon {
       display: inline-flex;
       flex-shrink: 0;
       width: 1.5rem;
       height: 1.5rem;
+    }
+
+    .icon__frame {
+      display: contents;
     }
 
     .icon__svg {
@@ -30,5 +34,5 @@ import { LucideDynamicIcon, LucideIcon } from '@lucide/angular';
   `,
 })
 export class Icon {
-  readonly icon = input.required<LucideIcon>();
+  readonly icon = input.required<TablerIcon>();
 }

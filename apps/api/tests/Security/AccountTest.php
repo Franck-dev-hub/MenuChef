@@ -6,7 +6,9 @@ namespace App\Tests\Security;
 
 use App\Entity\AccountDeletion;
 use App\Entity\User;
+use App\Mail\AccountMail;
 use App\Security\TwoFactor\TwoFactorCodes;
+use App\Tests\Mail\DefaultLanguageMails;
 use Doctrine\ORM\EntityManagerInterface;
 use OTPHP\TOTP;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -17,6 +19,8 @@ use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final class AccountTest extends WebTestCase
 {
+    use DefaultLanguageMails;
+
     private const string EMAIL = 'ada@example.com';
     private const string NEW_EMAIL = 'lovelace@example.com';
     private const string PASSWORD = 'the old long passphrase';
@@ -34,6 +38,7 @@ final class AccountTest extends WebTestCase
         $entityManager->createQuery('DELETE FROM '.User::class)->execute();
         $this->user = new User(self::EMAIL, 'ada');
         $this->user->setPassword($container->get(UserPasswordHasherInterface::class)->hashPassword($this->user, self::PASSWORD));
+        $this->user->verifyEmail();
         $entityManager->persist($this->user);
         $entityManager->flush();
     }
@@ -170,7 +175,9 @@ final class AccountTest extends WebTestCase
         self::assertIsString($due['dueAt'] ?? null);
         self::assertSame((new \DateTimeImmutable('+30 days'))->format('Y-m-d'), substr($due['dueAt'], 0, 10));
         self::assertEmailCount(1);
-        self::assertStringContainsString('deleted on', (string) self::getMailerMessage()?->toString());
+        $mail = self::getMailerMessage();
+        self::assertInstanceOf(Email::class, $mail);
+        self::assertSame(self::subject(AccountMail::DELETION_SCHEDULED), $mail->getSubject());
 
         $this->json('GET', '/api/auth/me');
         self::assertResponseStatusCodeSame(401);

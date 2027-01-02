@@ -6,9 +6,7 @@ namespace App\Security;
 
 use App\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
-use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\RememberMeBadge;
 
 /**
@@ -23,19 +21,22 @@ final readonly class SessionKeeper
     ) {
     }
 
-    public function keep(User $user, Request $request): JsonResponse
+    /**
+     * @return string|null the app's new token, null for a browser: its cookies carry its session
+     */
+    public function keep(User $user, Request $request): ?string
     {
         $bearer = BearerRequest::token($request);
         if (null !== $bearer) {
             $token = $this->tokens->issue($user);
             $this->devices->rekey($user, hash('sha256', $bearer), hash('sha256', $token));
 
-            return new JsonResponse(['token' => $token]);
+            return $token;
         }
         // The remember-me cookie was signed on the old stamp: a remembered browser stays remembered.
         $badges = $request->cookies->has('REMEMBERME') ? [(new RememberMeBadge())->enable()] : [];
         $this->security->login($user, 'json_login', 'main', $badges);
 
-        return new JsonResponse(null, Response::HTTP_NO_CONTENT);
+        return null;
     }
 }

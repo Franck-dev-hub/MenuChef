@@ -5,6 +5,6 @@ docker/options/mailer.yaml
 docker/options/mailpit.dev.yaml
 docker/options/matomo.yaml
 docker/options/meilisearch.yaml
-docker/options/pgadmin.dev.yaml
+docker/options/phpmyadmin.dev.yaml
 docker/options/redis.yaml
 docker/compose.project.yaml

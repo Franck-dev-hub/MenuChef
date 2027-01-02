@@ -12,16 +12,16 @@ final readonly class BearerRequest implements RequestMatcherInterface
 {
     public function matches(Request $request): bool
     {
-        // A token stolen from a phone or a desktop must not open the back office: it needs a session.
-        if (1 === preg_match('#^/admin(/|$)#', $request->getPathInfo())) {
-            return false;
-        }
-
         return null !== self::token($request);
     }
 
+    // A token stolen from a phone or a desktop must not open the back office: it needs a session.
     public static function token(Request $request): ?string
     {
+        // Decoded as the router does: /%61dmin is /admin.
+        if (1 === preg_match('#^/admin(/|$)#', rawurldecode($request->getPathInfo()))) {
+            return null;
+        }
         $header = (string) $request->headers->get('Authorization');
 
         return 1 === preg_match('/^Bearer ([0-9a-f]{64})$/', $header, $match) ? $match[1] : null;

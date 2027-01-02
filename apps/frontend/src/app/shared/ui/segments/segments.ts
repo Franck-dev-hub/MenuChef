@@ -10,6 +10,8 @@ import {
 export interface SegmentOption {
   readonly value: string;
   readonly label: string;
+  /** The language of the label, when it is not the page's. */
+  readonly lang?: string;
 }
 
 // A group of pressed buttons, not tabs: tabs would need arrow keys and a roving tabindex (RGAA 7.1).

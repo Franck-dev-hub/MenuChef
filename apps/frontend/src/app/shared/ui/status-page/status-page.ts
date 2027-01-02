@@ -5,7 +5,7 @@ import {
   input,
   ViewEncapsulation,
 } from '@angular/core';
-import { LucideIcon } from '@lucide/angular';
+import { TablerIcon } from '@tabler/icons-angular';
 import { Icon } from '../icon/icon';
 
 // A screen with nothing else to show: coming soon, an error, maintenance. Actions go in the content.
@@ -59,7 +59,7 @@ import { Icon } from '../icon/icon';
       height: 72px;
       margin-bottom: var(--space-1);
       border-radius: 22px;
-      background: var(--raised);
+      background: var(--tile-lone);
       color: var(--muted);
     }
 
@@ -115,7 +115,7 @@ import { Icon } from '../icon/icon';
 })
 export class StatusPage {
   /** Shown when there is no code, in a tile unless glyph is set. */
-  readonly icon = input<LucideIcon>();
+  readonly icon = input<TablerIcon>();
   readonly heading = input.required<string>();
   readonly text = input<string>();
   readonly code = input<string | number>();

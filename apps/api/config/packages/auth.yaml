@@ -3,15 +3,40 @@ parameters:
     # The language of a mail sent without a request, such as the warning to an unused account.
     app.default_language: 'fr'
     app.languages: ['fr', 'en-GB']
-    # An account unused this long gets a warning mail, then goes a month later: admins never do.
-    app.inactive_after: '3 years'
+    # The transport of the mails, read to refuse a sign-up whose link could not leave.
+    app.mailer_dsn: '%env(MAILER_DSN)%'
+    # Compose sets it: only a preprod marks its mails as tests.
+    env(PROJECT_ENV): dev
+    # Written by docker/Dockerfile, outside the sources mounted in dev. Missing, as in CI, the mail shows the name alone.
+    app.mail_logo: /usr/local/share/mail/logo.png
+    # A sign-up never verified goes after this long, which frees its address and username.
+    app.unverified_deleted_after: '7 days'
+    # The private schemes of the Android builds, where the browser comes back.
+    app.app_schemes: ['fr.tabularium.menuchef', 'fr.tabularium.menuchef.preprod']
+    # An account unused this long is paused, with a mail: a login wakes it. Admins never are.
+    app.paused_after: '2 years'
+    # Unused this long, it gets a warning mail, then goes a month later: admins never do.
+    app.deleted_after: '10 years'
 
 rate_limiter:
+    # CNIL deliberation 2022-100: 12 characters are enough only with such a limit.
+    login_account:
+        policy: sliding_window
+        limit: 10
+        interval: '1 hour'
     registration:
         policy: sliding_window
         limit: 5
         interval: '1 hour'
+    external_login:
+        policy: sliding_window
+        limit: 20
+        interval: '15 minutes'
     password_reset:
+        policy: sliding_window
+        limit: 5
+        interval: '15 minutes'
+    verification_mail:
         policy: sliding_window
         limit: 5
         interval: '15 minutes'
@@ -32,6 +57,8 @@ when@test:
     parameters:
         # GitHub runs the tests without Compose, which sets the key everywhere else.
         env(TOTP_KEY): test-only-key
+        # Nor a mailer: at null://null, every sign-up of the tests would be refused.
+        app.mailer_dsn: 'test://'
     framework:
         validation:
             # The leak check calls an outside API: tests stay offline.
@@ -40,7 +67,11 @@ when@test:
     rate_limiter:
         registration:
             policy: no_limit
+        external_login:
+            policy: no_limit
         password_reset:
+            policy: no_limit
+        verification_mail:
             policy: no_limit
         two_factor:
             policy: no_limit

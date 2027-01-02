@@ -17,6 +17,10 @@
   font-weight: 600;
 }
 
+.field__required {
+  color: var(--danger);
+}
+
 .field__optional {
   color: var(--muted);
   font-weight: 420;

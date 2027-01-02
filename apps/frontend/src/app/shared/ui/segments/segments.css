@@ -23,14 +23,14 @@
   left: 4px;
   width: calc((100% - 8px - (var(--segments-count, 2) - 1) * 4px) / var(--segments-count, 2));
   border-radius: var(--radius-inner);
-  background: var(--surface);
+  background: var(--selected);
   box-shadow: inset 0 0 0 1px var(--line-soft);
   transform: translateX(calc(var(--segments-index, 0) * (100% + 4px)));
   transition: transform var(--duration) cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .segments__item {
-  min-height: 2.5rem;
+  min-height: var(--segment-height, var(--target-min));
   padding: var(--space-1) 6px;
   border: 0;
   border-radius: var(--radius-inner);
@@ -44,7 +44,7 @@
 }
 
 .segments__item--selected {
-  color: var(--ink);
+  color: var(--on-selected);
   font-weight: 650;
 }
 

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideMail } from '@lucide/angular';
+import { IconMail } from '@tabler/icons-angular';
 import { AuthService } from '../../../core/auth/auth.service';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { Button } from '../../../shared/ui/button/button';
@@ -20,7 +20,7 @@ export class ForgotPasswordPage {
   private readonly auth = inject(AuthService);
 
   protected readonly language = inject(LanguageService).language;
-  protected readonly mailIcon = LucideMail;
+  protected readonly mailIcon = IconMail;
   // Reached from the password change in Settings: the account is known, and Settings is the way back.
   protected readonly signedIn = this.auth.loggedIn;
   protected readonly email = signal(this.auth.user()?.email ?? '');

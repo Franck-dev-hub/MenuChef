@@ -1,18 +1,18 @@
 import { Type } from '@angular/core';
 import {
-  LucideBookOpen,
-  LucideCalendarDays,
-  LucideChefHat,
-  LucideIcon,
-  LucideRefrigerator,
-  LucideShoppingCart,
-} from '@lucide/angular';
+  IconBook2,
+  IconCalendarWeek,
+  IconChefHat,
+  TablerIcon,
+  IconFridge,
+  IconShoppingCart,
+} from '@tabler/icons-angular';
 
 export interface AppPage {
   /** The path under /:lang/, never empty: the root is the landing. The key names its label. */
   readonly path: string;
   readonly key: string;
-  readonly icon: LucideIcon;
+  readonly icon: TablerIcon;
   /** Without it, the tab shows "coming soon" until its screen exists. */
   readonly load?: () => Promise<Type<unknown>>;
 }
@@ -23,26 +23,26 @@ export const APP_PAGES: readonly AppPage[] = [
   {
     path: 'recipes',
     key: 'recipes',
-    icon: LucideBookOpen,
+    icon: IconBook2,
     load: () => import('./features/recipes/recipes-page').then((page) => page.RecipesPage),
   },
   {
     path: 'week',
     key: 'week',
-    icon: LucideCalendarDays,
+    icon: IconCalendarWeek,
     load: () => import('./features/week/week-page').then((page) => page.WeekPage),
   },
   {
     path: 'shopping',
     key: 'shopping',
-    icon: LucideShoppingCart,
+    icon: IconShoppingCart,
     load: () => import('./features/shopping/shopping-page').then((page) => page.ShoppingPage),
   },
   {
     path: 'fridge',
     key: 'fridge',
-    icon: LucideRefrigerator,
+    icon: IconFridge,
     load: () => import('./features/fridge/fridge-page').then((page) => page.FridgePage),
   },
-  { path: 'quisto', key: 'quisto', icon: LucideChefHat },
+  { path: 'quisto', key: 'quisto', icon: IconChefHat },
 ];

@@ -17,8 +17,10 @@ x-api-environment: &api-environment
   APP_SECRET: ${APP_SECRET:?error}
   DEFAULT_URI: ${DEFAULT_URI:?error}
   TRUSTED_PROXIES: private_ranges
-  DATABASE_URL: postgresql://${POSTGRES_USER:?error}:${POSTGRES_PASSWORD:?error}@database:5432/${POSTGRES_DB:?error}?serverVersion=${POSTGRES_VERSION:?error}&charset=utf8
+  # The app reads and writes rows, nothing more: the migrations run as the owner of the tables.
+  DATABASE_URL: mysql://${DATABASE_USER:?error}:${DATABASE_PASSWORD:?error}@database:3306/${DATABASE_NAME:?error}?serverVersion=${MARIADB_VERSION:?error}.0-MariaDB&charset=utf8mb4
   CONTAINER_USER: ${PROJECT_NAME:?error}
+  PROJECT_ENV: ${PROJECT_ENV:?error}
 
 services:
   caddy:
@@ -49,7 +51,9 @@ services:
       APP_DEBUG: 0
       CADDY_ROOT_FOLDER: /home/${PROJECT_NAME:?error}/sources/api/public
     volumes:
-      - api_var:/home/${PROJECT_NAME:?error}/sources/api/var
+      # Not var/ itself: the compiled cache of a release would outlive it and break the next one.
+      - api_state:/home/${PROJECT_NAME:?error}/sources/api/var/state
+    networks: [default, database]
     depends_on:
       database:
         condition: service_healthy
@@ -65,23 +69,37 @@ services:
     restart: unless-stopped
 
   database:
-    image: postgres:${POSTGRES_VERSION:?error}-alpine
+    image: mariadb:${MARIADB_VERSION:?error}
     restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:?error}
-      POSTGRES_USER: ${POSTGRES_USER:?error}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?error}
+      MARIADB_DATABASE: ${DATABASE_NAME:?error}
+      MARIADB_USER: ${DATABASE_OWNER:?error}
+      MARIADB_PASSWORD: ${DATABASE_OWNER_PASSWORD:?error}
+      # Printed in the log, then void: accounts.sh leaves root to the container itself.
+      MARIADB_RANDOM_ROOT_PASSWORD: 1
+      MARIADB_ROOT_HOST: localhost
+      DATABASE_USER: ${DATABASE_USER:?error}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?error}
     volumes:
-      - database_data:/var/lib/postgresql
+      - mariadb_data:/var/lib/mysql
+      - ./database/server.cnf:/etc/mysql/conf.d/server.cnf:ro
+      - ./database/accounts.sh:/docker-entrypoint-initdb.d/accounts.sh:ro
+    networks: [database]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:?error} -d ${POSTGRES_DB:?error}"]
-      start_period: 10s
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 30s
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
+
+# Neither Caddy, the web app nor the Internet reach the database.
+networks:
+  database:
+    internal: true
 
 volumes:
-  database_data:
-  api_var:
+  mariadb_data:
+  api_state:
   caddy_data:
   caddy_config:

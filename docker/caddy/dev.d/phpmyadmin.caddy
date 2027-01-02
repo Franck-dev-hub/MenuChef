@@ -1,0 +1,4 @@
+redir /_dev/phpmyadmin /_dev/phpmyadmin/ 308
+handle_path /_dev/phpmyadmin/* {
+	reverse_proxy phpmyadmin:80
+}

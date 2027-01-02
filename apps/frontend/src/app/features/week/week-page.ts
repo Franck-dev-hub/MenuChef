@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideCalendarDays, LucidePlus, LucideX } from '@lucide/angular';
+import { IconCalendarWeek, IconPlus, IconX } from '@tabler/icons-angular';
 import { LanguageService } from '../../core/i18n/language.service';
 import { KitchenApi } from '../../core/kitchen/kitchen-api.service';
 import { Button } from '../../shared/ui/button/button';
@@ -31,7 +31,7 @@ export class WeekPage {
   private readonly transloco = inject(TranslocoService);
 
   protected readonly language = inject(LanguageService).language;
-  protected readonly icons = { empty: LucideCalendarDays, add: LucidePlus, remove: LucideX };
+  protected readonly icons = { empty: IconCalendarWeek, add: IconPlus, remove: IconX };
   protected readonly week = resource({ loader: () => this.api.week() });
   protected readonly recipes = resource({ loader: () => this.api.recipes() });
   protected readonly shopping = resource({ loader: () => this.api.shopping() });

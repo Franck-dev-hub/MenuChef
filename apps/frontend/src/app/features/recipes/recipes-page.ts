@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideBookOpen, LucideChefHat, LucidePlus } from '@lucide/angular';
+import { IconBook2, IconChefHat, IconPlus } from '@tabler/icons-angular';
 import { LanguageService } from '../../core/i18n/language.service';
 import { KitchenApi } from '../../core/kitchen/kitchen-api.service';
 import { Button } from '../../shared/ui/button/button';
@@ -20,6 +20,6 @@ export class RecipesPage {
   private readonly api = inject(KitchenApi);
 
   protected readonly language = inject(LanguageService).language;
-  protected readonly icons = { empty: LucideBookOpen, recipe: LucideChefHat, add: LucidePlus };
+  protected readonly icons = { empty: IconBook2, recipe: IconChefHat, add: IconPlus };
   protected readonly recipes = resource({ loader: () => this.api.recipes() });
 }

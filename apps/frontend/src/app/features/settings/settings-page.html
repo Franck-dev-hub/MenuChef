@@ -1,15 +1,13 @@
+<h1 class="settings__title" id="settings-title">{{ 'ui.settings.title' | transloco }}</h1>
 @if (sections.reachable().length > 1) {
-  <nav class="settings-menu" [attr.aria-label]="'ui.settings.sections' | transloco">
-    @for (section of sections.reachable(); track section) {
-      <a class="settings-menu__link" [routerLink]="[]" [fragment]="section.anchor()">{{
-        section.heading()
-      }}</a>
-    }
-  </nav>
+  <app-settings-menu class="settings__menu" [label]="'ui.settings.sections' | transloco" />
 }
 <section class="settings" aria-labelledby="settings-title">
-  <h1 class="settings__title" id="settings-title">{{ 'ui.settings.title' | transloco }}</h1>
-  <app-settings-section [heading]="'ui.settings.appearance' | transloco" anchor="appearance">
+  <app-settings-section
+    [heading]="'ui.settings.appearance' | transloco"
+    [icon]="appearance"
+    anchor="appearance"
+  >
     <div class="settings-section__row">
       <span class="settings-section__label">{{ 'ui.settings.theme.label' | transloco }}</span>
       <app-segments

@@ -1,6 +1,6 @@
 <!-- t(auth.twoFactor.failure.invalid_code, auth.twoFactor.failure.invalid_password) -->
 <!-- t(auth.twoFactor.failure.too_many_attempts, auth.twoFactor.failure.already_on) -->
-<!-- t(auth.twoFactor.failure.unknown) -->
+<!-- t(auth.twoFactor.failure.invalid_mail_code, auth.twoFactor.failure.unknown) -->
 @let failureText = failure() ? ('auth.twoFactor.failure.' + failure() | transloco) : undefined;
 
 @if (state(); as state) {
@@ -22,7 +22,7 @@
           {{ 'auth.twoFactor.backup.label' | transloco }}
         </app-button>
       } @else {
-        <app-button [disabled]="pending()" (click)="start()">
+        <app-button (click)="open('start')">
           {{ 'auth.twoFactor.start' | transloco }}
         </app-button>
       }
@@ -39,9 +39,9 @@
   [heading]="
     (dialog() === 'disable'
       ? 'auth.twoFactor.disable.title'
-      : dialog() === 'setup'
-        ? 'auth.twoFactor.title'
-        : 'auth.twoFactor.backup.label'
+      : dialog() === 'renew'
+        ? 'auth.twoFactor.backup.label'
+        : 'auth.twoFactor.title'
     ) | transloco
   "
   [open]="dialog() !== null"
@@ -59,8 +59,25 @@
         <app-button (click)="close()">{{ 'auth.twoFactor.backup.saved' | transloco }}</app-button>
       </div>
     </div>
+  } @else if (dialog() === 'start') {
+    <form class="two-factor__dialog" (ngSubmit)="start()">
+      <p class="two-factor__required">{{ 'auth.required' | transloco }}</p>
+      <app-identity-fields [failure]="failure()" [(proof)]="proof" />
+      @if (failure() === 'already_on') {
+        <p class="two-factor__error" role="alert">{{ failureText }}</p>
+      }
+      <div class="two-factor__actions two-factor__actions--end">
+        <app-button variant="ghost" (click)="close()">{{
+          'auth.twoFactor.cancel' | transloco
+        }}</app-button>
+        <app-button type="submit" [disabled]="pending()">
+          {{ 'auth.twoFactor.start' | transloco }}
+        </app-button>
+      </div>
+    </form>
   } @else if (dialog() === 'setup' && setup(); as setup) {
     <form class="two-factor__dialog" (ngSubmit)="confirm()">
+      <p class="two-factor__required">{{ 'auth.required' | transloco }}</p>
       <div class="two-factor__scan">
         <p class="two-factor__text">{{ 'auth.twoFactor.setup.scan' | transloco }}</p>
         <img
@@ -85,7 +102,7 @@
         required
         [icon]="icons.code"
         [label]="'auth.twoFactor.setup.code' | transloco"
-        [error]="codeError() ? failureText : undefined"
+        [error]="failureText"
         [(value)]="code"
       />
       <div class="two-factor__actions two-factor__actions--end">
@@ -99,6 +116,7 @@
     </form>
   } @else if (dialog() === 'renew') {
     <form class="two-factor__dialog" (ngSubmit)="renew()">
+      <p class="two-factor__required">{{ 'auth.required' | transloco }}</p>
       @if (state(); as state) {
         <p class="two-factor__text">
           {{ 'auth.twoFactor.left' | transloco: { count: state.backupCodes } }}
@@ -113,7 +131,7 @@
         required
         [icon]="icons.code"
         [label]="'auth.twoFactor.setup.code' | transloco"
-        [error]="codeError() ? failureText : undefined"
+        [error]="failureText"
         [(value)]="code"
       />
       <div class="two-factor__actions two-factor__actions--end">
@@ -127,27 +145,18 @@
     </form>
   } @else if (dialog() === 'disable') {
     <form class="two-factor__dialog" (ngSubmit)="disable()">
+      <p class="two-factor__required">{{ 'auth.required' | transloco }}</p>
       <p class="two-factor__warning" role="note">
         <app-icon [icon]="icons.warning" />
         {{ 'auth.twoFactor.disable.lead' | transloco }}
       </p>
-      <app-field
-        type="password"
-        autocomplete="current-password"
-        required
-        [icon]="icons.lock"
-        [label]="'auth.password.label' | transloco"
-        [error]="failure() === 'invalid_password' ? failureText : undefined"
-        [(value)]="password"
-      />
-      <app-field
-        autocomplete="one-time-code"
-        required
-        [icon]="icons.code"
-        [label]="'auth.twoFactor.setup.code' | transloco"
-        [error]="codeError() ? failureText : undefined"
-        [(value)]="code"
-      />
+      @if (admin()) {
+        <p class="two-factor__warning" role="note">
+          <app-icon [icon]="icons.warning" />
+          {{ 'auth.twoFactor.disable.admin' | transloco }}
+        </p>
+      }
+      <app-identity-fields [failure]="failure()" [(proof)]="proof" />
       <div class="two-factor__actions two-factor__actions--end">
         <app-button variant="ghost" (click)="close()">{{
           'auth.twoFactor.cancel' | transloco

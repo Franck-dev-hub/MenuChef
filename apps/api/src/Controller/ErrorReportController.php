@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Http\ClientNetwork;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -43,7 +44,7 @@ final readonly class ErrorReportController
     #[Route('/api/error-reports', name: 'error_report', methods: ['POST'])]
     public function __invoke(Request $request): Response
     {
-        if (!$this->errorReportLimiter->create($request->getClientIp())->consume()->isAccepted()) {
+        if (!$this->errorReportLimiter->create(ClientNetwork::of($request))->consume()->isAccepted()) {
             return new JsonResponse(['error' => 'too_many_attempts'], Response::HTTP_TOO_MANY_REQUESTS);
         }
 

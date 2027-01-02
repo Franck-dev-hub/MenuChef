@@ -14,6 +14,22 @@ import { SettingsPage } from './settings-page';
 class OwnSettings {}
 
 describe('SettingsPage', () => {
+  // jsdom has no layout, so no ResizeObserver either.
+  beforeEach(() => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+  });
+
   async function open(): Promise<HTMLElement> {
     TestBed.configureTestingModule({
       imports: [SettingsPage, ...translocoTesting({})],
@@ -39,5 +55,18 @@ describe('SettingsPage', () => {
 
     expect(links.map((link) => link.getAttribute('href'))).toEqual(['/#appearance', '/#own']);
     expect(links[1].textContent).toBe('Own section');
+  });
+
+  it('marks the section picked in the menu as the current one', async () => {
+    // jsdom has no scrollIntoView.
+    Element.prototype.scrollIntoView = vi.fn();
+    const page = await open();
+    const links = [...page.querySelectorAll<HTMLElement>('.settings-menu__link')];
+    expect(links[0].getAttribute('aria-current')).toBe('location');
+
+    links[1].click();
+    TestBed.tick();
+
+    expect(links.map((link) => link.getAttribute('aria-current'))).toEqual([null, 'location']);
   });
 });

@@ -1,0 +1,25 @@
+{% if preprod %}{{ common.preprod }}
+
+{% endif %}{{ name }}
+
+{{ title }}
+
+{{ text }}
+{% if code %}
+
+{{ code }}
+{% endif %}
+
+{% for label, value in facts %}
+{{ label }}{{ common.colon }}{{ value }}
+{% endfor %}
+{% if button %}
+
+{{ button }}{{ common.colon }}
+{{ link }}
+{% endif %}
+
+{{ note }}
+
+--
+{{ common.footer }}

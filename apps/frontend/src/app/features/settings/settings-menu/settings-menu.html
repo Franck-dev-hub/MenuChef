@@ -1,0 +1,24 @@
+<nav class="settings-menu__links" [attr.aria-label]="label()">
+  @let at = marker();
+  <span
+    #bar
+    class="settings-menu__marker"
+    aria-hidden="true"
+    [class.settings-menu__marker--gliding]="gliding()"
+    [class.settings-menu__marker--hidden]="!at"
+    [style.--marker-y.px]="at?.top"
+    [style.height.px]="at?.height"
+  ></span>
+  @for (section of sections.reachable(); track section) {
+    <a
+      #link
+      class="settings-menu__link"
+      [class.settings-menu__link--current]="section === sections.current()"
+      [attr.aria-current]="section === sections.current() ? 'location' : null"
+      [routerLink]="[]"
+      [fragment]="section.anchor()"
+      (click)="sections.pick(section)"
+      >{{ section.heading() }}</a
+    >
+  }
+</nav>

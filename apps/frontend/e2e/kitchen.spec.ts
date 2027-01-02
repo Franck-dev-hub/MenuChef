@@ -19,7 +19,7 @@ test('a recipe of the week fills the shopping list, and a purchase fills the fri
   await shot('1-recipes');
 
   await page.getByRole('link', { name: 'Nouvelle recette' }).click();
-  await page.getByLabel('Nom', { exact: true }).fill(name);
+  await page.getByRole('textbox', { name: 'Nom', exact: true }).fill(name);
   await page.getByLabel('Ingrédient 1', { exact: true }).fill(ingredient);
   await page.getByLabel('Quantité 1', { exact: true }).fill('300');
   await page.getByLabel('Étape 1', { exact: true }).fill('Cuire 20 minutes.');

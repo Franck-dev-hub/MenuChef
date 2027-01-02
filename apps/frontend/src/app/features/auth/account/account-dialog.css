@@ -28,10 +28,16 @@
   color: var(--ink-soft);
 }
 
+.account-dialog__required {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-caption);
+}
+
 .account-dialog__value {
-  overflow: hidden;
+  min-width: 0;
   color: var(--ink-soft);
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .account-dialog__end {

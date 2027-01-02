@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, input, model } from '@angular/core';
-import { LucideMinus, LucidePlus } from '@lucide/angular';
+import { IconMinus, IconPlus } from '@tabler/icons-angular';
 import { Icon } from '../icon/icon';
 
 /** A whole number with − and + buttons, such as servings. */
@@ -78,5 +78,5 @@ export class Stepper {
   readonly less = input.required<string>();
   readonly more = input.required<string>();
 
-  protected readonly icons = { minus: LucideMinus, plus: LucidePlus };
+  protected readonly icons = { minus: IconMinus, plus: IconPlus };
 }

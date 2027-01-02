@@ -3,3 +3,6 @@ doctrine_migrations:
     migrations_paths:
         'App\Migrations': '%kernel.project_dir%/src/Migrations'
     enable_profiler: false
+    # MariaDB commits at each change of a table: a transaction around a migration would protect nothing.
+    transactional: false
+    all_or_nothing: false

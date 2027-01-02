@@ -12,8 +12,10 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
  */
 final readonly class PasswordRules
 {
-    public const int MIN = 16;
+    public const int MIN = 12;
     public const int MAX = 100;
+    // CNIL deliberation 2022-100: digits alone need 16 of them.
+    public const int DIGITS_MIN = 16;
     // KeePassXC's groups: printable ASCII and extended ASCII, so any keyboard can type it again.
     public const string CHARACTERS = '/^[\x{20}-\x{7E}\x{A0}-\x{FF}]*$/u';
     // Shorter parts of an email or a username would forbid half of all passwords.
@@ -24,13 +26,16 @@ final readonly class PasswordRules
     }
 
     /**
-     * @return 'too_short'|'too_long'|'unsupported_character'|'contains_identity'|'compromised'|null the first broken rule
+     * @return 'too_short'|'digits_only'|'too_long'|'unsupported_character'|'contains_identity'|'compromised'|null the first broken rule
      */
     public function check(string $password, string ...$identity): ?string
     {
         $length = mb_strlen($password);
         if ($length < self::MIN) {
             return 'too_short';
+        }
+        if ($length < self::DIGITS_MIN && ctype_digit($password)) {
+            return 'digits_only';
         }
         if ($length > self::MAX) {
             return 'too_long';

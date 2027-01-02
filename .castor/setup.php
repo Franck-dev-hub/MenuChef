@@ -22,8 +22,9 @@ function env(): void
     $local = is_file($file) ? (string) file_get_contents($file) : '';
     $missing = [];
     if (!is_file($file)) {
-        $missing['PROJECT_USER_ID'] = (string) getmyuid();
-        $missing['PROJECT_GROUP_ID'] = (string) getmygid();
+        // Not getmyuid(): it gives the owner of the castor binary, root when it is installed for everyone.
+        $missing['PROJECT_USER_ID'] = (string) posix_getuid();
+        $missing['PROJECT_GROUP_ID'] = (string) posix_getgid();
     }
     // Every "change-me" of .env is a secret: an option turned on later gets its own on the next run.
     preg_match_all('/^([A-Z0-9_]+)=change-me$/m', (string) file_get_contents(\root().'/.env'), $secrets);

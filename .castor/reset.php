@@ -18,15 +18,12 @@ function database(
         return;
     }
 
-    io()->section('Create the database if missing');
-    \exec_in(\App::Backend, ['bin/console', 'doctrine:database:create', '--if-not-exists']);
-
-    // Postgres cannot drop the database it is connected to.
-    io()->section('Drop every table');
-    \exec_in(\App::Backend, ['bin/console', 'doctrine:schema:drop', '--full-database', '--force']);
+    io()->section('Start from an empty database');
+    \exec_as_owner(['bin/console', 'doctrine:database:drop', '--force', '--if-exists']);
+    \exec_as_owner(['bin/console', 'doctrine:database:create']);
 
     io()->section('Run the migrations');
-    \exec_in(\App::Backend, ['bin/console', 'doctrine:migrations:migrate', '--no-interaction', '--all-or-nothing']);
+    \backend\migrate();
     \backend\fixtures();
 
     io()->success('The database is fresh.');
