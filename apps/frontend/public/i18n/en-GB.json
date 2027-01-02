@@ -13,7 +13,112 @@
   "recipes": {
     "empty": {
       "heading": "No recipe yet",
-      "text": "Your recipes, private or public, will show here."
+      "text": "Create your first recipe to fill the week."
+    },
+    "new": "New recipe",
+    "meta": "{{servings}} servings · {{count}} ingredients",
+    "detail": {
+      "ingredients": "Ingredients",
+      "steps": "Steps",
+      "noSteps": "No step yet.",
+      "toWeek": "Add to the week",
+      "addedToWeek": "Added to the week for {{servings}} servings.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmDelete": "Confirm deletion",
+      "deleted": "Recipe deleted.",
+      "notFound": "Recipe not found",
+      "notFoundText": "It may have been deleted.",
+      "back": "My recipes"
+    },
+    "edit": {
+      "newTitle": "New recipe",
+      "title": "Edit the recipe",
+      "name": "Name",
+      "ingredients": "Ingredients",
+      "ingredient": "Ingredient",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "addIngredient": "Add an ingredient",
+      "removeIngredient": "Remove ingredient {{n}}",
+      "steps": "Steps",
+      "step": "Step {{n}}",
+      "addStep": "Add a step",
+      "removeStep": "Remove step {{n}}",
+      "save": "Save",
+      "cancel": "Cancel",
+      "quantityHint": "No quantity: to taste."
     }
+  },
+  "kitchen": {
+    "toTaste": "to taste",
+    "servings": "Servings",
+    "less": "One serving less",
+    "more": "One serving more",
+    "loading": "Loading…",
+    "loadFailed": "The data could not be loaded.",
+    "retry": "Try again",
+    "saveFailed": "Saving failed. Try again.",
+    "units": {
+      "g": "g",
+      "kg": "kg",
+      "ml": "ml",
+      "cl": "cl",
+      "l": "l",
+      "piece": "piece",
+      "tbsp": "tbsp",
+      "tsp": "tsp",
+      "bunch": "bunch",
+      "pinch": "pinch"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "too_long": "This text is too long.",
+      "invalid": "Invalid value, from 1 to 50.",
+      "invalid_quantity": "The quantity must be positive.",
+      "invalid_unit": "Unknown unit."
+    }
+  },
+  "week": {
+    "lead": "Pick the week's recipes and their servings. The selection is kept.",
+    "empty": {
+      "heading": "No recipe this week",
+      "text": "Add recipes to get the shopping list."
+    },
+    "pick": "Recipe to add",
+    "choose": "Choose a recipe",
+    "add": "Add",
+    "remove": "Remove {{name}} from the week",
+    "toBuy": "{{count}} items to buy",
+    "covered": "Your fridge already covers {{count}} ingredients.",
+    "seeList": "See the shopping list",
+    "noRecipes": "Create a recipe first."
+  },
+  "shopping": {
+    "lead": "For {{recipes}} recipes · {{left}} items left",
+    "empty": {
+      "heading": "Nothing to buy",
+      "text": "Pick recipes in the week, or your fridge already covers everything."
+    },
+    "bought": "Bought: {{name}}",
+    "inFridge": "{{amount}} already in the fridge",
+    "added": "{{name}} put in the fridge."
+  },
+  "fridge": {
+    "lead": "What you already have: the shopping list takes it into account.",
+    "empty": {
+      "heading": "Your fridge is empty",
+      "text": "Add what you have, to buy only what is missing."
+    },
+    "name": "Product",
+    "quantity": "Quantity",
+    "unit": "Unit",
+    "quantityHint": "Empty: there is some, uncounted.",
+    "add": "Add",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit {{name}}",
+    "remove": "Remove {{name}}",
+    "some": "Some"
   }
 }

@@ -1,0 +1,77 @@
+@if (recipe.isLoading()) {
+  <p class="recipe__note" role="status">{{ 'kitchen.loading' | transloco }}</p>
+} @else if (recipe.error()) {
+  <p class="recipe__note" role="alert">{{ 'kitchen.loadFailed' | transloco }}</p>
+  <app-button variant="secondary" (click)="recipe.reload()">{{
+    'kitchen.retry' | transloco
+  }}</app-button>
+} @else if (recipe.value(); as current) {
+  <app-screen [heading]="current.name">
+    <a
+      screenActions
+      class="recipe__link"
+      [routerLink]="['/', language(), 'recipes', current.id, 'edit']"
+    >
+      <app-icon [icon]="icons.edit" />{{ 'recipes.detail.edit' | transloco }}
+    </a>
+    <div class="recipe__servings">
+      <span class="recipe__label">{{ 'kitchen.servings' | transloco }}</span>
+      <app-stepper
+        [(value)]="servings"
+        [label]="'kitchen.servings' | transloco"
+        [less]="'kitchen.less' | transloco"
+        [more]="'kitchen.more' | transloco"
+      />
+    </div>
+    <section class="recipe__section">
+      <h2 class="recipe__heading">{{ 'recipes.detail.ingredients' | transloco }}</h2>
+      <ul class="recipe__ingredients">
+        @for (ingredient of current.ingredients; track $index) {
+          <li class="recipe__ingredient">
+            <span class="recipe__amount">{{
+              ingredient.quantity | amount: ingredient.unit : scale()
+            }}</span>
+            <span>{{ ingredient.name }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+    <section class="recipe__section">
+      <h2 class="recipe__heading">{{ 'recipes.detail.steps' | transloco }}</h2>
+      @if (current.steps.length) {
+        <ol class="recipe__steps">
+          @for (step of current.steps; track $index) {
+            <li class="recipe__step">{{ step }}</li>
+          }
+        </ol>
+      } @else {
+        <p class="recipe__note">{{ 'recipes.detail.noSteps' | transloco }}</p>
+      }
+    </section>
+    <div class="recipe__actions">
+      <app-button [disabled]="busy()" (click)="toWeek()">
+        <app-icon [icon]="icons.week" />{{ 'recipes.detail.toWeek' | transloco }}
+      </app-button>
+      @if (confirming()) {
+        <app-button variant="danger" [disabled]="busy()" (click)="remove()">{{
+          'recipes.detail.confirmDelete' | transloco
+        }}</app-button>
+      } @else {
+        <app-button variant="ghost" (click)="confirming.set(true)">
+          <app-icon [icon]="icons.delete" />{{ 'recipes.detail.delete' | transloco }}
+        </app-button>
+      }
+    </div>
+  </app-screen>
+} @else {
+  <app-status-page
+    page
+    [icon]="icons.missing"
+    [heading]="'recipes.detail.notFound' | transloco"
+    [text]="'recipes.detail.notFoundText' | transloco"
+  >
+    <a class="recipe__link" [routerLink]="['/', language(), 'recipes']">{{
+      'recipes.detail.back' | transloco
+    }}</a>
+  </app-status-page>
+}

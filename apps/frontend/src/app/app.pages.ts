@@ -26,8 +26,23 @@ export const APP_PAGES: readonly AppPage[] = [
     icon: IconBook2,
     load: () => import('./features/recipes/recipes-page').then((page) => page.RecipesPage),
   },
-  { path: 'week', key: 'week', icon: IconCalendarWeek },
-  { path: 'shopping', key: 'shopping', icon: IconShoppingCart },
-  { path: 'fridge', key: 'fridge', icon: IconFridge },
+  {
+    path: 'week',
+    key: 'week',
+    icon: IconCalendarWeek,
+    load: () => import('./features/week/week-page').then((page) => page.WeekPage),
+  },
+  {
+    path: 'shopping',
+    key: 'shopping',
+    icon: IconShoppingCart,
+    load: () => import('./features/shopping/shopping-page').then((page) => page.ShoppingPage),
+  },
+  {
+    path: 'fridge',
+    key: 'fridge',
+    icon: IconFridge,
+    load: () => import('./features/fridge/fridge-page').then((page) => page.FridgePage),
+  },
   { path: 'quisto', key: 'quisto', icon: IconChefHat },
 ];

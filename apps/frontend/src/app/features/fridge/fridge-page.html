@@ -1,0 +1,96 @@
+<app-screen [heading]="'app.pages.fridge' | transloco" [lead]="'fridge.lead' | transloco">
+  <form class="fridge__form" (submit)="$event.preventDefault(); save()">
+    <div class="fridge__fields">
+      <label class="fridge__field fridge__field--name">
+        <span class="fridge__label">{{ 'fridge.name' | transloco }}</span>
+        <input
+          class="fridge__input"
+          required
+          [value]="name()"
+          (input)="name.set($any($event.target).value)"
+        />
+      </label>
+      <label class="fridge__field">
+        <span class="fridge__label">{{ 'fridge.quantity' | transloco }}</span>
+        <input
+          class="fridge__input fridge__input--quantity"
+          inputmode="decimal"
+          [value]="quantity()"
+          (input)="quantity.set($any($event.target).value)"
+        />
+      </label>
+      <label class="fridge__field">
+        <span class="fridge__label">{{ 'fridge.unit' | transloco }}</span>
+        <select
+          class="fridge__input"
+          [value]="unit()"
+          (change)="unit.set($any($event.target).value)"
+        >
+          <!-- t(kitchen.units.g, kitchen.units.kg, kitchen.units.ml, kitchen.units.cl, kitchen.units.l, kitchen.units.piece, kitchen.units.tbsp, kitchen.units.tsp, kitchen.units.bunch, kitchen.units.pinch) -->
+          @for (each of units; track each) {
+            <option [value]="each" [selected]="each === unit()">
+              {{ 'kitchen.units.' + each | transloco }}
+            </option>
+          }
+        </select>
+      </label>
+    </div>
+    <p class="fridge__hint">{{ 'fridge.quantityHint' | transloco }}</p>
+    @if (error(); as message) {
+      <p class="fridge__error" role="alert">{{ message }}</p>
+    }
+    <div class="fridge__actions">
+      <app-button type="submit" [disabled]="busy()">{{
+        (editing() === null ? 'fridge.add' : 'fridge.save') | transloco
+      }}</app-button>
+      @if (editing() !== null) {
+        <app-button variant="ghost" (click)="reset()">{{ 'fridge.cancel' | transloco }}</app-button>
+      }
+    </div>
+  </form>
+  @if (items.error()) {
+    <p class="fridge__note" role="alert">{{ 'kitchen.loadFailed' | transloco }}</p>
+    <app-button variant="secondary" (click)="items.reload()">{{
+      'kitchen.retry' | transloco
+    }}</app-button>
+  } @else if (items.hasValue()) {
+    @if (items.value().length) {
+      <ul class="fridge__list">
+        @for (item of items.value(); track item.id) {
+          <li class="fridge__item" [class.fridge__item--editing]="editing() === item.id">
+            <span class="fridge__name">{{ item.name }}</span>
+            <span class="fridge__amount">{{
+              item.quantity === null
+                ? ('fridge.some' | transloco)
+                : (item.quantity | amount: item.unit)
+            }}</span>
+            <button
+              class="fridge__button"
+              type="button"
+              [attr.aria-label]="'fridge.edit' | transloco: { name: item.name }"
+              (click)="edit(item)"
+            >
+              <app-icon [icon]="icons.edit" />
+            </button>
+            <button
+              class="fridge__button fridge__button--danger"
+              type="button"
+              [attr.aria-label]="'fridge.remove' | transloco: { name: item.name }"
+              (click)="remove(item)"
+            >
+              <app-icon [icon]="icons.remove" />
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <app-status-page
+        [icon]="icons.empty"
+        [heading]="'fridge.empty.heading' | transloco"
+        [text]="'fridge.empty.text' | transloco"
+      />
+    }
+  } @else {
+    <p class="fridge__note" role="status">{{ 'kitchen.loading' | transloco }}</p>
+  }
+</app-screen>

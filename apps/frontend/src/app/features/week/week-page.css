@@ -1,0 +1,114 @@
+.week__note {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.week__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week__entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.week__name {
+  flex: 1 1 10rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.week__name:hover {
+  text-decoration: underline;
+}
+
+.week__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.week__remove:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.week__picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.week__label {
+  font-weight: 600;
+}
+
+.week__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.week__select {
+  flex: 1 1 14rem;
+  min-height: var(--control-height);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+}
+
+.week__link {
+  color: var(--accent);
+}
+
+.week__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--accent-soft);
+  color: var(--on-accent-soft);
+}
+
+.week__count {
+  margin: 0;
+  font-family: var(--display-family);
+  font-size: var(--text-title);
+  font-weight: 700;
+}
+
+.week__cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 600;
+  text-decoration: none;
+}

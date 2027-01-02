@@ -21,4 +21,22 @@ export const FEATURE_ROUTES: Routes = [
       (() => import('./features/placeholder/placeholder-page').then((p) => p.PlaceholderPage)),
     data: { title: `app.pages.${page.key}`, icon: page.icon },
   })),
+  // "new" before ":id", so it is never read as an id.
+  {
+    path: 'recipes/new',
+    canMatch: [signedIn],
+    loadComponent: () =>
+      import('./features/recipes/recipe-edit/recipe-edit-page').then((p) => p.RecipeEditPage),
+  },
+  {
+    path: 'recipes/:id',
+    canMatch: [signedIn],
+    loadComponent: () => import('./features/recipes/recipe/recipe-page').then((p) => p.RecipePage),
+  },
+  {
+    path: 'recipes/:id/edit',
+    canMatch: [signedIn],
+    loadComponent: () =>
+      import('./features/recipes/recipe-edit/recipe-edit-page').then((p) => p.RecipeEditPage),
+  },
 ];

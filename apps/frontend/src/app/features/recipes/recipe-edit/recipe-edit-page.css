@@ -1,0 +1,116 @@
+.recipe-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 44rem;
+}
+
+.recipe-edit__servings {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.recipe-edit__label,
+.recipe-edit__legend {
+  font-weight: 600;
+}
+
+.recipe-edit__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.recipe-edit__legend {
+  padding-inline: var(--space-2);
+  font-size: var(--text-heading);
+}
+
+.recipe-edit__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+.recipe-edit__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.recipe-edit__input {
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-input);
+}
+
+.recipe-edit__input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.recipe-edit__input--name {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.recipe-edit__input--quantity {
+  width: 6.5rem;
+}
+
+.recipe-edit__input--unit {
+  width: 8.5rem;
+}
+
+.recipe-edit__input--step {
+  flex: 1;
+  min-width: 0;
+  resize: vertical;
+}
+
+.recipe-edit__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.recipe-edit__remove:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.recipe-edit__error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-caption);
+}
+
+.recipe-edit__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.recipe-edit__cancel {
+  color: var(--ink-soft);
+}

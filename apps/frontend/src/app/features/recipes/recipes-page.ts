@@ -1,30 +1,25 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, resource } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { IconBook2 } from '@tabler/icons-angular';
+import { IconBook2, IconChefHat, IconPlus } from '@tabler/icons-angular';
+import { LanguageService } from '../../core/i18n/language.service';
+import { KitchenApi } from '../../core/kitchen/kitchen-api.service';
+import { Button } from '../../shared/ui/button/button';
+import { Icon } from '../../shared/ui/icon/icon';
+import { Screen } from '../../shared/ui/screen/screen';
 import { StatusPage } from '../../shared/ui/status-page/status-page';
 
 @Component({
   selector: 'app-recipes-page',
-  imports: [TranslocoPipe, StatusPage],
+  imports: [RouterLink, TranslocoPipe, Button, Icon, Screen, StatusPage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './recipes-page.html',
-  styles: `
-    .recipes {
-      display: flex;
-      flex-direction: column;
-      padding-top: var(--space-6);
-    }
-
-    .recipes__title {
-      margin: 0;
-      font-family: var(--display-family);
-      font-stretch: var(--display-stretch);
-      font-size: var(--text-display);
-      line-height: 2.25rem;
-      font-weight: 720;
-    }
-  `,
+  styleUrl: './recipes-page.css',
 })
 export class RecipesPage {
-  protected readonly icon = IconBook2;
+  private readonly api = inject(KitchenApi);
+
+  protected readonly language = inject(LanguageService).language;
+  protected readonly icons = { empty: IconBook2, recipe: IconChefHat, add: IconPlus };
+  protected readonly recipes = resource({ loader: () => this.api.recipes() });
 }

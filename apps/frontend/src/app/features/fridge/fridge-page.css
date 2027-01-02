@@ -1,0 +1,127 @@
+.fridge__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.fridge__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.fridge__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fridge__field--name {
+  flex: 1 1 16rem;
+}
+
+.fridge__label {
+  font-weight: 600;
+  font-size: var(--text-caption);
+}
+
+.fridge__input {
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-input);
+}
+
+.fridge__input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.fridge__input--quantity {
+  width: 6.5rem;
+}
+
+.fridge__hint,
+.fridge__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+.fridge__error {
+  margin: 0;
+  color: var(--danger);
+}
+
+.fridge__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.fridge__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  list-style: none;
+}
+
+.fridge__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.fridge__item:last-child {
+  border-bottom: 0;
+}
+
+.fridge__item--editing {
+  background: var(--accent-soft);
+}
+
+.fridge__name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.fridge__amount {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.fridge__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.fridge__button:hover {
+  background: var(--hover);
+}
+
+.fridge__button--danger:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
