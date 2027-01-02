@@ -91,7 +91,7 @@ export class RecipeEditPage implements OnInit {
     this.steps.update((steps) => steps.filter((_, at) => at !== index));
   }
 
-  /** t(kitchen.errors.required, kitchen.errors.too_long, kitchen.errors.invalid, kitchen.errors.invalid_quantity, kitchen.errors.invalid_unit) */
+  /** t(kitchen.errors.required, kitchen.errors.too_long, kitchen.errors.invalid, kitchen.errors.invalid_quantity, kitchen.errors.invalid_unit, kitchen.errors.too_many) */
   protected error(key: string): string | undefined {
     const code = this.errors()[key];
 
