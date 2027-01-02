@@ -4,12 +4,14 @@ import { ChangelogService } from '../../../core/native/changelog.service';
 import { NativeUpdatesService } from '../../../core/native/native-updates.service';
 import { Button } from '../button/button';
 import { Dialog } from '../dialog/dialog';
+import { EntryPassword } from '../entry-password/entry-password';
+import { EnvironmentBanner } from '../environment-banner/environment-banner';
 import { PlaceholderBanner } from '../placeholder-banner/placeholder-banner';
 
-/** What the app tells its user on any page: a native build's update and changes, texts left to fill in. */
+/** What the app tells its user on any page: its environment, a native build's update and changes, texts left to fill in. */
 @Component({
   selector: 'app-native-notices',
-  imports: [TranslocoPipe, Button, Dialog, PlaceholderBanner],
+  imports: [TranslocoPipe, Button, Dialog, EntryPassword, EnvironmentBanner, PlaceholderBanner],
   providers: [provideTranslocoScope('ui')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './native-notices.html',

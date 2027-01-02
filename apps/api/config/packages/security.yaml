@@ -14,10 +14,11 @@ security:
             security: false
         # The desktop and Android builds: a bearer token, no session and no cookie.
         native_login:
-            pattern: ^/api/auth/token$
+            pattern: ^/api/auth/(external/)?token$
             stateless: true
             provider: users
             user_checker: App\Security\UserChecker
+            custom_authenticators: [App\Security\External\ExternalLoginAuthenticator]
             json_login:
                 check_path: auth_token
                 provider: logins
@@ -41,11 +42,11 @@ security:
             entry_point: App\Security\JsonEntryPoint
         main:
             lazy: true
-            provider: users
+            provider: logins
             user_checker: App\Security\UserChecker
+            custom_authenticators: [App\Security\External\ExternalLoginAuthenticator]
             json_login:
                 check_path: auth_login
-                provider: logins
                 username_path: login
                 password_path: password
                 failure_handler: App\Security\JsonAuthenticationFailure
@@ -62,7 +63,7 @@ security:
                 path: auth_logout
             entry_point: App\Security\JsonEntryPoint
     access_control:
-        - { path: ^/api/auth/(login|token|logout|register|password/forgot|password/reset|email/confirm)$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/auth/(login|token|logout|register|password/forgot|password/reset|email/(confirm|verify|verify/check|resend)|external(/(login|token|mail|mail/check|mail/confirm|[a-z]+/(start|open|callback)))?)$, roles: PUBLIC_ACCESS }
         # The only lock of the back office option: its controllers have none of their own.
         - { path: ^/admin, roles: ADMIN_WITH_TWO_FACTOR }
 

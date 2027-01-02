@@ -2,6 +2,7 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   input,
   signal,
@@ -9,7 +10,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideKeyRound, LucideLock, LucideUser } from '@lucide/angular';
+import { IconKey, IconLock, IconUser } from '@tabler/icons-angular';
 import { AuthService, LoginFailure } from '../../../core/auth/auth.service';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { NativeSession } from '../../../core/platform/native-session';
@@ -17,10 +18,22 @@ import { Button } from '../../../shared/ui/button/button';
 import { Checkbox } from '../../../shared/ui/checkbox/checkbox';
 import { Field } from '../../../shared/ui/field/field';
 import { AuthCard } from '../auth-card/auth-card';
+import { ExternalButtons } from '../external-buttons/external-buttons';
+import { ResendLink } from '../resend-link/resend-link';
 
 @Component({
   selector: 'app-login-page',
-  imports: [FormsModule, RouterLink, TranslocoPipe, AuthCard, Field, Button, Checkbox],
+  imports: [
+    FormsModule,
+    RouterLink,
+    TranslocoPipe,
+    AuthCard,
+    Field,
+    Button,
+    Checkbox,
+    ExternalButtons,
+    ResendLink,
+  ],
   providers: [provideTranslocoScope('auth')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './login-page.html',
@@ -32,8 +45,9 @@ export class LoginPage {
   readonly back = input<string>();
   /** Set by the reset page, to say the new password is in place. */
   readonly reset = input(false, { transform: booleanAttribute });
-  protected readonly language = inject(LanguageService).language;
-  protected readonly icons = { user: LucideUser, lock: LucideLock, code: LucideKeyRound };
+  private readonly languages = inject(LanguageService);
+  protected readonly language = this.languages.language;
+  protected readonly icons = { user: IconUser, lock: IconLock, code: IconKey };
   protected readonly email = signal('');
   protected readonly password = signal('');
   protected readonly remember = signal(false);
@@ -44,10 +58,20 @@ export class LoginPage {
   protected readonly native = inject(NativeSession).native;
   protected readonly failure = signal<LoginFailure | null>(null);
   protected readonly pending = signal(false);
+  // An empty field is not a wrong password: it is said under the field, and nothing is sent.
+  private readonly sent = signal(false);
+  protected readonly loginMissing = computed(() => this.sent() && this.email().trim() === '');
+  protected readonly passwordMissing = computed(() => this.sent() && this.password() === '');
   /** Set once the API said the account is paused or awaits deletion: the next submit undoes it. */
   protected readonly resume = signal<'account_paused' | 'account_deleting' | null>(null);
 
   protected async submit(): Promise<void> {
+    this.sent.set(true);
+    if (this.loginMissing() || this.passwordMissing()) {
+      this.failure.set(null);
+
+      return;
+    }
     this.pending.set(true);
     const code = this.asksCode() ? this.code().trim() : undefined;
     const failure = await this.auth.login(
@@ -72,7 +96,11 @@ export class LoginPage {
       // Only a path of this app: an absolute URL in ?back= would send the user elsewhere.
       const back = this.back() ?? '';
       const safe = back.startsWith('/') && !back.startsWith('//');
-      await this.router.navigateByUrl(safe ? back : `/${this.language()}`);
+      // The account's language replaces the page's at login only: afterwards the address wins.
+      const own = this.auth.user()?.language;
+      await this.router.navigateByUrl(
+        this.languages.under(safe ? back : `/${this.language()}`, own),
+      );
     }
   }
 }

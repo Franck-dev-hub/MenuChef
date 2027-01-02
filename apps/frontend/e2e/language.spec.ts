@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const LANGUAGE_URL = /\/[a-z]{2}(-[A-Z]{2})?$/;
 
-test('switches the language from the landing menu without a reload', async ({ page }) => {
+test('switches the language from the landing menu without a reload', { tag: '@main' }, async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(LANGUAGE_URL);
   const before = new URL(page.url()).pathname.split('/')[1];

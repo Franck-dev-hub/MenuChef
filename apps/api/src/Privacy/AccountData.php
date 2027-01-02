@@ -29,11 +29,13 @@ final readonly class AccountData implements PersonalData
             'username' => $user->getUsername(),
             'roles' => $user->getRoles(),
             'createdAt' => $user->getCreatedAt()->format(\DATE_ATOM),
+            'emailVerifiedAt' => $user->getEmailVerifiedAt()?->format(\DATE_ATOM),
             'lastLoginAt' => $user->getLastLoginAt()?->format(\DATE_ATOM),
             'suspendedAt' => $user->getSuspendedAt()?->format(\DATE_ATOM),
             'pausedAt' => $user->getPausedAt()?->format(\DATE_ATOM),
             'deletionDueAt' => $this->entityManager->find(AccountDeletion::class, $user)?->getDueAt()->format(\DATE_ATOM),
             'avatarHue' => $user->getAvatarHue(),
+            'language' => $user->getLanguage(),
             // Whether it is on only: the secret and the backup codes would open the account.
             'twoFactor' => $this->codes->isOn($user),
         ];

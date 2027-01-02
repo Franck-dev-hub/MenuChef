@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideCircleExclamationPoint, LucideIcon } from '@lucide/angular';
+import { IconAlertCircle, TablerIcon } from '@tabler/icons-angular';
 import { Icon } from '../icon/icon';
 
 export type FieldType = 'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url';
@@ -35,9 +35,9 @@ export class Field implements ControlValueAccessor {
   readonly hint = input<string>();
   readonly error = input<string>();
   readonly required = input(false, { transform: booleanAttribute });
-  /** Marks the label "(optional)": forms mark the few optional fields, never the required ones. */
+  /** Marks the label "(optional)". */
   readonly optional = input(false, { transform: booleanAttribute });
-  readonly icon = input<LucideIcon>();
+  readonly icon = input<TablerIcon>();
   readonly inputmode = input<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly autocomplete = input<string>();
@@ -47,7 +47,7 @@ export class Field implements ControlValueAccessor {
   /** Errors show when the field is left, never while typing. */
   readonly blurred = output<void>();
 
-  protected readonly alertIcon = LucideCircleExclamationPoint;
+  protected readonly alertIcon = IconAlertCircle;
   protected readonly id = `field-${nextId++}`;
   protected readonly hintId = `${this.id}-hint`;
   protected readonly errorId = `${this.id}-error`;

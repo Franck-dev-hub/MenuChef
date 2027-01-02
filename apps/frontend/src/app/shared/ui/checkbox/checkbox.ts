@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, model, ViewEncapsulation } from '@angular/core';
-import { LucideCheck } from '@lucide/angular';
+import { IconCheck } from '@tabler/icons-angular';
 import { Icon } from '../icon/icon';
 
 // A native checkbox under a drawn box: the label is the 44px target.
@@ -26,5 +26,5 @@ import { Icon } from '../icon/icon';
 export class Checkbox {
   readonly checked = model(false);
 
-  protected readonly tick = LucideCheck;
+  protected readonly tick = IconCheck;
 }

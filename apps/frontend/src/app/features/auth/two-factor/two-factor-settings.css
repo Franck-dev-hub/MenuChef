@@ -33,6 +33,12 @@
   color: var(--ink-soft);
 }
 
+.two-factor__required {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-caption);
+}
+
 .two-factor__actions {
   display: flex;
   flex-wrap: wrap;

@@ -8,6 +8,7 @@ use App\Admin\Account\DeviceName;
 use App\Entity\AccountDevice;
 use App\Entity\AdminLog;
 use App\Entity\User;
+use App\Security\Admins;
 use App\Security\Devices;
 use App\Security\PasswordResetLinks;
 use App\Security\TwoFactor\TwoFactorCodes;
@@ -30,15 +31,17 @@ final class UserActionController extends AbstractController
     }
 
     #[Route('/roles', name: 'roles')]
-    public function roles(User $user, Request $request): RedirectResponse
+    public function roles(User $user, Request $request, TwoFactorCodes $codes): RedirectResponse
     {
         $this->denyOwnAccount($user);
-        // Only this one role: a role of the project's own stays, and ROLE_USER is never stored.
-        $roles = array_diff($user->getRoles(), ['ROLE_USER', 'ROLE_ADMIN']);
-        if ($request->request->getBoolean('admin')) {
-            $roles[] = 'ROLE_ADMIN';
+        $admin = $request->request->getBoolean('admin');
+        // The dialog greys the box out: this stops a hand-made request too.
+        if ($admin && !Admins::has($user) && !$codes->isOn($user)) {
+            $this->addFlash('danger', 'Not saved: an admin needs 2FA on first.');
+
+            return $this->redirectToRoute('admin_user_show', ['id' => $user->getId()]);
         }
-        $user->setRoles(array_values($roles));
+        $admin ? Admins::promote($user) : Admins::demote($user);
         $user->endSessions();
 
         return $this->saved($user, 'Roles saved: the account is signed out everywhere.');
@@ -85,10 +88,11 @@ final class UserActionController extends AbstractController
     public function removeTwoFactor(User $user, TwoFactorCodes $codes): RedirectResponse
     {
         $this->denyOwnAccount($user);
+        $wasAdmin = Admins::has($user);
         $codes->remove($user);
         $user->endSessions();
 
-        return $this->saved($user, '2FA off: the account is signed out, and can turn it on again.');
+        return $this->saved($user, $wasAdmin ? '2FA and admin role off: the account is signed out.' : '2FA off: the account is signed out, and can turn it on again.');
     }
 
     /**

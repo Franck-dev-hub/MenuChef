@@ -1,0 +1,57 @@
+@for (account of accounts(); track account.provider) {
+  @if (actionable(account)) {
+    <div class="settings-section__row">
+      <span class="settings-section__label">{{ account.label }}</span>
+      <span class="account-dialog__end">
+        <span class="account-dialog__value">{{ account.account }}</span>
+        <app-button
+          variant="secondary"
+          [label]="
+            (account.account ? 'auth.external.removeLabel' : 'auth.external.addLabel')
+              | transloco: { provider: account.label }
+          "
+          (click)="current.set(account)"
+        >
+          {{ (account.account ? 'auth.external.remove' : 'auth.external.add') | transloco }}
+        </app-button>
+      </span>
+    </div>
+  }
+}
+
+<app-dialog
+  [heading]="
+    (current()?.account ? 'auth.external.removeLabel' : 'auth.external.addLabel')
+      | transloco: { provider: current()?.label ?? '' }
+  "
+  [open]="current() !== null"
+  (openChange)="$event || close()"
+>
+  @if (stuck()) {
+    <div class="account-dialog">
+      <p class="account-dialog__text">{{ 'auth.failure.last_login' | transloco }}</p>
+      <div class="account-dialog__actions">
+        <app-button (click)="close()">{{ 'auth.twoFactor.backup.saved' | transloco }}</app-button>
+      </div>
+    </div>
+  } @else if (current(); as account) {
+    <form class="account-dialog" novalidate (ngSubmit)="submit(account)">
+      <p class="account-dialog__required">{{ 'auth.required' | transloco }}</p>
+      <app-identity-fields [failure]="failure()" [(proof)]="proof" />
+      @if (failure() === 'last_login' || failure() === 'already_linked') {
+        <!-- t(auth.failure.last_login, auth.failure.already_linked) -->
+        <p class="account-dialog__error" role="alert">
+          {{ 'auth.failure.' + failure() | transloco }}
+        </p>
+      }
+      <div class="account-dialog__actions">
+        <app-button variant="ghost" (click)="close()">{{
+          'auth.twoFactor.cancel' | transloco
+        }}</app-button>
+        <app-button type="submit" [disabled]="pending()">
+          {{ (account.account ? 'auth.external.remove' : 'auth.external.add') | transloco }}
+        </app-button>
+      </div>
+    </form>
+  }
+</app-dialog>

@@ -1,0 +1,58 @@
+@if (hasPassword()) {
+  <app-field
+    type="password"
+    autocomplete="current-password"
+    required
+    [icon]="icons.lock"
+    [label]="'auth.password.label' | transloco"
+    [error]="
+      failure() === 'invalid_password'
+        ? ('auth.twoFactor.failure.invalid_password' | transloco)
+        : undefined
+    "
+    [value]="proof().password"
+    (valueChange)="change({ password: $event })"
+  />
+} @else {
+  <div class="account-dialog__group">
+    <app-field
+      autocomplete="one-time-code"
+      inputmode="numeric"
+      required
+      [icon]="icons.mail"
+      [label]="'auth.mailCode.label' | transloco"
+      [error]="
+        failure() === 'invalid_mail_code'
+          ? ('auth.twoFactor.failure.invalid_mail_code' | transloco)
+          : undefined
+      "
+      [value]="proof().mailCode"
+      (valueChange)="change({ mailCode: $event.trim() })"
+    />
+    <app-button variant="secondary" [disabled]="pending()" (click)="send()">
+      {{ (sent() ? 'auth.mailCode.again' : 'auth.mailCode.send') | transloco }}
+    </app-button>
+    @if (sent()) {
+      <p class="account-dialog__text" role="status">{{ 'auth.mailCode.sent' | transloco }}</p>
+    }
+  </div>
+}
+@if (needsCode()) {
+  <app-field
+    autocomplete="one-time-code"
+    required
+    [icon]="icons.code"
+    [label]="'auth.twoFactor.setup.code' | transloco"
+    [error]="
+      failure() === 'invalid_code' ? ('auth.twoFactor.failure.invalid_code' | transloco) : undefined
+    "
+    [value]="proof().code"
+    (valueChange)="change({ code: $event.trim() })"
+  />
+}
+@if (general(); as general) {
+  <!-- t(auth.failure.too_many_attempts, auth.failure.mail_failed, auth.failure.unknown) -->
+  <p class="account-dialog__error" role="alert">
+    {{ (general === 'mail_off' ? 'auth.mailCode.off' : 'auth.failure.' + general) | transloco }}
+  </p>
+}

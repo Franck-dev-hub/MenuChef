@@ -6,6 +6,7 @@ namespace App\Tests\Admin;
 
 use App\Entity\AccountDeletion;
 use App\Entity\AdminLog;
+use App\Entity\User;
 use Symfony\Component\DomCrawler\Crawler;
 
 final class UserListTest extends AdminTestCase
@@ -45,6 +46,18 @@ final class UserListTest extends AdminTestCase
         self::assertSelectorTextContains('.pages__count', '1 to 2 of 2');
     }
 
+    public function testAnUnverifiedAccountIsNotShownActive(): void
+    {
+        $this->entityManager->persist(new User('grace@example.com', 'grace'));
+        $this->entityManager->flush();
+        $names = fn (string $status): array => $this->client->request('GET', '/admin/user?status='.$status)
+            ->filter('.account__name')->each(static fn (Crawler $name): string => $name->text());
+
+        self::assertSame(['ada', 'bob'], $names('active'));
+        self::assertSame(['grace'], $names('unverified'));
+        self::assertSelectorTextContains('.layout__badges', 'Unverified');
+    }
+
     public function testTheListShowsADeletionTheOwnerScheduled(): void
     {
         $deletion = new AccountDeletion($this->bob);
@@ -60,6 +73,7 @@ final class UserListTest extends AdminTestCase
     public function testTheCsvExportKeepsFormulasAsTextAndIsLogged(): void
     {
         $this->bob->rename('=cmd');
+        $this->entityManager->persist(new User('"a;=1+1"@example.com', 'quoted'));
         $this->entityManager->flush();
 
         $this->client->request('GET', '/admin/user/export.csv');
@@ -69,6 +83,7 @@ final class UserListTest extends AdminTestCase
         self::assertResponseHeaderSame('Content-Type', 'text/csv; charset=utf-8');
         self::assertStringContainsString("'=cmd,bob@example.com", $csv);
         self::assertStringNotContainsString('$2y$', $csv);
+        self::assertStringContainsString("a;'=1+1", $csv, 'Split at the ;, the formula is still text.');
         self::assertSame(1, $this->entityManager->getRepository(AdminLog::class)->count(['action' => 'export', 'entityId' => '*']));
     }
 

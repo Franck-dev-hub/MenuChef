@@ -1,4 +1,4 @@
-/* Across the window, above the tab bar on phones, beside the sidebar on wide screens. */
+/* As wide as its text, above the tab bar on phones, beside the side menu on wide screens if there is one. */
 .placeholder-banner {
   position: fixed;
   bottom: calc(var(--tab-bar-height) + var(--space-3));
@@ -6,6 +6,7 @@
   right: var(--space-3);
   z-index: 9;
   display: flex;
+  width: fit-content;
   align-items: flex-start;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
@@ -19,14 +20,18 @@
 @media (min-width: 56rem) {
   .placeholder-banner {
     bottom: var(--space-4);
-    left: calc(var(--sidebar-width) + var(--space-4));
+    left: var(--space-4);
     right: var(--space-4);
   }
-}
 
-/* Folded to its icon and its button: the same padding and height, so the icon does not move. */
-.placeholder-banner--folded {
-  right: auto;
+  /* A visitor has no side menu: the banner must not leave its place empty. */
+  :host-context(:root:has(.app-nav)) .placeholder-banner {
+    left: calc(var(--sidebar-width) + var(--space-4));
+  }
+
+  :host-context(:root:has(.app-nav--collapsed)) .placeholder-banner {
+    left: calc(var(--rail-width) + var(--space-4));
+  }
 }
 
 /* On a phone, folded to one round button: what it covers is a row of the app. */

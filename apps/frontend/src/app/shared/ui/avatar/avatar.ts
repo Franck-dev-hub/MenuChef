@@ -6,7 +6,7 @@ import {
   input,
   ViewEncapsulation,
 } from '@angular/core';
-import { LucideMenu } from '@lucide/angular';
+import { IconMenu2 } from '@tabler/icons-angular';
 import { AvatarHue, isCustomHue } from '../../../core/account/avatar-hues';
 import { Icon } from '../icon/icon';
 
@@ -105,7 +105,7 @@ export class Avatar {
   /** Null keeps the accent. */
   readonly hue = input<AvatarHue | null | undefined>(null);
 
-  protected readonly menuIcon = LucideMenu;
+  protected readonly menuIcon = IconMenu2;
   protected readonly custom = computed(() => isCustomHue(this.hue()));
   protected readonly initial = computed(
     () => this.name()?.trim().charAt(0).toLocaleUpperCase() ?? '',

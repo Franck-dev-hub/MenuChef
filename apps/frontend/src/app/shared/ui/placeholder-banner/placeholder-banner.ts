@@ -13,7 +13,7 @@ import {
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Translation, TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideTriangleAlert } from '@lucide/angular';
+import { IconAlertTriangle } from '@tabler/icons-angular';
 import { switchMap } from 'rxjs';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { LEGAL_PAGES } from '../../../core/legal/legal-pages';
@@ -25,7 +25,7 @@ const FOLDED = 'legal-placeholders-folded';
 // As --duration in tokens.css.
 const SLIDE_MS = 200;
 
-/** On every page while a legal text holds a placeholder: names each page to fill in. */
+/** On every page while a legal text or the landing holds a placeholder: names each page to fill in. */
 @Component({
   selector: 'app-placeholder-banner',
   imports: [RouterLink, TranslocoPipe, Icon],
@@ -35,7 +35,7 @@ const SLIDE_MS = 200;
 })
 export class PlaceholderBanner {
   protected readonly language = inject(LanguageService).language;
-  protected readonly icons = { warning: LucideTriangleAlert };
+  protected readonly icons = { warning: IconAlertTriangle };
   // It folds to its icon, for this tab, and never goes: what is left stays in sight until done.
   protected readonly folded = signal(sessionStorage.getItem(FOLDED) !== null);
   protected readonly moving = signal(false);
@@ -49,6 +49,14 @@ export class PlaceholderBanner {
     ),
     { initialValue: {} as Translation },
   );
+  private readonly landing = toSignal(
+    toObservable(this.language).pipe(
+      switchMap((language) => this.transloco.selectTranslation(`landing/${language}`)),
+    ),
+    { initialValue: {} as Translation },
+  );
+  // The landing ships with samples that say what to write: they must not go live either.
+  protected readonly landingLeft = computed(() => MARKER.test(JSON.stringify(this.landing())));
   protected readonly pages = computed(() => {
     // Transloco keeps a text flat: "legal-notice.title", "legal-notice.sections".
     const legal = Object.entries(this.legal());

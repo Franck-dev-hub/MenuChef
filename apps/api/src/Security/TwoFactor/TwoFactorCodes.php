@@ -6,6 +6,7 @@ namespace App\Security\TwoFactor;
 
 use App\Entity\TwoFactor;
 use App\Entity\User;
+use App\Security\Admins;
 use BaconQrCode\Renderer\Image\SvgImageBackEnd;
 use BaconQrCode\Renderer\ImageRenderer;
 use BaconQrCode\Renderer\RendererStyle\RendererStyle;
@@ -49,7 +50,7 @@ final readonly class TwoFactorCodes
      */
     public function start(User $user): array
     {
-        $this->remove($user);
+        $this->forget($user);
         // 160 bits, as RFC 4226 advises: 32 characters, short enough to type by hand.
         $totp = $this->totp(Base32::encodeUpperUnpadded(random_bytes(20)), $user);
         $this->entityManager->persist(new TwoFactor($user, $this->box->seal($totp->getSecret())));
@@ -76,7 +77,7 @@ final readonly class TwoFactorCodes
     // Set on in one go, without a scan: for the dev accounts and the tests.
     public function enable(User $user, string $secret): void
     {
-        $this->remove($user);
+        $this->forget($user);
         $twoFactor = new TwoFactor($user, $this->box->seal($secret));
         $twoFactor->confirm();
         $this->entityManager->persist($twoFactor);
@@ -120,7 +121,15 @@ final readonly class TwoFactorCodes
         return $codes;
     }
 
+    // The admin role goes with it: given back only once 2FA is on again.
     public function remove(User $user): void
+    {
+        Admins::demote($user);
+        $this->forget($user);
+        $this->entityManager->flush();
+    }
+
+    private function forget(User $user): void
     {
         $twoFactor = $this->of($user);
         if ($twoFactor instanceof TwoFactor) {

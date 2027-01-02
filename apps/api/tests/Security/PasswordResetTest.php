@@ -26,6 +26,7 @@ final class PasswordResetTest extends WebTestCase
         $entityManager->createQuery('DELETE FROM '.User::class)->execute();
         $user = new User(self::EMAIL, 'ada');
         $user->setPassword($container->get(UserPasswordHasherInterface::class)->hashPassword($user, 'the old long passphrase'));
+        $user->verifyEmail();
         $entityManager->persist($user);
         $entityManager->flush();
     }
@@ -47,6 +48,19 @@ final class PasswordResetTest extends WebTestCase
 
         $this->post('/api/auth/password/reset', $link['query'] + ['password' => 'yet another long passphrase']);
         self::assertResponseStatusCodeSame(400);
+    }
+
+    public function testTheMailedLinkAlsoVerifiesTheAddress(): void
+    {
+        self::getContainer()->get(EntityManagerInterface::class)->getConnection()->executeStatement('UPDATE app_user SET email_verified_at = NULL');
+        $this->post('/api/auth/password/forgot', ['email' => self::EMAIL]);
+        $email = self::getMailerMessage();
+        self::assertInstanceOf(Email::class, $email);
+
+        $this->post('/api/auth/password/reset', $this->linkOf($email)['query'] + ['password' => self::NEW_PASSWORD]);
+        $this->post('/api/auth/login', ['login' => self::EMAIL, 'password' => self::NEW_PASSWORD]);
+
+        self::assertResponseIsSuccessful();
     }
 
     public function testAnUnknownEmailGetsTheSameAnswerAndNoMail(): void

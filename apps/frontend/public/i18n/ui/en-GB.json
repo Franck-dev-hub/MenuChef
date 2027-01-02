@@ -50,9 +50,6 @@
     "500": "Server error",
     "503": "Under maintenance"
   },
-  "devRows": {
-    "styleguide": "Styleguide"
-  },
   "about": {
     "title": "About",
     "home": "Home",
@@ -73,10 +70,19 @@
     "changelog": {
       "title": "What's new",
       "version": "Version {version}"
+    },
+    "entry": {
+      "title": "Preproduction access",
+      "intro": "Enter the entry login and password of the preproduction, the ones the browser asks for.",
+      "refused": "The preproduction refuses this login or password: enter the right ones.",
+      "user": "Login",
+      "password": "Password",
+      "submit": "Enter"
     }
   },
   "placeholders": {
     "lead": "Texts to complete before going live:",
+    "landing": "Home page",
     "fold": "Fold the banner",
     "unfold": "Unfold the banner"
   },
@@ -87,5 +93,27 @@
     "open": "Open the app",
     "light": "Switch to the light theme",
     "dark": "Switch to the dark theme"
+  },
+  "environment": {
+    "dev": "Development",
+    "preprod": "Preproduction",
+    "fold": "Close the tools",
+    "unfold": "Open the environment tools",
+    "version": "Version",
+    "lastError": "Last API error",
+    "profiler": "Open in the profiler",
+    "report": "Copy the details of a problem",
+    "copied": "Details copied, paste them in your message.",
+    "copyFailed": "The copy failed.",
+    "branch": "Branch",
+    "detached": "none",
+    "links": "Links",
+    "styleguide": "Styleguide",
+    "account": "Account",
+    "visitor": "Visitor",
+    "admin": "Admin rights",
+    "user": "No admin rights",
+    "switchFailed": "The account did not change.",
+    "actions": "Actions"
   }
 }

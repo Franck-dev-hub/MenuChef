@@ -21,7 +21,7 @@ function e2e(#[AsRawTokens] array $arguments = []): void
     run([
         'docker', 'run', '--rm', '--init', '--ipc=host',
         '--network', $env['PROJECT_NAME'].'_default',
-        '--user', getmyuid().':'.getmygid(),
+        '--user', posix_getuid().':'.posix_getgid(),
         '-e', 'HOME=/tmp',
         // The CI job runs on the host runtime: GitHub's own CI variable tells it apart.
         '-e', 'CI='.(getenv('CI') ? '1' : ''),
@@ -29,4 +29,10 @@ function e2e(#[AsRawTokens] array $arguments = []): void
         'mcr.microsoft.com/playwright:v'.$env['PLAYWRIGHT_VERSION'].'-noble',
         'node_modules/.bin/playwright', 'test', ...$arguments,
     ]);
+}
+
+#[AsTask(name: 'main', namespace: 'tests:e2e', description: 'Run the browser tests tagged @main, on a desktop screen only')]
+function main_e2e(): void
+{
+    e2e(['--grep', '@main', '--project=chromium']);
 }

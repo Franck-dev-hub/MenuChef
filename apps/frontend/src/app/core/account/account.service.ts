@@ -1,6 +1,8 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { accountSettings } from '../../account.settings';
 import { AuthService } from '../auth/auth.service';
+import { ExternalLoginService } from '../auth/external-login.service';
+import { NativeSession } from '../platform/native-session';
 import { AvatarHue } from './avatar-hues';
 
 export interface Account {
@@ -28,9 +30,19 @@ export class AccountService {
 
   constructor() {
     void this.auth.load();
+    if (inject(NativeSession).native) {
+      inject(ExternalLoginService).listen();
+    }
   }
 
   signOut(): Promise<void> {
     return this.auth.logout();
+  }
+
+  // Nothing said when it fails: the screen already speaks the new language.
+  async saveLanguage(language: string): Promise<void> {
+    if (this.auth.loggedIn()) {
+      await this.auth.changeLanguage(language);
+    }
   }
 }

@@ -1,13 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import {
-  LucideCircleCheck,
-  LucideCircleX,
-  LucideKeyRound,
-  LucideLock,
-  LucideTriangleAlert,
-} from '@lucide/angular';
+import { IconAlertTriangle, IconCircleCheck, IconCircleX, IconKey } from '@tabler/icons-angular';
+import { AuthService } from '../../../core/auth/auth.service';
+import { NO_PROOF } from '../../../core/auth/identity-proof';
 import {
   TwoFactorFailure,
   TwoFactorService,
@@ -18,11 +14,12 @@ import { Button } from '../../../shared/ui/button/button';
 import { Dialog } from '../../../shared/ui/dialog/dialog';
 import { Field } from '../../../shared/ui/field/field';
 import { Icon } from '../../../shared/ui/icon/icon';
+import { IdentityFields } from '../identity-fields/identity-fields';
 
 // The 2FA rows of the Security section, and their dialogs.
 @Component({
   selector: 'app-two-factor-settings',
-  imports: [FormsModule, TranslocoPipe, Field, Button, Dialog, Icon],
+  imports: [FormsModule, TranslocoPipe, Field, Button, Dialog, Icon, IdentityFields],
   providers: [provideTranslocoScope('auth')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './two-factor-settings.html',
@@ -30,13 +27,13 @@ import { Icon } from '../../../shared/ui/icon/icon';
 })
 export class TwoFactorSettings {
   private readonly twoFactor = inject(TwoFactorService);
+  private readonly user = inject(AuthService).user;
 
   protected readonly icons = {
-    code: LucideKeyRound,
-    lock: LucideLock,
-    on: LucideCircleCheck,
-    off: LucideCircleX,
-    warning: LucideTriangleAlert,
+    code: IconKey,
+    on: IconCircleCheck,
+    off: IconCircleX,
+    warning: IconAlertTriangle,
   };
   protected readonly state = signal<TwoFactorState | null>(null);
   /** The secret to scan: 2FA stays off until a first code from the app confirms it. */
@@ -46,17 +43,12 @@ export class TwoFactorSettings {
   /** The key stays hidden until asked: anyone glancing at the screen could copy it. */
   protected readonly showKey = signal(false);
   protected readonly code = signal('');
-  protected readonly password = signal('');
+  protected readonly proof = signal(NO_PROOF);
   protected readonly failure = signal<TwoFactorFailure | null>(null);
   protected readonly pending = signal(false);
   /** The open dialog: each step asks for a code, so only one at a time. */
-  protected readonly dialog = signal<'setup' | 'renew' | 'disable' | null>(null);
-  /** Every failure but the password belongs to the code field. */
-  protected readonly codeError = computed(() => {
-    const failure = this.failure();
-
-    return failure !== null && failure !== 'invalid_password';
-  });
+  protected readonly dialog = signal<'start' | 'setup' | 'renew' | 'disable' | null>(null);
+  protected readonly admin = computed(() => this.user()?.roles.includes('ROLE_ADMIN') ?? false);
 
   constructor() {
     void this.load();
@@ -64,8 +56,9 @@ export class TwoFactorSettings {
 
   protected async start(): Promise<void> {
     await this.run(async () => {
-      const answer = await this.twoFactor.start();
+      const answer = await this.twoFactor.start(this.proof());
       if (answer.ok) {
+        this.proof.set(NO_PROOF);
         this.setup.set(answer.value);
         this.dialog.set('setup');
       }
@@ -84,7 +77,7 @@ export class TwoFactorSettings {
 
   protected async disable(): Promise<void> {
     await this.run(async () => {
-      const answer = await this.twoFactor.disable(this.password(), this.code().trim());
+      const answer = await this.twoFactor.disable(this.proof());
       if (answer.ok) {
         this.close();
       }
@@ -98,7 +91,7 @@ export class TwoFactorSettings {
     return secret.match(/.{1,4}/g)?.join(' ') ?? secret;
   }
 
-  protected open(dialog: 'renew' | 'disable'): void {
+  protected open(dialog: 'start' | 'renew' | 'disable'): void {
     this.dialog.set(dialog);
     this.failure.set(null);
   }
@@ -110,7 +103,7 @@ export class TwoFactorSettings {
     this.setup.set(null);
     this.backupCodes.set(null);
     this.showKey.set(false);
-    this.password.set('');
+    this.proof.set(NO_PROOF);
     this.code.set('');
     this.failure.set(null);
     if (changed) {

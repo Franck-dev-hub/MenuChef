@@ -3,12 +3,14 @@
   "email": "E-mail",
   "login": "E-mail ou pseudo",
   "submit": "Se connecter",
+  "required": "* obligatoire",
   "remember": "Rester connecté",
   "noAccount": "Pas encore de compte ?",
   "password": {
     "label": "Mot de passe",
     "example": "••••••••••••••••",
-    "confirmation": "Confirmation du mot de passe"
+    "confirmation": "Confirmation du mot de passe",
+    "create": "Créer"
   },
   "code": {
     "label": "Code de vérification",
@@ -16,21 +18,46 @@
   },
   "failure": {
     "invalid_credentials": "Identifiant ou mot de passe incorrect",
-    "too_many_attempts": "Trop de tentatives, réessayez dans 15 minutes",
+    "too_many_attempts": "Trop de tentatives, réessayez plus tard",
     "account_suspended": "Compte suspendu, contactez-nous",
     "invalid_code": "Code incorrect, attendez le suivant ou utilisez un code de secours",
     "unknown": "Échec, réessayez",
     "account_paused": "Compte en pause",
-    "account_deleting": "Suppression prévue"
+    "account_deleting": "Suppression prévue",
+    "email_unverified": "Confirmez votre adresse avec le lien reçu par e-mail",
+    "mail_off": "Inscription impossible, ce site n'envoie pas d'e-mails",
+    "mail_failed": "E-mail non envoyé, réessayez",
+    "expired": "Connexion expirée, recommencez",
+    "cancelled": "Connexion annulée",
+    "provider": "Service indisponible, réessayez",
+    "no_verified_email": "Adresse e-mail non vérifiée par ce service",
+    "already_linked": "Votre compte est déjà relié à ce service",
+    "taken": "Déjà relié à un autre compte",
+    "last_login": "Créez d'abord un mot de passe",
+    "invalid_link": "Ce lien ne marche plus"
   },
   "register": {
     "title": "Créer un compte",
     "username": "Pseudo",
     "submit": "Créer mon compte",
     "hasAccount": "Déjà un compte ?",
-    "usernameExample": "Ado"
+    "usernameExample": "Ado",
+    "sent": "Ouvrez le lien envoyé à {email}, valable 24 heures."
+  },
+  "verifyEmail": {
+    "title": "Confirmer votre adresse",
+    "account": "Compte à activer :",
+    "warning": "Ne confirmez rien si vous n'avez pas créé ce compte.",
+    "submit": "Confirmer mon adresse",
+    "done": "Adresse confirmée. Connectez-vous.",
+    "invalid": "Ce lien ne marche plus."
+  },
+  "resend": {
+    "submit": "Renvoyer le lien",
+    "sent": "Nouveau lien envoyé si un compte l'attend."
   },
   "errors": {
+    "missing": "Remplissez ce champ",
     "username": {
       "invalid": "3 à 30 caractères : A-Z a-z 0-9 . - _",
       "taken": "Pseudo déjà pris",
@@ -44,6 +71,7 @@
     },
     "password": {
       "too_short": "Il manque {missing, plural, one {# caractère} other {# caractères}}.",
+      "digits_only": "Tout en chiffres : 16 minimum",
       "too_long": "{extra} caractères de trop",
       "contains_identity": "Sans votre pseudo ni votre e-mail",
       "compromised": "Mot de passe divulgué, changez-le",
@@ -71,7 +99,8 @@
     "again": "Demander un nouveau lien"
   },
   "checklist": {
-    "length": "De 16 à 100 caractères",
+    "length": "De 12 à 100 caractères",
+    "digits": "Tout en chiffres : 16 minimum",
     "characters": "Caractères courants",
     "identity": "Sans votre pseudo ni votre e-mail",
     "match": "Identique dans les deux champs",
@@ -107,6 +136,7 @@
     "disable": {
       "title": "Désactiver la double authentification",
       "lead": "Votre compte ne sera protégé que par votre mot de passe",
+      "admin": "Vous perdrez aussi le rôle admin",
       "submit": "Désactiver"
     },
     "failure": {
@@ -114,7 +144,8 @@
       "invalid_password": "Mot de passe incorrect",
       "too_many_attempts": "Trop de tentatives, réessayez dans 15 minutes",
       "already_on": "Déjà activée",
-      "unknown": "Échec, réessayez"
+      "unknown": "Échec, réessayez",
+      "invalid_mail_code": "Code reçu par e-mail incorrect"
     }
   },
   "account": {
@@ -210,15 +241,41 @@
     "current": "Cet appareil",
     "seen": "Vu le {date}",
     "signOut": "Déconnecter",
-    "signOutDevice": "Déconnecter {device}"
+    "signOutDevice": "Déconnecter {device}",
+    "all": "{count, plural, one {Voir # autre appareil} other {Voir les # autres appareils}}"
   },
   "exportData": {
     "section": "Vos données",
     "title": "Exporter vos données",
-    "label": "Fichier JSON",
+    "label": "Les données de votre compte, en JSON",
     "open": "Exporter",
     "submit": "Télécharger"
   },
   "loginLabel": "Identifiant",
-  "emailExample": "nom@exemple.fr"
+  "emailExample": "nom@exemple.fr",
+  "mailCode": {
+    "label": "Code reçu par e-mail",
+    "send": "Recevoir un code",
+    "again": "Renvoyer le code",
+    "sent": "Code envoyé, valable 10 minutes.",
+    "off": "Ce site n'envoie pas d'e-mails"
+  },
+  "external": {
+    "or": "ou",
+    "continue": "Continuer avec {provider}",
+    "pending": "Connexion…",
+    "taken": "{email} a déjà un compte.\nEntrez son mot de passe pour le relier.",
+    "mail": "Recevoir un lien par e-mail",
+    "mailed": "Lien envoyé à {email}, valable une heure.",
+    "link": "Relier un compte",
+    "confirm": "{provider} ouvrira le compte {username}.",
+    "done": "Compte relié. Connectez-vous.",
+    "linked": "Compte relié",
+    "removed": "Compte retiré",
+    "add": "Relier",
+    "remove": "Retirer",
+    "addLabel": "Relier {provider}",
+    "removeLabel": "Retirer {provider}",
+    "backToApp": "Vous pouvez revenir à l'appli."
+  }
 }

@@ -19,7 +19,7 @@
     "@angular/router": "^22.3.4",
     "@jsverse/transloco": "^8.4.1",
     "@jsverse/transloco-messageformat": "^8.4.1",
-    "@lucide/angular": "^1.94.0",
+    "@tabler/icons-angular": "^3.65.0",
     "@zxcvbn-ts/core": "^4.3.0",
     "@zxcvbn-ts/language-common": "^4.2.0",
     "@zxcvbn-ts/language-en": "^4.1.2",

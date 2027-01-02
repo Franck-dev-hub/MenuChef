@@ -5,7 +5,7 @@ import {
   output,
   ViewEncapsulation,
 } from '@angular/core';
-import { LucideMoon, LucideSun } from '@lucide/angular';
+import { IconMoon, IconSun } from '@tabler/icons-angular';
 import { Icon } from '../icon/icon';
 
 // Light or dark in one tap, for pages without the settings; it shows the theme it switches to.
@@ -61,6 +61,6 @@ export class ThemeToggle {
   readonly label = input.required<string>();
   readonly flip = output<void>();
 
-  protected readonly sun = LucideSun;
-  protected readonly moon = LucideMoon;
+  protected readonly sun = IconSun;
+  protected readonly moon = IconMoon;
 }

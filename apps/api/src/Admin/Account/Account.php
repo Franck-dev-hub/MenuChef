@@ -30,6 +30,7 @@ final readonly class Account
     {
         $state = match (true) {
             $this->user->isSuspended() => ['label' => 'Suspended', 'tone' => 'danger'],
+            !$this->user->isEmailVerified() => ['label' => 'Unverified', 'tone' => 'warning'],
             $this->deletionDue instanceof \DateTimeImmutable => ['label' => 'Deleted on '.$this->deletionDue->format('d/m/Y'), 'tone' => 'warning'],
             $this->user->isPaused() => ['label' => 'Paused', 'tone' => 'neutral'],
             default => null,

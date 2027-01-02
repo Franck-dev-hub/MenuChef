@@ -17,9 +17,9 @@ use Symfony\Component\HttpFoundation\Request;
 final readonly class Accounts
 {
     private const array STATUSES = [
-        'active' => 'u.suspended_at IS NULL AND u.paused_at IS NULL AND d.user_id IS NULL',
-        // Roles are a JSON list: its text holds the quoted role.
-        'admin' => "u.roles::text LIKE '%\"ROLE_ADMIN\"%'",
+        'active' => 'u.suspended_at IS NULL AND u.paused_at IS NULL AND d.user_id IS NULL AND u.email_verified_at IS NOT NULL',
+        'admin' => "JSON_CONTAINS(u.roles, '\"ROLE_ADMIN\"')",
+        'unverified' => 'u.email_verified_at IS NULL',
         'suspended' => 'u.suspended_at IS NOT NULL',
         'paused' => 'u.paused_at IS NOT NULL AND d.user_id IS NULL',
         'deletion' => 'd.user_id IS NOT NULL',
@@ -67,8 +67,9 @@ final readonly class Accounts
     private static function query(Request $request): ListQuery
     {
         $asked = ListRequest::of($request, ['status' => array_keys(self::STATUSES), 'two_factor' => array_keys(self::TWO_FACTOR)], array_keys(self::COLUMNS), 'id');
+        [$search, $parameters] = '' === $asked->search ? [null, []] : $asked->matches(['u.username', 'u.email']);
         $where = array_values(array_filter([
-            '' === $asked->search ? null : '(u.username ILIKE :search OR u.email ILIKE :search)',
+            $search,
             self::STATUSES[$asked->filters['status']] ?? null,
             self::TWO_FACTOR[$asked->filters['two_factor']] ?? null,
         ]));
@@ -79,7 +80,7 @@ final readonly class Accounts
             'app_user u LEFT JOIN two_factor t ON t.user_id = u.id AND t.confirmed_at IS NOT NULL LEFT JOIN account_deletion d ON d.user_id = u.id',
             'u.id',
             $where,
-            '' === $asked->search ? [] : ['search' => $asked->pattern()],
+            $parameters,
             self::COLUMNS,
         );
     }

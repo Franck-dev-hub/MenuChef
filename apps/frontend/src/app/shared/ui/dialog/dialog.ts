@@ -28,6 +28,8 @@ export class Dialog {
   readonly heading = input.required<string>();
   /** Off when the actions already hold a way to close: two ways to close confuse. */
   readonly closeButton = input(true, { transform: booleanAttribute });
+  /** Off for a question the app cannot go on without: neither Escape nor the backdrop closes it. */
+  readonly dismissible = input(true, { transform: booleanAttribute });
   readonly open = model(false);
 
   protected readonly headingId = `dialog-${nextId++}-heading`;
@@ -52,8 +54,20 @@ export class Dialog {
     this.open.set(false);
   }
 
+  protected cancel(event: Event): void {
+    if (!this.dismissible()) {
+      event.preventDefault();
+    }
+  }
+
   // Escape closes a modal <dialog> natively: this keeps the model and the focus in step.
   protected closed(): void {
+    // Chromium lets a second Escape in a row close it anyway.
+    if (!this.dismissible() && this.open()) {
+      this.dialog().nativeElement.showModal();
+
+      return;
+    }
     this.open.set(false);
     if (this.returnFocus instanceof HTMLElement && this.returnFocus.isConnected) {
       this.returnFocus.focus();
@@ -67,7 +81,11 @@ export class Dialog {
   }
 
   protected clicked(event: Event): void {
-    if (this.pressedOnBackdrop && event.target === this.dialog().nativeElement) {
+    if (
+      this.dismissible() &&
+      this.pressedOnBackdrop &&
+      event.target === this.dialog().nativeElement
+    ) {
       this.close();
     }
     this.pressedOnBackdrop = false;

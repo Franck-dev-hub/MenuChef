@@ -86,7 +86,8 @@ final class AdminLogListener
 
     private function admin(): ?string
     {
-        $path = $this->requests->getMainRequest()?->getPathInfo() ?? '';
+        // Decoded as the router does: /%61dmin is /admin.
+        $path = rawurldecode($this->requests->getMainRequest()?->getPathInfo() ?? '');
 
         return 1 === preg_match('#^/admin(/|$)#', $path) ? $this->security->getUser()?->getUserIdentifier() : null;
     }

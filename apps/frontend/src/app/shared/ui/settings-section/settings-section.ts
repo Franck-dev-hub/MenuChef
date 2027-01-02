@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
-import { LucideChevronDown } from '@lucide/angular';
+import { IconChevronDown, TablerIcon } from '@tabler/icons-angular';
 import { filter } from 'rxjs';
 import { Icon } from '../icon/icon';
 import { ListedSection, SettingsSections } from './settings-sections';
@@ -33,6 +33,7 @@ const FLASH_MS = 1400;
 })
 export class SettingsSection {
   readonly heading = input.required<string>();
+  readonly icon = input<TablerIcon>();
   // Open by default: a folded row is out of reach of find-in-page and one step further for a screen reader.
   readonly open = input(true, { transform: booleanAttribute });
   /** The URL fragment that opens this section, scrolls to it and flashes its edge. */
@@ -43,7 +44,7 @@ export class SettingsSection {
   protected readonly expanded = linkedSignal(() => this.open());
   protected readonly flashing = signal(false);
   protected readonly panelId = `settings-section-${nextId++}`;
-  protected readonly chevron = LucideChevronDown;
+  protected readonly chevron = IconChevronDown;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly router = inject(Router);
   private timer?: ReturnType<typeof setTimeout>;

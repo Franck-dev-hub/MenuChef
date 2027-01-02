@@ -27,7 +27,9 @@ abstract class AdminTestCase extends WebTestCase
         $this->entityManager->createQuery('DELETE FROM '.User::class)->execute();
         $this->admin = new User('ada@example.com', 'ada');
         $this->admin->setRoles(['ROLE_ADMIN']);
+        $this->admin->verifyEmail();
         $this->bob = new User('bob@example.com', 'bob');
+        $this->bob->verifyEmail();
         $this->entityManager->persist($this->admin);
         $this->entityManager->persist($this->bob);
         $this->entityManager->flush();

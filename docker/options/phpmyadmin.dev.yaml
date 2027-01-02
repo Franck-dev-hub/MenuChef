@@ -1,0 +1,15 @@
+# Dev only, with no login: the stack is never reachable from outside the laptop.
+services:
+  phpmyadmin:
+    image: phpmyadmin:${PHPMYADMIN_VERSION:?error}
+    restart: unless-stopped
+    environment:
+      PMA_HOST: database
+      # The owner of the tables, so that a column can be tried by hand.
+      PMA_USER: ${DATABASE_OWNER:?error}
+      PMA_PASSWORD: ${DATABASE_OWNER_PASSWORD:?error}
+      UPLOAD_LIMIT: 64M
+    networks: [default, database]
+    depends_on:
+      database:
+        condition: service_healthy

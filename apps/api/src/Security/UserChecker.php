@@ -16,6 +16,8 @@ use Symfony\Component\Security\Core\User\UserInterface;
 // After the password and the 2FA code: before them, a suspended account would tell anyone its email signed up.
 final readonly class UserChecker implements UserCheckerInterface
 {
+    public const string EMAIL_UNVERIFIED = 'email_unverified';
+
     public function __construct(
         private RequestStack $requests,
         private EntityManagerInterface $entityManager,
@@ -34,6 +36,9 @@ final readonly class UserChecker implements UserCheckerInterface
         }
         if ($user->isSuspended()) {
             throw new CustomUserMessageAccountStatusException('account_suspended');
+        }
+        if (!$user->isEmailVerified()) {
+            throw new CustomUserMessageAccountStatusException(self::EMAIL_UNVERIFIED);
         }
         if ($user->isPaused()) {
             // The owner paused it, or asked its deletion: the login asks first, then "resume" in its body undoes it.

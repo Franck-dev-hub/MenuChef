@@ -102,15 +102,17 @@ final class UserAdminTest extends AdminTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
-    public function testTurningOff2faForALostPhoneSignsTheAccountOut(): void
+    public function testTurningOff2faForALostPhoneTakesTheAdminRoleAndSignsTheAccountOut(): void
     {
         $codes = self::getContainer()->get(TwoFactorCodes::class);
+        $this->bob->setRoles(['ROLE_EDITOR', 'ROLE_ADMIN']);
         $codes->enable($this->bob, 'JBSWY3DPEHPK3PXP');
         $stamp = $this->bob->getSessionStamp();
 
         $this->client->request('POST', $this->url('remove-two-factor'));
 
         self::assertFalse(self::getContainer()->get(TwoFactorCodes::class)->isOn($this->bob()));
+        self::assertSame(['ROLE_EDITOR', 'ROLE_USER'], $this->bob()->getRoles());
         self::assertNotSame($stamp, $this->bob()->getSessionStamp());
     }
 
@@ -149,7 +151,7 @@ final class UserAdminTest extends AdminTestCase
     public function testTheRolesDialogGrantsAndRemovesTheAdminRole(): void
     {
         $this->bob->setRoles(['ROLE_EDITOR']);
-        $this->entityManager->flush();
+        self::getContainer()->get(TwoFactorCodes::class)->enable($this->bob, 'JBSWY3DPEHPK3PXP');
         $stamp = $this->bob->getSessionStamp();
 
         $form = $this->client->request('GET', $this->url(''))->filter('form[name="roles"]')->form();
@@ -162,6 +164,32 @@ final class UserAdminTest extends AdminTestCase
         $form['admin']->untick();
         $this->client->submit($form);
         self::assertSame(['ROLE_EDITOR', 'ROLE_USER'], $this->bob()->getRoles());
+    }
+
+    public function testTheAdminRoleIsRefusedWithout2fa(): void
+    {
+        $stamp = $this->bob->getSessionStamp();
+
+        $dialog = $this->client->request('GET', $this->url(''))->filter('form[name="roles"]');
+        self::assertCount(1, $dialog->filter('input[name="admin"][disabled]'));
+        self::assertCount(1, $dialog->filter('button[type="submit"][disabled]'));
+        // A hand-made request, past the greyed box.
+        $this->client->request('POST', $this->url('roles'), ['admin' => '1']);
+        $this->client->followRedirect();
+
+        self::assertAnySelectorTextContains('body', 'an admin needs 2FA on first');
+        self::assertSame(['ROLE_USER'], $this->bob()->getRoles());
+        self::assertSame($stamp, $this->bob()->getSessionStamp());
+    }
+
+    public function testAnAdminFromBeforeTheRuleSavedUnchangedKeepsTheRole(): void
+    {
+        $this->bob->setRoles(['ROLE_ADMIN']);
+        $this->entityManager->flush();
+
+        $this->client->submit($this->client->request('GET', $this->url(''))->filter('form[name="roles"]')->form());
+
+        self::assertSame(['ROLE_ADMIN', 'ROLE_USER'], $this->bob()->getRoles());
     }
 
     public function testDeletingAsksForTheUsername(): void

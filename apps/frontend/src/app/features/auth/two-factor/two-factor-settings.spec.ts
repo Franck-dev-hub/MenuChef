@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { AuthService } from '../../../core/auth/auth.service';
 import { TwoFactorService, TwoFactorState } from '../../../core/auth/two-factor.service';
 import { DEFAULT_LANGUAGE } from '../../../core/i18n/languages';
 import { translocoTesting, translocoTestingProviders } from '../../../../testing/transloco-testing';
@@ -24,7 +25,7 @@ describe('TwoFactorSettings', () => {
     HTMLDialogElement.prototype.close = close;
   });
 
-  const render = async (state: TwoFactorState) => {
+  const render = async (state: TwoFactorState, roles: readonly string[] = []) => {
     TestBed.configureTestingModule({
       imports: [
         TwoFactorSettings,
@@ -32,6 +33,7 @@ describe('TwoFactorSettings', () => {
       ],
       providers: [
         ...translocoTestingProviders,
+        { provide: AuthService, useValue: { user: () => ({ roles }) } },
         {
           provide: TwoFactorService,
           useValue: {
@@ -73,16 +75,30 @@ describe('TwoFactorSettings', () => {
     const dialog = block.querySelector('dialog');
     expect(dialog?.open).toBe(true);
     expect(dialog?.textContent).toContain(auth.twoFactor.disable.lead);
+    expect(dialog?.textContent).not.toContain(auth.twoFactor.disable.admin);
     expect(dialog?.querySelector('input[type="password"]')).not.toBeNull();
   });
 
-  it('sets up in a dialog that hides the key until asked', async () => {
+  it('warns an admin that the role goes too', async () => {
+    const { fixture, block } = await render({ on: true, backupCodes: 10 }, ['ROLE_ADMIN']);
+
+    block.querySelector<HTMLButtonElement>('app-button button')?.click();
+    fixture.detectChanges();
+
+    expect(block.querySelector('dialog')?.textContent).toContain(auth.twoFactor.disable.admin);
+  });
+
+  it('asks the password, then sets up in a dialog that hides the key until asked', async () => {
     const { fixture, block } = await render({ on: false, backupCodes: 0 });
     block.querySelector<HTMLButtonElement>('app-button button')?.click();
-    await fixture.whenStable();
     fixture.detectChanges();
 
     expect(block.querySelector('dialog')?.open).toBe(true);
+    expect(block.querySelector('dialog input[type="password"]')).not.toBeNull();
+    block.querySelector('dialog form')?.dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
     expect(block.textContent).toContain(auth.twoFactor.setup.code);
     expect(block.querySelector('code')).toBeNull();
 

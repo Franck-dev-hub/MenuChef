@@ -1,0 +1,5 @@
+# Symfony's own logger writes to stderr, and mutation testing stops at the first line it finds there.
+when@test:
+    services:
+        logger:
+            class: Psr\Log\NullLogger

@@ -4,52 +4,42 @@
   "hero": {
     "title": "Cook with what you have,",
     "accent": "and waste nothing.",
-    "lead": "Recipes, the week's menus, the shopping list and the fridge, in one place."
+    "lead": "Your recipes, the week's meals, the shopping list and the fridge, in one place."
   },
-  "promises": {
-    "label": "Our commitments",
-    "free": {
-      "title": "Free",
-      "text": "No card, no adverts."
+  "preview": {
+    "title": "This week",
+    "meals": {
+      "curry": "Lentil curry",
+      "gratin": "Courgette gratin",
+      "soup": "Pumpkin soup"
     },
-    "france": {
-      "title": "Hosted in France",
-      "text": "Your data stays on servers in France."
-    },
-    "privacy": {
-      "title": "GDPR at heart",
-      "text": "Never sold, exportable and erasable at any time."
-    }
+    "servings": "{count, plural, one {# serving} other {# servings}}",
+    "toBuy": "12 items to buy",
+    "covered": "Your fridge already covers 5 ingredients."
   },
   "features": {
-    "title": "What MenuChef does for you",
     "recipes": {
-      "title": "Recipes",
-      "text": "Your recipes, private or shared, with servings that adapt."
+      "title": "Recipes at your servings",
+      "text": "Write down your recipes, their ingredients and their steps. Change the servings: the quantities follow."
     },
     "week": {
-      "title": "Week",
-      "text": "The week's meals, planned in a few taps."
+      "title": "The week's meals",
+      "text": "Pick the week's recipes and their servings. Your choice stays from one visit to the next."
     },
     "shopping": {
-      "title": "Shopping",
-      "text": "A list that works itself out, minus what you already have."
+      "title": "A shopping list that writes itself",
+      "text": "It adds up the week's ingredients and takes off what you already have. What you buy goes into the fridge."
     },
     "fridge": {
-      "title": "Fridge",
-      "text": "What you have left, and what goes off soon."
+      "title": "What you already have",
+      "text": "Note what is in the fridge, with or without a quantity: the shopping list counts it."
     }
   },
   "platforms": {
-    "title": "Get started",
-    "soon": "Coming soon",
-    "download": "Download for {system}",
+    "download": "{system}",
     "all": "All platforms",
     "get": "Download",
-    "web": {
-      "title": "Web",
-      "action": "Open"
-    },
+    "web": "Web",
     "linux": {
       "title": "Linux"
     },
@@ -76,11 +66,9 @@
       "appimage": "AppImage",
       "deb": "Debian (.deb)",
       "rpm": "Fedora (.rpm)",
-      "pacman": "Arch (.pacman)",
-      "dmg": "Disk image (.dmg)",
-      "exe": "Installer (.exe)",
-      "apk": "APK"
-    }
+      "pacman": "Arch (.pacman)"
+    },
+    "later": "Coming soon on"
   },
   "footer": "Information"
 }

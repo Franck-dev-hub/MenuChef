@@ -18,7 +18,9 @@ final class NativeCorsTest extends WebTestCase
 
         self::assertResponseStatusCodeSame(204);
         self::assertResponseHeaderSame('Access-Control-Allow-Origin', 'https://localhost');
-        self::assertStringContainsString('Authorization', (string) $client->getResponse()->headers->get('Access-Control-Allow-Headers'));
+        $allowed = (string) $client->getResponse()->headers->get('Access-Control-Allow-Headers');
+        self::assertStringContainsString('Authorization', $allowed);
+        self::assertStringContainsString('X-Preprod-Auth', $allowed);
         self::assertResponseHeaderSame('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE');
         self::assertResponseNotHasHeader('Access-Control-Allow-Credentials');
     }

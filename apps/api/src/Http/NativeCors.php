@@ -39,7 +39,8 @@ final readonly class NativeCors
 
         $event->setResponse(new Response(null, Response::HTTP_NO_CONTENT, [
             'Access-Control-Allow-Methods' => 'GET, POST, PUT, PATCH, DELETE',
-            'Access-Control-Allow-Headers' => 'Authorization, Content-Type, Accept, Accept-Language',
+            // X-Preprod-Auth: the entry password of the preprod, checked and removed by its Caddy.
+            'Access-Control-Allow-Headers' => 'Authorization, Content-Type, Accept, Accept-Language, X-Preprod-Auth',
             'Access-Control-Max-Age' => '3600',
         ]));
     }

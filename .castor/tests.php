@@ -15,8 +15,8 @@ function backend(): void
     io()->section('PHPUnit');
     // TestDox for humans, compact dots for CI logs.
     $options = \Runtime::Ci === \runtime() ? [] : ['--testdox'];
-    \exec_in(\App::Backend, ['bin/console', 'doctrine:database:create', '--if-not-exists', '--env=test']);
-    \exec_in(\App::Backend, ['bin/console', 'doctrine:migrations:migrate', '--no-interaction', '--allow-no-migration', '--env=test']);
+    \exec_as_owner(['bin/console', 'doctrine:database:create', '--if-not-exists', '--env=test']);
+    \exec_as_owner(['bin/console', 'doctrine:migrations:migrate', '--no-interaction', '--allow-no-migration', '--env=test']);
     \exec_in(\App::Backend, ['php', 'bin/phpunit', ...$options]);
 }
 

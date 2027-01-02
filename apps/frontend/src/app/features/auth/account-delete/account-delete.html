@@ -7,7 +7,6 @@
   </div>
 
   <!-- t(auth.deleteAccount.failure.confirmation, auth.deleteAccount.failure.last_admin) -->
-  <!-- t(auth.failure.too_many_attempts, auth.failure.unknown) -->
   <app-dialog
     [heading]="'auth.deleteAccount.title' | transloco"
     [open]="opened()"
@@ -15,6 +14,7 @@
   >
     @if (opened()) {
       <form class="account-dialog" novalidate (ngSubmit)="submit()">
+        <p class="account-dialog__required">{{ 'auth.required' | transloco }}</p>
         <div class="account-dialog__warning" role="note">
           <p class="account-dialog__warning-title">
             <app-icon class="account-dialog__warning-icon" [icon]="icons.warning" />
@@ -29,33 +29,7 @@
           [label]="'auth.deleteAccount.confirm' | transloco: { username: user.username }"
           [(value)]="confirmation"
         />
-        <app-field
-          type="password"
-          autocomplete="current-password"
-          required
-          [icon]="icons.lock"
-          [label]="'auth.password.label' | transloco"
-          [error]="
-            failure() === 'invalid_password'
-              ? ('auth.twoFactor.failure.invalid_password' | transloco)
-              : undefined
-          "
-          [(value)]="password"
-        />
-        @if (needsCode()) {
-          <app-field
-            autocomplete="one-time-code"
-            required
-            [icon]="icons.code"
-            [label]="'auth.twoFactor.setup.code' | transloco"
-            [error]="
-              failure() === 'invalid_code'
-                ? ('auth.twoFactor.failure.invalid_code' | transloco)
-                : undefined
-            "
-            [(value)]="code"
-          />
-        }
+        <app-identity-fields [failure]="failure()" [(proof)]="proof" />
         @switch (failure()) {
           @case ('confirmation') {
             <p class="account-dialog__error" role="alert">
@@ -65,16 +39,6 @@
           @case ('last_admin') {
             <p class="account-dialog__error" role="alert">
               {{ 'auth.deleteAccount.failure.last_admin' | transloco }}
-            </p>
-          }
-          @case ('too_many_attempts') {
-            <p class="account-dialog__error" role="alert">
-              {{ 'auth.failure.too_many_attempts' | transloco }}
-            </p>
-          }
-          @case ('unknown') {
-            <p class="account-dialog__error" role="alert">
-              {{ 'auth.failure.unknown' | transloco }}
             </p>
           }
         }

@@ -35,6 +35,14 @@ describe('PageMeta', () => {
     expect(visit('/fr/page-2', null).title).toBe('Self All');
   });
 
+  it("takes the page's own title when its h1 is only the app's name", () => {
+    const document = visit('/fr/about', 'Self All');
+    document.querySelector('h1')?.setAttribute('data-page-title', 'À propos');
+    TestBed.inject(PageMeta).update();
+
+    expect(document.title).toBe('À propos - Self All');
+  });
+
   it('gives a public page its address and languages, and describes it', () => {
     const document = visit('/fr/legal/privacy', 'Confidentialité');
 

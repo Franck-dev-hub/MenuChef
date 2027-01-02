@@ -22,8 +22,7 @@
   align-items: center;
   gap: var(--space-3);
   width: 100%;
-  /* Airy rows: the panel reads as a few calm choices, not a dense list. */
-  min-height: 84px;
+  min-height: var(--row-height);
   padding: 10px var(--space-3);
   border: 0;
   background: transparent;
@@ -56,7 +55,7 @@
 }
 
 .ledger__row--danger {
-  min-height: 64px;
+  min-height: min(4rem, var(--row-height));
   color: var(--danger);
 }
 

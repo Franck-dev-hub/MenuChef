@@ -1,0 +1,35 @@
+<app-auth-card [heading]="'auth.verifyEmail.title' | transloco">
+  @switch (status()) {
+    @case ('checking') {
+      <p class="auth-card__lead" role="status">{{ 'auth.confirmEmail.pending' | transloco }}</p>
+    }
+    @case ('ready') {
+      <p class="auth-card__lead">
+        {{ 'auth.verifyEmail.account' | transloco }} <strong>{{ username() }}</strong>
+      </p>
+      <p class="auth-card__lead">{{ 'auth.verifyEmail.warning' | transloco }}</p>
+      <app-button block [disabled]="pending()" (click)="confirm()">
+        {{ 'auth.verifyEmail.submit' | transloco }}
+      </app-button>
+    }
+    @case ('done') {
+      <p class="auth-card__notice" role="status">{{ 'auth.verifyEmail.done' | transloco }}</p>
+    }
+    @case ('invalid_link') {
+      <p class="auth-card__error" role="alert">{{ 'auth.verifyEmail.invalid' | transloco }}</p>
+      @if (email) {
+        <app-resend-link [login]="email" />
+      }
+    }
+    @default {
+      <p class="auth-card__error" role="alert">{{ 'auth.failure.unknown' | transloco }}</p>
+    }
+  }
+  @if (status() !== 'checking' && status() !== 'ready') {
+    <p class="auth-card__foot">
+      <a class="auth-card__link" [routerLink]="['/', language(), 'login']">{{
+        'auth.submit' | transloco
+      }}</a>
+    </p>
+  }
+</app-auth-card>

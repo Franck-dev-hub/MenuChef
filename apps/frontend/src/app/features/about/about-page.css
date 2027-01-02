@@ -1,9 +1,8 @@
 .about-page {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  max-width: 48rem;
-  margin-inline: auto;
-  padding-top: var(--space-6);
+  padding-top: var(--page-top);
 }
 
 .about-page__hero {
@@ -23,17 +22,8 @@
   margin-bottom: var(--space-4);
 }
 
-.about-page__eyebrow {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--text-caption);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .about-page__name {
-  margin: var(--space-1) 0 0;
+  margin: 0;
   font-family: var(--display-family);
   font-stretch: var(--display-stretch);
   font-size: var(--text-display);
@@ -42,7 +32,8 @@
 }
 
 .about-page__version {
-  margin: var(--space-3) 0 0;
+  align-self: center;
+  margin: auto 0 0;
   padding: var(--space-1) var(--space-3);
   border-radius: 999px;
   background: var(--accent-soft);
@@ -60,11 +51,16 @@
 
 .about-page__cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* The least room above the version, once the page is longer than the screen. */
+.about-page__cards:last-of-type {
+  margin-bottom: var(--space-8);
 }
 
 .about-card {
@@ -92,10 +88,10 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--tile-size);
+  height: var(--tile-size);
   border-radius: var(--radius-control);
-  background: var(--accent-soft);
+  background: var(--tile);
   color: var(--accent);
 }
 

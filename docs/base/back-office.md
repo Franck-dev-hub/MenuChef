@@ -8,6 +8,10 @@ description: "The /admin of the back-office option: its pages, how to add one, m
 `/admin` opens to a `ROLE_ADMIN` account logged in through the app, and in prod to the addresses of
 `ADMIN_ALLOWED_IPS` only: see [deployment](deployment.md#back-office-addresses).\
 The account also needs 2FA on, from the app's Settings page: an admin account takes every account.\
+The role is given only to an account with 2FA already on: with a password alone, a thief could turn
+2FA on and get in.\
+The first admin signs up, turns 2FA on, then `bin/console app:user:promote <email>` in the api
+container gives the role.\
 A token of the desktop or Android build never opens it.
 
 | Page | Does |
@@ -31,7 +35,10 @@ A token of the desktop or Android build never opens it.
 - "Sign out" beside a device ends that browser or app only.
 - "Turn off 2FA" is for a lost phone and lost backup codes: the account then logs in with its
   password alone, and can turn it on again.
-  A lone admin locked out runs `bin/console app:two-factor:remove <email>` in the api container.
+- An admin whose 2FA goes off, by any way, loses the role: 2FA on again first, then the role.
+  A lone admin locked out runs `bin/console app:two-factor:remove <email>` in the api container, logs
+  in, turns 2FA on, then runs `bin/console app:user:promote <email>`.
+- A visitor who opens `/admin` gets the app's login page, an account without the rights its 403 page.
 - An admin can neither suspend, delete, change the roles nor turn off the 2FA of their own account.
 - The changes logged keep `hidden` in place of a password, a secret, a token, a code, a hash or a
   stamp.

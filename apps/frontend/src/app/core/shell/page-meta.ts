@@ -40,7 +40,9 @@ export class PageMeta {
 
   update(): void {
     const path = this.document.location.pathname;
-    const heading = this.document.querySelector('main h1')?.textContent?.trim() ?? '';
+    const h1 = this.document.querySelector<HTMLElement>('main h1');
+    // An h1 that is only the app's name says in data-page-title what its page is.
+    const heading = h1?.dataset['pageTitle'] ?? h1?.textContent?.trim() ?? '';
     const home = path.split('/').filter(Boolean).length <= 1;
     const title =
       home || !heading || heading === this.name ? this.name : `${heading} - ${this.name}`;

@@ -39,7 +39,7 @@ final readonly class ListQuery
     {
         $direction = $this->request->descending ? 'DESC' : 'ASC';
 
-        // The id settles equal values: without it, a row may show on two pages.
-        return \sprintf('SELECT %s%s ORDER BY %s %s NULLS LAST, %1$s %4$s', $this->id, $this->source(), $this->columns[$this->request->sort], $direction);
+        // The rows without a value go last. The id settles equal ones: without it, a row may show on two pages.
+        return \sprintf('SELECT %s%s ORDER BY %s IS NULL, %3$s %s, %1$s %4$s', $this->id, $this->source(), $this->columns[$this->request->sort], $direction);
     }
 }
